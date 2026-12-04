@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils"
 
 /**
  * Three dots flashing in sequence. The only thing in the UI that says "still
- * running" — status colour is reserved for runs that have stopped.
+ * running"; status colour is reserved for runs that have stopped.
  */
 export function DotLoader({
   className,

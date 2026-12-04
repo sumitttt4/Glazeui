@@ -1,6 +1,9 @@
 import * as React from "react"
 
-import { pages } from "@/site/pages"
+import generated from "@/docs/generated.json"
+import type { Page } from "@/site/pages"
+
+const pages = generated as Page[]
 
 const modules = import.meta.glob<Record<string, unknown>>("/src/examples/*.tsx")
 

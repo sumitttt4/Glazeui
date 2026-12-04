@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 /**
  * Something attached to what is being written: a tool, a file, a folder. A
- * small pane of clear glass, sized to its label and never to a floor — a
+ * small pane of clear glass, sized to its label and never to a floor: a
  * minimum width leaves short names with dead space before the close button,
  * so the x sits at a different distance on every tag.
  *

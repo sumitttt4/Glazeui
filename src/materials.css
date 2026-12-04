@@ -1,10 +1,10 @@
 /*
  * Materials: one set of components, four finishes.
  *
- *   Normal  — data-material="solid"   opaque, color-led (Glaze's own look)
- *   Glass   — data-material="glass"   thick smoky glass: the Solid Glass material
- *   Frost   — data-material="frost"   clear frosted glass over vivid light
- *   Aurora  — data-material="aurora"  frost over light that moves
+ *   Normal  : data-material="solid"   opaque, color-led (Glaze's own look)
+ *   Glass   : data-material="glass"   thick smoky glass: the Solid Glass material
+ *   Frost   : data-material="frost"   clear frosted glass over vivid light
+ *   Aurora  : data-material="aurora"  frost over light that moves
  *
  * Put the attribute on <html> for the whole app, or on any element to finish just that part
  * of the page (a preview, a card, a side-by-side comparison). Everything is done with the
@@ -322,4 +322,25 @@ html[data-material="aurora"] body::before,
 }
 .mat-stage.shader-stage[data-material="aurora"]::before {
   content: none;
+}
+
+@keyframes mat-dither-whisper {
+  0%, 30%, 100% {
+    opacity: 0;
+  }
+  55%, 70% {
+    opacity: 0.45;
+  }
+}
+
+.dither-whisper {
+  -webkit-mask-image: radial-gradient(62% 62% at 82% 22%, #000 0%, #00000044 45%, transparent 74%);
+  mask-image: radial-gradient(62% 62% at 82% 22%, #000 0%, #00000044 45%, transparent 74%);
+  animation: mat-dither-whisper 12s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dither-whisper {
+    animation: none;
+    opacity: 0.25;
+  }
 }

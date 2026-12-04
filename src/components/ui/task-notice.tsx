@@ -10,7 +10,7 @@ export type Notice = {
 }
 
 /**
- * News of something ending behind the conversation — a background command,
+ * News of something ending behind the conversation: a background command,
  * a subagent, a schedule coming due. It is set in the grey of the lines that
  * say what the agent did, with a dot for how it went, because that is what it
  * is: the reason the agent is about to speak. It is not something the user

@@ -4,7 +4,7 @@ import { CheckIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { StatusGlyph } from "@/components/ui/status-glyph"
 import { Tag } from "@/components/ui/tag"
-import { SolidGlassMark } from "@/site/logo"
+import { GlazeMark } from "@/site/logo"
 
 /**
  * The name, set in the material: each letter a pane of glass. A face (darker for the first word,
@@ -81,13 +81,13 @@ export function DevBanner() {
           here, so the right is left to be an interface and nothing else. */}
       <div className="relative flex flex-col">
         <div className="flex items-center gap-3.5">
-          <SolidGlassMark className="size-11 -translate-y-[3px]" />
-          <GlassWordmark first="Solid" second="Glass" />
+          <GlazeMark className="size-11 -translate-y-[3px]" />
+          <GlassWordmark first="Glaze" second="UI" />
         </div>
         {/* two lines under the name, in one size and on one edge: what it is for, and who it is by */}
-        <p className="mt-5 pl-[6px] text-[15px] leading-none tracking-tight text-foreground/85">Designed for AI applications</p>
+        <p className="mt-5 pl-[6px] text-[15px] leading-none tracking-tight text-foreground/85">Free React components, solid or glass</p>
         <p className="mt-3 pl-[6px] text-[15px] leading-none text-muted-foreground">
-          by <span className="ml-0.5 font-logo text-[15.5px] tracking-[0.14em] text-foreground/85">DeepLethe</span>
+          by <span className="ml-0.5 font-medium tracking-tight text-foreground/85">Sumit Sharma</span>
         </p>
       </div>
 

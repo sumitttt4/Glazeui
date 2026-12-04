@@ -1,4 +1,4 @@
-import generated from "@/docs/generated.json"
+import nav from "@/docs/nav.generated.json"
 
 export type Block =
   | { type: "md"; text: string }
@@ -11,27 +11,31 @@ export type Block =
   | { type: "callout"; text: string }
   | { type: "step"; text: string }
 
-export type Page = {
+export type PageMeta = {
   slug: string
-  /** docs: the pages about Solid Glass itself. solid: its own components. components: shadcn/ui's. */
+  /** docs: Glaze's guide pages. solid: inherited & Glaze originals. components: shadcn/ui's. */
   section: "docs" | "solid" | "components"
-  /** "agents" on those of Solid Glass's own that are for one kind of product; the rest are general. */
+  /** "agents" on agent-specific components; the rest are general. */
   group?: string
   title: string
   description: string
+}
+
+export type Page = PageMeta & {
   blocks: Block[]
 }
 
-export const pages = generated as Page[]
+export const blockCount = nav.blockCount
+export const pages = nav.pages as PageMeta[]
 export const docs = pages.filter((page) => page.section === "docs")
 /** For interfaces where an agent works: listed apart, after the general components. */
 export const agents = pages.filter((page) => page.section === "solid" && page.group === "agents")
-/** Every general-purpose component: shadcn/ui's, and Solid Glass's own that any product could use. */
+/** Every general-purpose component: shadcn/ui's, and Glaze's own that any product could use. */
 export const components = pages
   .filter((page) => page.section === "components" || (page.section === "solid" && page.group !== "agents"))
   .sort((a, b) => a.title.localeCompare(b.title))
 
-export const urlOf = (page: Page) =>
+export const urlOf = (page: PageMeta) =>
   page.section === "docs" ? (page.slug === "introduction" ? "/docs" : `/docs/${page.slug}`) : `/docs/components/${page.slug}`
 
 /** In the order the sidebar lists them, with the list of all components between the docs and the components. */

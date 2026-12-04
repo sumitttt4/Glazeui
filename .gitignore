@@ -4,6 +4,7 @@ dist
 .DS_Store
 public/r
 src/docs/generated.json
+src/docs/nav.generated.json
 
 # rendered video and audio
 video/*.mp4

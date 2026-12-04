@@ -5,12 +5,12 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
 /**
- * The thinnest pane: one of the panels a page is laid out in — a name,
+ * The thinnest pane: one of the panels a page is laid out in, with a name,
  * whatever the panel wants to offer beside it, a way to close it, and its
  * content. A shade off the page rather than a card's brighter pane, so a
  * column of them does not outshine what is being read.
  *
- * A panel whose own controls already say what it is — a row of tabs — passes
+ * A panel whose own controls already say what it is (such as a row of tabs) passes
  * them as `bar` and they take the name's place.
  */
 function Panel({

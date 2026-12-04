@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 import { DiffStats, DiffView, patchStats } from "@/components/ui/diff-view"
 
 /**
- * One call an agent made, said as what it did — "Read search.py", "Searched for …" —
+ * One call an agent made, said as what it did ("Read search.py", "Searched for …")
  * rather than as a tool's name and its arguments.
  */
 export type Step = {
@@ -53,7 +53,7 @@ function OutputBlock({
   )
 }
 
-/** One call on one line; opened, the call itself — or its diff, when it changed a file. */
+/** One call on one line; opened, the call itself, or its diff, when it changed a file. */
 function StepRow({ step, labels }: { step: Step; labels?: Partial<StepLabels> }) {
   const [open, setOpen] = React.useState(false)
   const words = { ...defaultLabels, ...labels }

@@ -16,7 +16,7 @@ import {
 import { Kbd } from "@/components/ui/kbd"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Separator } from "@/components/ui/separator"
-import { SolidGlassMark } from "@/site/logo"
+import { GlazeMark } from "@/site/logo"
 import { GitHubButton, REPO_URL } from "@/site/github"
 import { agents, components, docs, urlOf } from "@/site/pages"
 import { useTheme } from "@/site/theme"
@@ -63,7 +63,7 @@ function MainNav({ className }: { className?: string }) {
     <nav className={cn("items-center gap-0", className)}>
       {/* the mark stands still: one that never stops moving reads as a page that shakes */}
       <Link to="/" className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "mr-1 -ml-3 h-8 gap-2 px-2.5 text-sm")}>
-        <SolidGlassMark className="size-5 -translate-y-px" />
+        <GlazeMark className="size-5 -translate-y-px" />
         <span className="text-[17px] font-semibold tracking-[-0.03em]">Glaze</span>
       </Link>
       {NAV.map((item) => (
@@ -90,7 +90,7 @@ function MainNav({ className }: { className?: string }) {
  * A result's title with the letters that matched the search picked out. A run of letters that
  * appears as typed is marked whole; failing that, the letters are found in order, the way the list
  * itself matches ("intro" finds "Input Group"). What matched keeps the full ink and the rest steps
- * back — by colour alone, so no title changes width as it is typed towards.
+ * back by colour alone, so no title changes width as it is typed towards.
  */
 function Matched({ text, query }: { text: string; query: string }) {
   const needle = query.trim().toLowerCase().replace(/\s+/g, "")
@@ -239,6 +239,7 @@ function CommandMenu() {
 /** The same places, for a window too narrow for the bar and the sidebar. */
 function MobileNav() {
   const [open, setOpen] = React.useState(false)
+  const { material, setMaterial } = useMaterial()
   const link = "flex h-9 items-center rounded-md px-2 text-[15px] font-medium outline-none hover:bg-accent focus-visible:bg-accent"
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -246,7 +247,7 @@ function MobileNav() {
         <MenuIcon />
         <span className="sr-only">Menu</span>
       </PopoverTrigger>
-      <PopoverContent align="end" className="no-scrollbar max-h-[70svh] w-64 gap-0 overflow-y-auto p-2">
+      <PopoverContent align="end" className="no-scrollbar max-h-[75svh] w-64 gap-0 overflow-y-auto p-2">
         {[...NAV, ...docs.slice(1).map((page) => ({ href: urlOf(page), label: page.title }))]
           .filter((item, index, all) => all.findIndex((entry) => entry.href === item.href) === index)
           .map((item) => (
@@ -254,6 +255,29 @@ function MobileNav() {
               {item.label}
             </Link>
           ))}
+        <Separator className="my-2" />
+        <p className="px-2 pb-1 text-xs font-medium text-muted-foreground">Finish</p>
+        <div className="grid grid-cols-2 gap-1 px-1 pb-1" role="radiogroup" aria-label="Finish">
+          {MATERIALS.map((m) => (
+            <button
+              key={m.value}
+              type="button"
+              role="radio"
+              aria-checked={material === m.value}
+              onClick={() => setMaterial(m.value)}
+              className={cn(
+                "flex h-8 items-center gap-2 rounded-md px-2 text-xs font-medium text-muted-foreground outline-none hover:bg-accent hover:text-foreground",
+                material === m.value && "glass-chosen text-foreground"
+              )}
+            >
+              <Swatch material={m.value} />
+              {m.label}
+            </button>
+          ))}
+        </div>
+        <Link to="/studies/light" className={link} onClick={() => setOpen(false)}>
+          Light studies
+        </Link>
       </PopoverContent>
     </Popover>
   )

@@ -4,8 +4,8 @@ import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 
 export default defineConfig({
-  // Where the site lives under its host: "/" on a domain of its own, "/solid-glass/" on GitHub Pages.
-  base: process.env.SOLID_GLASS_BASE ?? "/",
+  // Where the site lives under its host: "/" on a domain of its own, or a subpath when configured.
+  base: process.env.GLAZE_BASE ?? process.env.SOLID_GLASS_BASE ?? "/",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: [

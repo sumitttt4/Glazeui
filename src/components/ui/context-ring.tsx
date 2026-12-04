@@ -14,14 +14,14 @@ function compactTokens(n: number): string {
   return String(n)
 }
 
-const share = (tokens: number, window: number) => (window > 0 ? `${((tokens / window) * 100).toFixed(1)}%` : "—")
+const share = (tokens: number, window: number) => (window > 0 ? `${((tokens / window) * 100).toFixed(1)}%` : "-")
 
 /**
  * How full a model's context window is, as a ring: read at a glance, opened
  * for the numbers and for what the context is full of.
  *
  * Blue while there is room, which is nearly always; amber from 70%, the
- * colour of failure from 90% — nearly full is worth a second look.
+ * colour of failure from 90% (nearly full is worth a second look).
  */
 function ContextRing({
   used,

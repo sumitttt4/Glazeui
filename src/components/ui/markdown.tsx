@@ -60,8 +60,8 @@ export function MarkdownText({
           br: () => null,
           ul: (p) => <ul className="list-disc space-y-0.5 pl-5 marker:text-muted-foreground" {...p} />,
           ol: (p) => <ol className="list-decimal space-y-0.5 pl-5 marker:text-muted-foreground" {...p} />,
-          // An item that holds more than a line — a second paragraph, a
-          // nested list — gives each part a little room of its own.
+          // An item that holds more than a line (a second paragraph, a
+          // nested list) gives each part a little room of its own.
           li: (p) => <li className="pl-0.5 [&>ol]:mt-0.5 [&>p+p]:mt-1.5 [&>ul]:mt-0.5" {...p} />,
           strong: (p) => <strong className="font-semibold text-foreground" {...p} />,
           a: ({ href, ...p }) => {
@@ -92,7 +92,7 @@ export function MarkdownText({
             <blockquote className="border-l-2 border-border pl-3 text-muted-foreground" {...p} />
           ),
           hr: () => <hr className="border-border" />,
-          // A name in running text — a file, a command, a field — is set in
+          // A name in running text (a file, a command, a field) is set in
           // the code face in a warm colour, in a faint box with a hairline
           // round it, so it reads as a thing to type or look up and not as a
           // word. Inside a block the same element is just the block's text.

@@ -3,7 +3,6 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/manrope";
 @import "@fontsource-variable/geist-mono";
-@import "@fontsource/marcellus-sc/latin-400.css";
 @import "./glaze.css";
 @import "./materials.css";
 
@@ -32,6 +31,34 @@
   html {
     scrollbar-gutter: stable;
   }
+
+  /* Minimal scrollbar across the page and scrollable panels (transparent track, no arrow buttons). */
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--foreground) 18%, transparent);
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--foreground) 32%, transparent);
+  }
+  *::-webkit-scrollbar-button,
+  *::-webkit-scrollbar-corner {
+    display: none;
+    background: transparent;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in oklab, var(--foreground) 20%, transparent) transparent;
+    }
+  }
 }
 
 @utility container-wrapper {
@@ -40,13 +67,6 @@
 
 @utility container {
   @apply mx-auto max-w-[1400px] px-4 lg:px-8;
-}
-
-/* DeepLethe's own face, for its name wherever the site signs with it: Roman capitals as cut in
-   stone, the wordmark of deeplethe.com. */
-@utility font-logo {
-  font-family: "Marcellus SC", "Trajan Pro", Georgia, serif;
-  font-weight: 400;
 }
 
 @utility extend-touch-target {
@@ -58,10 +78,4 @@
 /* The stylesheet's own code colours, on whatever highlight.js marked up. */
 .md-code {
   tab-size: 2;
-}
-
-/* On the Create page a heading can be set in a face of its own; shadcn/ui's preview cards ask for
-   it by this name. */
-.cn-font-heading {
-  font-family: var(--create-heading, inherit);
 }

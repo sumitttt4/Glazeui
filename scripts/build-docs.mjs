@@ -4,14 +4,15 @@
  *   node scripts/build-docs.mjs
  *
  * content/components/*.mdx are shadcn/ui's own component pages (see NOTICE.md); content/solid/ and
- * content/docs/ are Solid Glass's. A page is front matter (title, description) and then Markdown
+ * content/docs/ are Glaze's. A page is front matter (title, description) and then Markdown
  * with a handful of tags: <ComponentPreview name="…" />, <ComponentSource name="…" />, the
  * <CodeTabs> block that says how to install, <Callout>, <Step>, and <Widget name="…" /> for the
- * live figures in Solid Glass's own pages. Anything else that is JSX is left out.
+ * live figures in documentation pages. Anything else that is JSX is left out.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { basename, dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
+import { blockMetadata } from "./block-metadata.mjs"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
 const hasExample = (name) => existsSync(join(root, "src/examples", `${name}.tsx`))
@@ -190,6 +191,9 @@ for (const [folder, section] of [
   pages.push(...found)
 }
 
+const blockCount = blockMetadata(readFileSync(join(root, "src/blocks/index.ts"), "utf8")).size
+const nav = pages.map(({ slug: s, section, group, title, description }) => ({ slug: s, section, group, title, description }))
 mkdirSync(join(root, "src/docs"), { recursive: true })
 writeFileSync(join(root, "src/docs/generated.json"), JSON.stringify(pages))
-console.log(`docs: ${pages.length} pages -> src/docs/generated.json`)
+writeFileSync(join(root, "src/docs/nav.generated.json"), JSON.stringify({ pages: nav, blockCount }))
+console.log(`docs: ${pages.length} pages -> src/docs/generated.json, src/docs/nav.generated.json`)

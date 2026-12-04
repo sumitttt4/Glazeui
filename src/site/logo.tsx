@@ -1,8 +1,8 @@
 import type { ComponentProps } from "react"
 import { cn } from "@/lib/utils"
 
-/** Glaze's mark: a glossy tile, lit along its top edge. Export name kept for existing imports. */
-export function SolidGlassMark({ className, ...props }: ComponentProps<"svg">) {
+/** Glaze's mark: a glossy tile, lit along its top edge. */
+export function GlazeMark({ className, ...props }: ComponentProps<"svg">) {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true" className={cn("size-5", className)} {...props}>
       <defs>
@@ -24,4 +24,4 @@ export function SolidGlassMark({ className, ...props }: ComponentProps<"svg">) {
   )
 }
 
-export const GlazeMark = SolidGlassMark
+export const SolidGlassMark = GlazeMark

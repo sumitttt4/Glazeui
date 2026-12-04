@@ -64,7 +64,7 @@ function Composer({
 }) {
   const textarea = React.useRef<HTMLTextAreaElement>(null)
   const ready = canSubmit ?? value.trim().length > 0
-  // While a turn runs the mark stops it — unless something has been typed,
+  // While a turn runs the mark stops it, unless something has been typed,
   // which is then queued behind the turn like any other message.
   const stops = running && !ready
   const Icon = stops ? Square : ArrowUp

@@ -1,7 +1,8 @@
 import { useCallback, useSyncExternalStore } from "react"
 import { applyMaterial, MATERIALS, type Material } from "@/components/ui/material-picker"
 
-const KEY = "colorwork:material"
+const KEY = "glaze:material"
+const LEGACY_KEY = "colorwork:material"
 const listeners = new Set<() => void>()
 const read = (): Material => {
   const value = document.documentElement.dataset.material
@@ -24,6 +25,7 @@ export function useMaterial() {
     applyMaterial(next)
     try {
       localStorage.setItem(KEY, next)
+      localStorage.removeItem(LEGACY_KEY)
     } catch {
       // private mode: the choice lasts for this visit
     }

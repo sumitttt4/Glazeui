@@ -12,7 +12,6 @@ import {
   BellIcon,
   LockIcon,
   MailIcon,
-  SparklesIcon,
   type AnimatedIconName,
 } from "@/components/ui/animated-icons"
 import { AudioWaveform, useSimulatedLevels } from "@/components/ui/audio-waveform"
@@ -30,6 +29,7 @@ import { VoiceOrb } from "@/components/ui/voice-orb"
 import { DEMO_MODELS, demoRespond } from "@/lib/demo-ai"
 import { ACCENT_KEY, applyAccent } from "@/site/accent"
 import catalog from "@/site/catalog.generated.json"
+import { blockCount } from "@/site/pages"
 import { useMaterial } from "@/site/material"
 import { ShaderStage } from "@/site/shader-stage"
 import { addCommand, GitHubButton, REPO_URL } from "@/site/github"
@@ -285,16 +285,11 @@ function MaterialsSection() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {MATERIALS.map((m) => (
           <figure key={m.value} className="flex min-w-0 flex-col gap-3">
-            <ShaderStage material={m.value} shader={m.value !== "solid"} className={cn("grid min-h-72 place-items-center rounded-[20px] p-6 ring-1 ring-border", m.value === material && "ring-2 ring-primary")}>
+            <ShaderStage material={m.value} backdrop={m.value === "glass" ? "dither" : "mesh"} animate={m.value === "glass"} shader={m.value !== "solid"} className={cn("grid min-h-72 place-items-center rounded-[20px] p-6 ring-1 ring-border", m.value === material && "ring-2 ring-primary")}>
               <div className="bg-card flex w-full max-w-[240px] flex-col gap-3 rounded-xl p-4">
-                <div className="flex items-center gap-2.5">
-                  <span className="bg-primary text-primary-foreground grid size-8 place-items-center rounded-lg">
-                    <SparklesIcon size={16} />
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold">Join the beta</p>
-                    <p className="text-muted-foreground text-xs">Early access</p>
-                  </div>
+                <div>
+                  <p className="text-sm font-semibold">Join the beta</p>
+                  <p className="text-muted-foreground text-xs">Early access</p>
                 </div>
                 <Input aria-label={`Email, ${m.label}`} placeholder="you@example.com" className="h-8 text-xs" />
                 <Button size="sm">Request access</Button>
@@ -323,7 +318,7 @@ const CATEGORIES = [
   { title: "UI components", note: "Buttons, forms, overlays, data, navigation: the full shadcn/ui set, refined.", href: "/components", n: count("Components"), icon: LayoutGridIcon },
   { title: "AI & voice", note: "Chat window, model picker, token counter, live transcription, voice orb and more.", href: "/components?filter=AI+%26+Voice&component=chat-window", n: count("AI & Voice"), icon: AiChat02Icon },
   { title: "Animated icons", note: "Hugeicons that move like what they stand for. Animate any of 4,000+.", href: "/components?filter=Icons&component=animated-icons", n: Object.keys(animatedIcons).length + Object.keys(dashboardIcons).length, icon: MagicWand01Icon },
-  { title: "Blocks", note: "Dashboards, sign-in pages and sidebars, ready to drop in.", href: "/blocks", n: 12, icon: DashboardSquare01Icon },
+  { title: "Blocks", note: "Dashboards, sign-in pages and sidebars, ready to drop in.", href: "/blocks", n: blockCount, icon: DashboardSquare01Icon },
 ]
 
 function CategoriesSection() {

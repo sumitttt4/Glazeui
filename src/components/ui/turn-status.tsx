@@ -28,7 +28,7 @@ function useElapsed(since: number | undefined): number {
  * them), for how long, and about how much it has written. It is there from
  * the first moment to the last, whatever else comes and goes above it.
  *
- * Given children, the line is a button, and opens to show them — the calls
+ * Given children, the line is a button, and opens to show them: the calls
  * of the step in hand.
  *
  * Nothing is said of the time until there is a second of it: "0s" is a

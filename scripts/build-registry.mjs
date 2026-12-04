@@ -6,16 +6,15 @@
  *
  * Two things come out of it. `registry.json` at the root of the repository is the source registry
  * (https://ui.shadcn.com/schema/registry.json): it names each item and the files it is made of, and
- * is what `shadcn add deeplethe/solid-glass/<item>` reads straight from GitHub — the way the docs
+ * is what `shadcn add sumitttt4/glazeui/<item>` reads straight from GitHub, the way the docs
  * install it. `public/r/` is the same registry built by `shadcn build` into one JSON file an item,
  * which the site serves and which `shadcn add <address>/r/<item>.json` reads.
  *
- * Solid Glass's own components name one another by their GitHub address in the first, so that one
+ * Glaze's own components name one another by their GitHub address in the first, so that one
  * installed from a tag or a commit brings the others from the same one; and by the site's address
  * in the second, which is read by whatever version of the command line is at hand.
  *
- * Only what is Solid Glass's is published: the stylesheet, and the components that have a page in
- * content/solid/. Everything else in src/components/ui is shadcn/ui's and is installed from there.
+ * All components in src/components/ui/ and top-level blocks in src/blocks/ are published.
  */
 import { execSync } from "node:child_process"
 import { copyFileSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
@@ -27,9 +26,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..")
 const out = join(root, "public/r")
 const read = (path) => readFileSync(join(root, path), "utf8")
 // Where the site is served from, and the repository on GitHub.
-const origin = (process.env.SOLID_GLASS_ORIGIN ?? "https://glazeui.xyz").replace(/\/$/, "")
+const origin = (process.env.GLAZE_ORIGIN ?? process.env.SOLID_GLASS_ORIGIN ?? "https://glazeui.xyz").replace(/\/$/, "")
 const repo = "sumitttt4/glazeui"
-const ref = process.env.COLORWORK_REF ?? "main"
+const ref = process.env.GLAZE_REF ?? process.env.COLORWORK_REF ?? "main"
 
 const own = readdirSync(join(root, "content/solid"))
   .map((file) => file.replace(/\.mdx$/, ""))

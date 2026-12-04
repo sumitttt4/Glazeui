@@ -8,7 +8,10 @@ import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 import { CodeBlock, CopyButton, highlight } from "@/site/code"
 import { ComponentPreview, ComponentSource } from "@/site/component-preview"
-import { agents, components, docs, ordered, pages, resolveHref, urlOf, type Block, type Page } from "@/site/pages"
+import generated from "@/docs/generated.json"
+import { agents, components, docs, ordered, resolveHref, urlOf, type Block, type Page, type PageMeta } from "@/site/pages"
+
+const fullPages = generated as Page[]
 import { REPO } from "@/site/github"
 import { WIDGETS } from "@/site/widgets"
 
@@ -348,7 +351,7 @@ function DocShell({ title, description, url, toc, children }: { title: string; d
 export function DocPage({ section }: { section: "docs" | "components" }) {
   const { slug = "introduction" } = useParams()
   const { hash, key } = useLocation()
-  const page = pages.find((entry) => entry.slug === slug && (section === "docs" ? entry.section === "docs" : entry.section !== "docs"))
+  const page = fullPages.find((entry) => entry.slug === slug && (section === "docs" ? entry.section === "docs" : entry.section !== "docs"))
   const manager = React.useState<Manager>("pnpm")
 
   // A link to a heading lands on it once the page is there.
@@ -374,7 +377,7 @@ export function DocPage({ section }: { section: "docs" | "components" }) {
   )
 }
 
-function ComponentGrid({ list }: { list: Page[] }) {
+function ComponentGrid({ list }: { list: PageMeta[] }) {
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-x-8 lg:gap-x-16 lg:gap-y-6 xl:gap-x-20">
       {list.map((page) => (

@@ -34,10 +34,10 @@ const WORST_SUGGESTIONS: PromptSuggestion[] = [
 
 const LONG_PASTE = "Here is the full contract. ".repeat(80).trim()
 const WORST_MESSAGES: ChatMessage[] = [
-  { id: "1", role: "user", content: "https://example.com/workspaces/acme/projects/q3-launch/docs/9f8e7d6c5b4a?tab=comments&filter=unresolved", files: ["Q3 Board Deck — FINAL (revised) v12 [approved by legal].pdf", "IMG_20250914_183022_HDR_portrait_edited_edited.HEIC"] },
+  { id: "1", role: "user", content: "https://example.com/workspaces/acme/projects/q3-launch/docs/9f8e7d6c5b4a?tab=comments&filter=unresolved", files: ["Q3 Board Deck - FINAL (revised) v12 [approved by legal].pdf", "IMG_20250914_183022_HDR_portrait_edited_edited.HEIC"] },
   { id: "2", role: "assistant", content: "Benachrichtigungseinstellungen\n\n<script>alert(1)</script> &amp; **not bold**\n\nconst x = 0.1 + 0.2 // 0.30000000000000004" },
   { id: "3", role: "user", content: LONG_PASTE },
-  { id: "4", role: "assistant", content: "Christopher Alexander Montgomery III signed off on the Q3 Board Deck — FINAL (revised) v12." },
+  { id: "4", role: "assistant", content: "Christopher Alexander Montgomery III signed off on the Q3 Board Deck - FINAL (revised) v12." },
 ]
 
 const WORST_SEGMENTS: TranscriptSegment[] = [

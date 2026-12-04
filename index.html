@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Glaze — Beautiful components, solid or glass</title>
+    <title>Glaze: Beautiful components, solid or glass</title>
     <meta name="description" content="Free React components: UI, AI &amp; voice and animated icons, each in four materials. Copy, install with one command, or hand it to your agent." />
     <link rel="canonical" href="https://glazeui.xyz/" />
     <meta property="og:url" content="https://glazeui.xyz/" />
-    <meta property="og:title" content="Glaze — Beautiful components, solid or glass" />
+    <meta property="og:title" content="Glaze: Beautiful components, solid or glass" />
     <link rel="icon" type="image/svg+xml" href="/glaze.svg" />
     <!-- The page's colour before the stylesheet arrives, so a page that is still loading is not white:
          the same two values as --background in src/solid-glass.css. -->
@@ -20,11 +20,11 @@
       (function () {
         // ?theme=light or ?theme=dark shows that one for this visit, without saving it.
         var saved = new URLSearchParams(location.search).get("theme")
-        try { saved = saved || localStorage.getItem("colorwork:theme") } catch (e) {}
-        document.documentElement.classList.toggle("dark", saved === "dark")
+        try { saved = saved || localStorage.getItem("glaze:theme") || localStorage.getItem("colorwork:theme") } catch (e) {}
+        document.documentElement.classList.toggle("dark", saved !== "light")
         // ?material=glass|frost|aurora|solid, else the saved one, else Normal.
         var material = new URLSearchParams(location.search).get("material")
-        try { material = material || localStorage.getItem("colorwork:material") } catch (e) {}
+        try { material = material || localStorage.getItem("glaze:material") || localStorage.getItem("colorwork:material") } catch (e) {}
         document.documentElement.dataset.material = /^(solid|glass|frost|aurora)$/.test(material || "") ? material : "solid"
       })()
     </script>

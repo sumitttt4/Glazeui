@@ -41,8 +41,8 @@ const SQUARE = [
 
 /**
  * A point in space, seen from in front: nearer is larger and brighter, farther
- * is smaller and dimmer. That is all the depth there is — no shading, no
- * blur — and it is enough for three points going round to read as turning in
+ * is smaller and dimmer. That is all the depth there is (no shading, no
+ * blur), and it is enough for three points going round to read as turning in
  * three dimensions instead of sliding about on the page.
  */
 const EYE = 15
@@ -176,12 +176,12 @@ const gather: Figure = (t) => {
 
 /**
  * The figures. Each is where the three points are, how bright and how large,
- * at a time in seconds — a function rather than a keyframe animation, because
+ * at a time in seconds: a function rather than a keyframe animation, because
  * two functions can be blended and two CSS animations cannot. That is what
  * lets one figure turn into the next.
  */
 const FIGURES: Record<Activity, Figure> = {
-  // They circle one another, turning the question over — flat at first, then
+  // They circle one another, turning the question over: flat at first, then
   // leaning into depth: a ring seen at an angle, three rings at once, the
   // triangle turning about its own upright.
   thinking: inTurn([spin, ring, atom, tumble], 4.5),
@@ -220,7 +220,7 @@ const RADIUS = 1.7
 
 /**
  * The sign that a turn is going, and of what it is doing: three points of
- * light — the three corners of a triangle — and a way of moving for each
+ * light (the three corners of a triangle) and a way of moving for each
  * kind of work. The points are always the same three; what changes is the
  * figure they make.
  *

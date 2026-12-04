@@ -12,7 +12,7 @@
  * Solid Glass stands between flat design and liquid glass. Every surface is a
  * thick pane of smoky glass with very little see-through: from a distance it
  * reads as solid, and only close up as glass. What makes it glass is at its
- * edges — a line of light along the top, a hairline all round, a shadow
+ * edges: a line of light along the top, a hairline all round, a shadow
  * gathered underneath. The face itself is neutral grey: it takes no colour
  * from what is behind it, bends nothing and does not flow.
  *
@@ -171,7 +171,7 @@
   --well-rim: oklch(1 0 0 / 85%);
   /* The line a field is drawn in while it is being typed into. */
   --focus-line: oklch(0.2 0 0 / 50%);
-  /* A knob — a switch's thumb, a slider's — is the brightest pane there is. */
+  /* A knob (a switch's thumb, a slider's) is the brightest pane there is. */
   --knob: oklch(1 0 0);
   --knob-shade: oklch(0.3 0.06 265 / 30%);
   /* A mark in a chart is a pane standing on its edge. */
@@ -379,8 +379,8 @@
 /* A pane: the rim on top, the hairline all round, the shadow below.
 
    A pane gives up whatever border it was given. Its lines are drawn inside
-   its edge and its hairline outside, and a border between the two — even a
-   see-through one — shows as a second ring round the pane. */
+   its edge and its hairline outside, and a border between the two (even a
+   see-through one) shows as a second ring round the pane. */
 .glass-panel,
 .bg-card {
   border-width: 0;
@@ -423,7 +423,7 @@
 
 /* The button that asks to be pressed is glass too, and the most solid there
    is: a pane the colour of the ink, with nothing showing through. What makes
-   it glass is the same as everywhere else, at its edges — the line of light
+   it glass is the same as everywhere else, at its edges: the line of light
    along the top, a line of shade along the bottom where the pane turns away,
    a hairline round it, and the shadow it stands on. The face stays flat,
    and lets through just enough of what is behind it for the line of light to
@@ -491,15 +491,15 @@
     inset 0 -1px 0 color-mix(in oklch, var(--primary-under) 45%, transparent),
     var(--tw-ring-shadow, 0 0 #0000);
 }
-/* A box to tick that was drawn by hand — a square that turns the colour of ink
-   when its row is chosen, as in a list of calendars — is a checkbox, and is
+/* A box to tick that was drawn by hand (a square that turns the colour of ink
+   when its row is chosen, as in a list of calendars) is a checkbox, and is
    finished as one: the same corners, and (below) the same pane or groove. */
 [class*="data-[active=true]:bg-sidebar-primary"] {
   border-radius: 4px;
 }
 
-/* A switch, a box and a radio have to keep their border — what is inside them
-   is placed by it, and without it a switch's knob sits off centre — so on
+/* A switch, a box and a radio have to keep their border: what is inside them
+   is placed by it, and without it a switch's knob sits off centre, so on
    these the two lines are the border itself: its top the colour of the light,
    its bottom the colour of the shade, over the pane's own fill. */
 [data-slot="switch"][data-checked],
@@ -540,12 +540,12 @@
 /* ---- Every other pane -------------------------------------------------------
 
    Nothing in Solid Glass is a flat fill. What follows goes through the rest of
-   what shadcn/ui paints with one — by the names its parts already carry — and
+   what shadcn/ui paints with one, by the names its parts already carry, and
    gives each the edge of the glass it is. */
 
 /* shadcn/ui rounds a control with `rounded-lg`, the full radius. At this
    theme's radius that turns a button or a field 32 pixels high into a pill,
-   so a control that asks for it gets the control's radius instead — by
+   so a control that asks for it gets the control's radius instead, by
    turning the variable down on that element, which leaves every corner
    utility (a group's squared inner corners, a size's own radius, a
    `rounded-full` passed in) working as written. */
@@ -559,8 +559,8 @@
   --radius: var(--radius-control);
 }
 
-/* A bare box — a border, a radius and nothing in it, the frame shadcn/ui's
-   examples and most people's own markup put round a row or a list — is the
+/* A bare box (a border, a radius and nothing in it, the frame shadcn/ui's
+   examples and most people's own markup put round a row or a list) is the
    thinnest pane: the panel's fill, a hairline, a faint line of light on top.
    Anything that names a fill of its own (`bg-…`), a dashed outline, or a part
    with a `data-slot` is left to say what it is. */
@@ -575,8 +575,8 @@
   box-shadow: inset 0 1px 0 var(--glass-inner);
 }
 
-/* A box with a quiet fill and nothing else — the placeholder a layout is
-   sketched with, a well for a picture — is a pane too, the thinnest: its fill
+/* A box with a quiet fill and nothing else (the placeholder a layout is
+   sketched with, a well for a picture) is a pane too, the thinnest: its fill
    stays as written and it gains the hairline and the faint line of light. */
 :is(div, li, section):not([data-slot]):is(.bg-muted, .bg-muted\/50)[class*="rounded-"],
 :is([data-slot="aspect-ratio"], [data-slot="attachment-media"], [data-slot="avatar-fallback"], [data-slot="avatar-group-count"]).bg-muted {
@@ -585,8 +585,8 @@
     inset 0 0 0 1px var(--glass-edge);
 }
 
-/* A small tile of ink — the square a logo sits on, in a sidebar's header or
-   above a form — is the primary button's pane at the size of an icon: lit
+/* A small tile of ink (the square a logo sits on, in a sidebar's header or
+   above a form) is the primary button's pane at the size of an icon: lit
    along the top, shaded along the bottom. Its corners are a share of its
    size, so a tile of 24 pixels is not rounded off into a dot. */
 .bg-sidebar-primary,
@@ -633,7 +633,7 @@
    asked only for "button" would walk past it. */
 
 /* Buttons that do not ask to be pressed are clear glass. Outline keeps its
-   border — a group of buttons joins them by it — so the border is the
+   border (a group of buttons joins them by it), so the border is the
    hairline, one colour all the way round, and the line of light is drawn just
    inside it. (Lighting the border's own top side breaks at the corners, where
    a white top meets a grey side.) Secondary is drawn the same way in a
@@ -723,8 +723,8 @@
     0 3px 8px -3px var(--glass-lift);
 }
 
-/* Small blocks that only hold something — a key, initials, a chip, an
-   attachment — are clear glass: the line of light and the hairline, inside
+/* Small blocks that only hold something (a key, initials, a chip, an
+   attachment) are clear glass: the line of light and the hairline, inside
    their own edge. */
 [data-slot="kbd"],
 [data-slot="combobox-chip"],
@@ -763,8 +763,8 @@
     inset 0 0 0 1px var(--glass-edge);
 }
 
-/* A choice drawn as a card — a radio or a switch with its label and a line
-   under it, one answer of several — is the thinnest pane, and the one that is
+/* A choice drawn as a card (a radio or a switch with its label and a line
+   under it, one answer of several) is the thinnest pane, and the one that is
    chosen wears the clear glass every chosen thing wears. */
 [data-slot="field-label"]:has(> [data-slot="field"]),
 [data-slot="questionnaire-choice"] {
@@ -1051,8 +1051,8 @@
     inset 0 0 0 1px oklch(0 0 0 / 8%);
 }
 
-/* A tick in a disc of ink — the mark beside each line of a list of what is
-   included — is a checked box made round: the pane is the icon's own box,
+/* A tick in a disc of ink (the mark beside each line of a list of what is
+   included) is a checked box made round: the pane is the icon's own box,
    rounded off, with the box's line of light, its shade along the bottom and a
    hairline of the ink's own colour. The disc and the ring the icon draws are
    put out, so the tick sits on the pane. */
@@ -1090,7 +1090,7 @@ svg.fill-primary:has(> circle) > circle {
 
 /* The one state. What is chosen, held open, or under the pointer in a menu
    is a small pane of clear glass rather than a flat grey fill: a faint tint,
-   a line of light along the top and a hairline round it. Nothing more — no
+   a line of light along the top and a hairline round it. Nothing more: no
    gradient and no shadow, or a row in a list starts to look like a raised
    button. One look for all three, so "this one" reads the same in a sidebar,
    in a menu and on a tab.
@@ -1138,7 +1138,7 @@ svg.fill-primary:has(> circle) > circle {
    theme's own step, strong enough to see on a white pane as on a dark one. */
 /* Held open is the same step, pointer or not. (:where keeps these as weak as
    the utilities they stand in for, so anything the theme says about a
-   particular part — a picked day in a calendar — still wins.) */
+   particular part (a picked day in a calendar) still wins.) */
 :where(.aria-expanded\:bg-muted)[aria-expanded="true"],
 :where(.data-open\:bg-accent, .data-popup-open\:bg-accent):is([data-open]:not([data-open="false"]), [data-popup-open], [data-state="open"]) {
   background-color: var(--hover);
@@ -1275,7 +1275,7 @@ svg.fill-primary:has(> circle) > circle {
   }
 
   /* A standing glow so a bar reads as live even between sweeps, plus the
-     sweep itself. The highlight is a third of the bar wide — across the whole
+     sweep itself. The highlight is a third of the bar wide; across the whole
      width it washes out into a gradient nobody can see moving. */
   .progress-glow {
     position: relative;
@@ -1394,7 +1394,7 @@ svg.fill-primary:has(> circle) > circle {
 }
 
 /* A field the browser has filled in keeps the page's colours. Left alone,
-   Chrome paints it pale yellow with black text — a lit rectangle on a dark
+   Chrome paints it pale yellow with black text, a lit rectangle on a dark
    pane. The fill cannot be turned off, only outlasted. */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,

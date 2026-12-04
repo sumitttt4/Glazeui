@@ -36,7 +36,7 @@ export function TokenCounter({
   const over = raw > 1
   const color = levelColor(ratio)
   // Never round a sliver up to nothing or a near-full window up to full.
-  const pct = !hasLimit ? "—" : over ? `${Math.round(raw * 100)}%` : safeUsed > 0 && raw < 0.01 ? "<1%" : `${Math.min(99, Math.floor(raw * 100))}%`
+  const pct = !hasLimit ? "-" : over ? `${Math.round(raw * 100)}%` : safeUsed > 0 && raw < 0.01 ? "<1%" : `${Math.min(99, Math.floor(raw * 100))}%`
   const label = raw >= 1 && !over ? "100%" : pct
   const r = 7
   const c = 2 * Math.PI * r
@@ -80,7 +80,7 @@ export function TokenCounter({
             <li className="flex items-center gap-2">
               <span className="bg-muted size-2 rounded-full ring-1 ring-current/20" />
               <span className="text-muted-foreground flex-1">Free</span>
-              <span className="text-muted-foreground font-mono tabular-nums">{hasLimit ? fmt(Math.max(0, limit - safeUsed)) : "—"}</span>
+              <span className="text-muted-foreground font-mono tabular-nums">{hasLimit ? fmt(Math.max(0, limit - safeUsed)) : "-"}</span>
             </li>
           </ul>
         )}

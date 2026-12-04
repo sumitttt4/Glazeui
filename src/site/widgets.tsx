@@ -17,7 +17,7 @@ function Thickness() {
           <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-xl border bg-transparent">
             {/* what is behind the pane: the thicker the glass, the less of this shows */}
             <p aria-hidden className="absolute inset-x-0 px-3 font-mono text-[13px] leading-[1.35] break-all text-foreground/55 select-none">
-              {"solid glass · ".repeat(30)}
+              {"glaze ui · ".repeat(30)}
             </p>
             <div className={cn("relative flex h-20 w-[78%] items-center justify-center rounded-lg text-[13px]", pane.cls)}>{pane.name}</div>
           </div>
@@ -84,5 +84,5 @@ function OneState() {
   )
 }
 
-/** The live figures a page of Solid Glass's own documentation can ask for by name. */
+/** The live figures a documentation page can ask for by name. */
 export const WIDGETS: Record<string, React.ComponentType> = { Compare, Thickness, Finish, OneState }

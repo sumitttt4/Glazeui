@@ -4,7 +4,7 @@ import * as React from "react";
  * The blocks: whole screens made of the components. A block is shown on the Blocks page in a frame
  * of its own (`/view/<name>`), so it gets a real window to lay itself out in.
  *
- * Solid Glass's own are single files at the top of this folder, and are in its registry. The ones
+ * Glaze's own are single files at the top of this folder, and are in its registry. The ones
  * in folders are shadcn/ui's, shown here in the material; they are installed from shadcn/ui, as its
  * components are.
  */
@@ -15,72 +15,80 @@ export type Block = {
   category: "Agents" | "Dashboard" | "Sidebar" | "Login";
   /** Shown first, under Featured. */
   featured?: boolean;
-  /** Solid Glass's own, installed from its registry; otherwise shadcn/ui's, installed from there. */
+  /** Glaze's own, installed from its registry; otherwise shadcn/ui's, installed from there. */
   own?: boolean;
+  /** Whether the block page embeds Glaze's shared Overview placeholder. */
+  overview?: boolean;
   /** How tall a window it is shown in. */
   height?: number;
   /** Said beside the code, where what is shown is not quite what the command installs. */
   note?: string;
-  files: { path: string; source: string }[];
+  files: { path: string; load: () => Promise<string> }[];
   component: React.LazyExoticComponent<React.ComponentType>;
 };
 
 const sources = import.meta.glob<string>(
   ["/src/blocks/**/*.tsx", "/src/blocks/**/*.json"],
-  { query: "?raw", import: "default", eager: true },
+  { query: "?raw", import: "default" },
 );
 const pages = import.meta.glob<{ default: React.ComponentType }>([
   "/src/blocks/*.tsx",
   "/src/blocks/*/page.tsx",
 ]);
 
-/** The files a block is made of, the page first. */
-function filesOf(name: string, own?: boolean) {
-  if (own)
+function transformSource(name: string, path: string, raw: string) {
+  return (path === "page.tsx"
+    ? raw.replace(/^export const (?:iframeHeight|description) = [^\n]*\n\n?/gm, "")
+    : raw)
+    .replaceAll(`@/blocks/${name}/`, "@/")
+    .replaceAll("@/blocks/shared/", "@/shared/");
+}
+
+/** The files a block is made of, the page first, loaded lazily when inspected. */
+function filesOf(name: string, own?: boolean, overview?: boolean) {
+  if (own) {
+    const load = sources[`/src/blocks/${name}.tsx`];
     return [
       {
         path: `components/${name}.tsx`,
-        source: sources[`/src/blocks/${name}.tsx`],
+        load: () => load().then((raw) => transformSource(name, `components/${name}.tsx`, raw)),
       },
     ];
+  }
   const prefix = `/src/blocks/${name}/`;
   const files = Object.keys(sources)
     .filter((path) => path.startsWith(prefix))
-    .map((path) => ({ path: path.slice(prefix.length), source: sources[path] }))
+    .map((key) => {
+      const path = key.slice(prefix.length);
+      return {
+        path,
+        load: () => sources[key]().then((raw) => transformSource(name, path, raw)),
+      };
+    })
     .sort(
       (a, b) =>
         Number(b.path === "page.tsx") - Number(a.path === "page.tsx") ||
         a.path.localeCompare(b.path),
     );
   // The page that fills a sidebar block's empty boxes is shared by them, and shown with each.
-  if (files[0]?.source.includes(OVERVIEW))
+  if (overview) {
+    const loadOverview = sources["/src/blocks/shared/overview.tsx"];
     files.push({
       path: "shared/overview.tsx",
-      source: sources["/src/blocks/shared/overview.tsx"],
+      load: () => loadOverview().then((raw) => transformSource(name, "shared/overview.tsx", raw)),
     });
-  // Previews use the site's block folders; copied files live at the paths shown above.
-  return files.map((file) => ({
-    ...file,
-    // shadcn/ui's preview metadata is not a supported Next App Router page export.
-    source: (file.path === "page.tsx"
-      ? file.source.replace(/^export const (?:iframeHeight|description) = [^\n]*\n\n?/gm, "")
-      : file.source)
-      .replaceAll(`@/blocks/${name}/`, "@/")
-      .replaceAll("@/blocks/shared/", "@/shared/"),
-  }));
+  }
+  return files;
 }
 
-const OVERVIEW = "@/blocks/shared/overview";
 const FILLED =
-  "From shadcn/ui the page comes with empty boxes where this one has <Overview />: a page of Solid Glass's own, shown with the block's files.";
+  "From shadcn/ui the page comes with empty boxes where this one has <Overview />: a page of Glaze's own, shown with the block's files.";
 
 const block = (entry: Omit<Block, "files" | "component">): Block => {
-  const files = filesOf(entry.name, entry.own);
+  const files = filesOf(entry.name, entry.own, entry.overview);
   return {
     ...entry,
-    note: files.some((file) => file.path === "shared/overview.tsx")
-      ? FILLED
-      : undefined,
+    note: entry.overview ? FILLED : undefined,
     files,
     component: React.lazy(
       pages[
@@ -116,30 +124,35 @@ export const blocks: Block[] = [
     description: "A sidebar that collapses to icons",
     category: "Sidebar",
     featured: true,
+    overview: true,
   }),
   block({
     name: "sidebar-03",
     title: "Sidebar",
     description: "A sidebar with submenus",
     category: "Sidebar",
+    overview: true,
   }),
   block({
     name: "sidebar-08",
     title: "Sidebar",
     description: "An inset sidebar with secondary navigation",
     category: "Sidebar",
+    overview: true,
   }),
   block({
     name: "sidebar-15",
     title: "Sidebar",
     description: "A left and right sidebar",
     category: "Sidebar",
+    overview: true,
   }),
   block({
     name: "sidebar-16",
     title: "Sidebar",
     description: "A sidebar with a sticky site header",
     category: "Sidebar",
+    overview: true,
   }),
   block({
     name: "login-04",

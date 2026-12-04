@@ -1,7 +1,8 @@
 import { useCallback, useSyncExternalStore } from "react"
 
 type Theme = "dark" | "light"
-const KEY = "colorwork:theme"
+const KEY = "glaze:theme"
+const LEGACY_KEY = "colorwork:theme"
 const listeners = new Set<() => void>()
 const read = (): Theme => (document.documentElement.classList.contains("dark") ? "dark" : "light")
 
@@ -21,6 +22,7 @@ export function useTheme() {
     document.documentElement.classList.toggle("dark", next === "dark")
     try {
       localStorage.setItem(KEY, next)
+      localStorage.removeItem(LEGACY_KEY)
     } catch {
       // private mode: the choice lasts for this visit
     }

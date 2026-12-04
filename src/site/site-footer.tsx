@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 
-import { SolidGlassMark } from "@/site/logo"
+import { GlazeMark } from "@/site/logo"
 import { REPO_URL } from "@/site/github"
 
 const PORTFOLIO = "https://sumitsharma.pro"
@@ -12,7 +12,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-[1400px] flex-col gap-8 px-4 py-10 text-sm sm:px-6 md:flex-row md:items-start md:justify-between lg:px-8">
         <div className="flex max-w-sm flex-col gap-3">
           <Link to="/" className="flex items-center gap-2 text-[17px] font-semibold tracking-[-0.03em]">
-            <SolidGlassMark className="size-5" />
+            <GlazeMark className="size-5" />
             Glaze
           </Link>
           <p className="leading-relaxed text-muted-foreground">Free React components, solid or glass. Apache 2.0 licensed.</p>
@@ -28,6 +28,7 @@ export function SiteFooter() {
           <Link className={link} to="/components?filter=AI+%26+Voice&component=chat-window">AI and voice</Link>
           <Link className={link} to="/components?filter=Icons&component=animated-icons">Animated icons</Link>
           <Link className={link} to="/blocks">Blocks</Link>
+          <Link className={link} to="/studies/light">Light studies</Link>
           <Link className={link} to="/docs/installation">Installation</Link>
           <Link className={link} to="/docs/about">About</Link>
           <a className={link} href={REPO_URL} target="_blank" rel="noreferrer">GitHub</a>

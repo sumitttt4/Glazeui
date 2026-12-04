@@ -9,7 +9,7 @@ import { Toaster } from "@/components/ui/sonner"
 import { StatusGlyph } from "@/components/ui/status-glyph"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import { CodeBlock } from "@/site/code"
-import { addCommand } from "@/site/github"
+import { addCommand, REPO } from "@/site/github"
 import { PageActions, PageHeader, PageHeaderDescription, PageHeaderHeading } from "@/site/page-header"
 import { useTheme } from "@/site/theme"
 
@@ -29,14 +29,27 @@ function BlockViewer({ block }: { block: Block }) {
   const [round, setRound] = React.useState(0)
   const { isCopied, copyToClipboard } = useCopyToClipboard()
   const [file, setFile] = React.useState(0)
+  const [source, setSource] = React.useState("")
   // The frame is kept out of sight until what is in it has been drawn: a window that is still
   // loading is white for a moment, and on a dark page that is a flash.
   const frame = `${theme}-${round}`
   const [drawn, setDrawn] = React.useState("")
-  // Solid Glass's own come from its registry; shadcn/ui's from shadcn/ui, and take the material from the stylesheet.
+  // Glaze's own come from its registry; shadcn/ui's from shadcn/ui, and take the material from the stylesheet.
   const command = block.own ? addCommand(block.name) : `npx shadcn@latest add ${block.name}`
   // The frame is a window of its own: it is told the theme, and loaded again when the theme changes.
   const address = `${base}/view/${block.name}?theme=${theme}`
+
+  React.useEffect(() => {
+    if (view !== "code") return
+    let live = true
+    setSource("")
+    void block.files[file]?.load().then((text) => {
+      if (live) setSource(text)
+    })
+    return () => {
+      live = false
+    }
+  }, [view, file, block])
 
   return (
     <section id={block.name} className="scroll-mt-24">
@@ -81,7 +94,7 @@ function BlockViewer({ block }: { block: Block }) {
         </div>
         <Button variant="outline" size="sm" className="max-w-full font-mono text-xs" onClick={() => copyToClipboard(command)}>
           {isCopied ? <CheckIcon /> : <TerminalIcon />}
-          <span className="truncate">npx shadcn add {block.name}</span>
+          <span className="truncate">npx shadcn add {block.own ? `${REPO}/${block.name}` : block.name}</span>
         </Button>
       </div>
 
@@ -124,7 +137,7 @@ function BlockViewer({ block }: { block: Block }) {
             className="my-0 min-w-0 flex-1 [&_pre]:max-h-[720px]"
             title={block.files[file].path}
             lang={block.files[file].path.endsWith(".json") ? "json" : "tsx"}
-            code={block.files[file].source}
+            code={source}
           />
         </div>
       )}

@@ -410,36 +410,30 @@ function InstallSection() {
 function ProSection() {
   return (
     <section className="home-section" aria-labelledby="pro-title">
-      <div className="hero-stage dark relative isolate overflow-hidden rounded-[28px]" style={{ "--primary": PRO_STAGE.accent } as React.CSSProperties}>
-        <div aria-hidden className="absolute inset-0 -z-10">
-          <PRO_STAGE.Art still className="size-full" />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,oklch(0.08_0.02_40/88%)_0%,oklch(0.08_0.02_40/55%)_45%,transparent_75%)]" />
+      <div className="bg-card flex flex-col gap-8 rounded-[28px] p-8 sm:p-12 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-xl">
+          <p className="text-muted-foreground text-sm">Glaze Pro · Early access</p>
+          <h2 id="pro-title" className="font-display mt-3 text-[1.75rem] leading-[1.15] text-balance sm:text-[2.5rem] sm:leading-[1.1]">
+            The rest of the product, already built
+          </h2>
+          <p className="text-muted-foreground mt-4 text-base leading-[1.6] sm:text-[17px]">
+            100 production blocks with every state designed, three starter apps and a private registry for your agent. $49 once.
+          </p>
         </div>
-        <div data-material="glass" style={stageAccent(PRO_STAGE)} className="text-foreground flex flex-col gap-8 p-8 sm:p-12 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-xl">
-            <p className="text-primary text-sm font-semibold">Glaze Pro · Early access</p>
-            <h2 id="pro-title" className="font-display mt-3 text-[1.75rem] leading-[1.15] text-balance sm:text-[2.5rem] sm:leading-[1.1]">
-              The rest of the product, already lit
-            </h2>
-            <p className="text-muted-foreground mt-4 text-base leading-[1.6] sm:text-[17px]">
-              100 production blocks with every state designed, three starter apps and a private registry for your agent. Pay once.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Button size="lg" nativeButton={false} render={<Link to="/pro" />}>
-              See Pro, $49 once
-            </Button>
-            <Button size="lg" variant="outline" nativeButton={false} render={<Link to="/pro#join" />}>
-              3 blocks free
-            </Button>
-          </div>
+        <div className="flex flex-wrap gap-3">
+          <Button size="lg" nativeButton={false} render={<Link to="/pro" />}>
+            See Glaze Pro
+          </Button>
+          <Button size="lg" variant="outline" nativeButton={false} render={<Link to="/pro#join" />}>
+            3 blocks free
+          </Button>
         </div>
       </div>
     </section>
   )
 }
 
-const PRO_STAGE = LIGHT_STAGES.find((s) => s.slug === "genda")!
+
 
 export default function Library() {
   return (

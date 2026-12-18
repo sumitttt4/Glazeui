@@ -1,0 +1,175 @@
+.collection-lab {
+  scroll-margin-top: 76px;
+  color: #f6eee8;
+  --hair: #fff3da1c;
+  --gold: #ffc792;
+  min-width: 0;
+}
+.collection-lab .lab-title,
+.collection-lab .lab-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.collection-lab .lab-title {
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+.collection-lab .lab-title p,
+.collection-lab .lab-title span,
+.collection-lab aside small {
+  font: 11px/1.6 monospace;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+.collection-lab h2 {
+  font-size: clamp(32px, 4vw, 52px);
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  margin-top: 10px;
+}
+.collection-lab .lab-body {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 20px;
+}
+.collection-lab aside {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.collection-lab :is(aside, .lab-tools) :is(input, button, a, select) {
+  display: inline-block;
+  cursor: pointer;
+  border-radius: 12px;
+  color: #e7ded7;
+  padding: 9px 13px;
+  background: #1e1c1c;
+  border: 1px solid var(--hair);
+  font-size: 13px;
+  line-height: 1.5;
+  text-transform: capitalize;
+}
+.collection-lab aside input {
+  cursor: text;
+  text-transform: none;
+}
+.collection-lab :is(aside, .lab-tools) :is(button, a):hover {
+  background: #36302a;
+}
+.collection-lab .lab-tools [aria-pressed="true"],
+.collection-lab .lab-actions a {
+  background: #ffca94;
+  color: #231a13;
+}
+.collection-lab .lab-actions a:hover {
+  background: #ffddbd;
+}
+.collection-lab .lab-list {
+  position: relative;
+  overflow: auto;
+  max-height: 560px;
+  scrollbar-width: thin;
+  scrollbar-color: #564941 transparent;
+}
+.collection-lab .lab-list button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 9px;
+}
+.collection-lab .lab-list button span {
+  color: #bbb0a7;
+  font: 11px monospace;
+}
+.collection-lab .lab-list button[aria-current] {
+  background: #ffbd8017;
+  color: var(--gold);
+  border-color: #ffbd8044;
+}
+.collection-lab :is(.lab-tools, aside) :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+.collection-lab .lab-main {
+  min-width: 0;
+  padding: 22px;
+  border-radius: 24px;
+  border: 1px solid var(--hair);
+  background: #161517;
+  align-self: start;
+}
+.collection-lab .lab-main > p {
+  font-size: 14px;
+  color: #cdc6bf;
+  margin: 10px 0 18px;
+}
+.collection-lab .lab-main > p.lab-note {
+  font-size: 12px;
+}
+.collection-lab .lab-tools:first-child {
+  justify-content: space-between;
+}
+.collection-lab .lab-tools:first-child button {
+  margin-left: 4px;
+}
+.collection-lab .lab-stage {
+  margin: 16px 0;
+  min-height: 380px;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(14px, 3vw, 38px);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 20% 25%, #ba5d2a, transparent 44%),
+    radial-gradient(ellipse at 90% 85%, #713423, transparent 48%), #100f16;
+  box-shadow: inset 1px 1px #ffffff16;
+}
+.collection-lab .lab-stage[data-finish="aurora"] {
+  background:
+    radial-gradient(ellipse at 16% 20%, #1a8d87, transparent 60%),
+    radial-gradient(ellipse at 90% 90%, #be5f32, transparent 55%), #161734;
+}
+.collection-lab .lab-stage[data-finish="solid"] {
+  background: #262528;
+}
+.collection-lab .lab-actions {
+  border-top: 1px solid var(--hair);
+  padding-top: 16px;
+}
+.collection-lab .lab-main > code {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 940px) {
+  .collection-lab .lab-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .collection-lab aside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .collection-lab aside > * {
+    min-width: 0;
+  }
+  .collection-lab .lab-list {
+    grid-column: 1/-1;
+    max-height: 142px;
+  }
+  .collection-lab .lab-main {
+    padding: 12px;
+  }
+  .collection-lab .lab-stage {
+    padding: 8px;
+  }
+  .collection-lab aside small {
+    grid-column: 1/-1;
+  }
+}

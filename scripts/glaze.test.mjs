@@ -85,7 +85,7 @@ test("registry.json and generated artifacts reference existing files with no leg
   }
 
   const llms = readFileSync(join(root, "public/llms.txt"), "utf8")
-  assert.match(llms, /sumitttt4\/glazeui\/glaze#main/)
+  assert.ok(llms.includes("https://glazeui.xyz/r/glaze.json"))
 })
 
 test("core Glaze UI and AI/voice components render valid accessible markup in SSR", async () => {

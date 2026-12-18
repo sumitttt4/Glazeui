@@ -1,3 +1,4 @@
+import libraryBlocks from "@/collection.json"
 import * as React from "react"
 import { MenuIcon, SearchIcon } from "lucide-react"
 import { Link, useLocation, useNavigate } from "react-router-dom"
@@ -14,7 +15,11 @@ import {
   CommandList,
 } from "@/components/ui/command"
 import { Kbd } from "@/components/ui/kbd"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 import { Separator } from "@/components/ui/separator"
 import { GlazeMark } from "@/site/logo"
 import { GitHubButton, REPO_URL } from "@/site/github"
@@ -38,9 +43,13 @@ import catalog from "@/site/catalog.generated.json"
 
 const NAV = [
   { href: "/components", label: "Components" },
-  { href: "/components?filter=AI+%26+Voice&component=chat-window", label: "AI" },
+  {
+    href: "/components?filter=AI+%26+Voice&component=chat-window",
+    label: "AI",
+  },
   { href: "/components?filter=Icons&component=animated-icons", label: "Icons" },
   { href: "/blocks", label: "Blocks" },
+  { href: "/pro", label: "Pro" },
   { href: "/docs", label: "Docs" },
 ]
 
@@ -51,9 +60,15 @@ const NAV = [
 function tabOf(pathname: string, search: string) {
   if (pathname === "/components") {
     const filter = new URLSearchParams(search).get("filter")
-    return filter === "AI & Voice" ? NAV[1].href : filter === "Icons" ? NAV[2].href : NAV[0].href
+    return filter === "AI & Voice"
+      ? NAV[1].href
+      : filter === "Icons"
+        ? NAV[2].href
+        : NAV[0].href
   }
-  return NAV.filter((item) => pathname === item.href || pathname.startsWith(`${item.href}/`)).sort((a, b) => b.href.length - a.href.length)[0]?.href
+  return NAV.filter(
+    (item) => pathname === item.href || pathname.startsWith(`${item.href}/`),
+  ).sort((a, b) => b.href.length - a.href.length)[0]?.href
 }
 
 function MainNav({ className }: { className?: string }) {
@@ -62,9 +77,17 @@ function MainNav({ className }: { className?: string }) {
   return (
     <nav className={cn("items-center gap-0", className)}>
       {/* the mark stands still: one that never stops moving reads as a page that shakes */}
-      <Link to="/" className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "mr-1 -ml-3 h-8 gap-2 px-2.5 text-sm")}>
+      <Link
+        to="/"
+        className={cn(
+          buttonVariants({ variant: "ghost", size: "sm" }),
+          "mr-1 -ml-3 h-8 gap-2 px-2.5 text-sm",
+        )}
+      >
         <GlazeMark className="size-5 -translate-y-px" />
-        <span className="text-[17px] font-semibold tracking-[-0.03em]">Glaze</span>
+        <span className="text-[17px] font-semibold tracking-[-0.03em]">
+          Glaze
+        </span>
       </Link>
       {NAV.map((item) => (
         <Link
@@ -76,7 +99,7 @@ function MainNav({ className }: { className?: string }) {
             buttonVariants({ variant: "ghost", size: "sm" }),
             // the tab you are on wears the one state, like the chosen row of any list
             "hidden h-8 px-2.5 text-sm font-medium text-muted-foreground hover:text-foreground lg:inline-flex",
-            tab === item.href && "text-foreground"
+            tab === item.href && "text-foreground",
           )}
         >
           {item.label}
@@ -121,12 +144,15 @@ function Matched({ text, query }: { text: string; query: string }) {
     <span className="text-muted-foreground">
       {parts.map((part, index) =>
         part.hit ? (
-          <mark key={index} className="bg-transparent text-foreground underline decoration-foreground/40 decoration-1 underline-offset-4">
+          <mark
+            key={index}
+            className="bg-transparent text-foreground underline decoration-foreground/40 decoration-1 underline-offset-4"
+          >
             {part.text}
           </mark>
         ) : (
           part.text
-        )
+        ),
       )}
     </span>
   )
@@ -135,7 +161,10 @@ function Matched({ text, query }: { text: string; query: string }) {
 /** Search across every page, opened from the bar or with ⌘K. */
 function CommandMenu() {
   // ?search=tabs opens the page with the search already made, so a search can be linked to.
-  const linked = React.useMemo(() => new URLSearchParams(window.location.search).get("search") ?? "", [])
+  const linked = React.useMemo(
+    () => new URLSearchParams(window.location.search).get("search") ?? "",
+    [],
+  )
   const [open, setOpen] = React.useState(linked !== "")
   const [query, setQuery] = React.useState("")
   // typed in once the list is up, so the list picks its first result as it does for a keystroke
@@ -148,9 +177,18 @@ function CommandMenu() {
 
   React.useEffect(() => {
     const down = (event: KeyboardEvent) => {
-      if ((event.key === "k" && (event.metaKey || event.ctrlKey)) || event.key === "/") {
+      if (event.defaultPrevented) return
+      if (
+        (event.key === "k" && (event.metaKey || event.ctrlKey)) ||
+        event.key === "/"
+      ) {
         const target = event.target as HTMLElement | null
-        if (target?.isContentEditable || target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return
+        if (
+          target?.isContentEditable ||
+          target instanceof HTMLInputElement ||
+          target instanceof HTMLTextAreaElement
+        )
+          return
         event.preventDefault()
         setOpen((value) => !value)
       }
@@ -172,7 +210,7 @@ function CommandMenu() {
         onClick={() => setOpen(true)}
         className="relative h-8 w-full justify-start rounded-md pl-2.5 font-normal text-muted-foreground shadow-none sm:pr-12 md:w-48 lg:w-56 xl:w-64"
       >
-        <span className="hidden lg:inline-flex">Search components…</span>
+        <span className="hidden lg:inline-flex">Search Glaze…</span>
         <span className="inline-flex lg:hidden">Search…</span>
         <span className="absolute top-1.5 right-1.5 hidden gap-1 sm:flex">
           <Kbd>⌘</Kbd>
@@ -185,33 +223,77 @@ function CommandMenu() {
           setOpen(next)
           if (!next) setQuery("")
         }}
-        title="Search" description="Find a component or a docs page.">
+        title="Search"
+        description="Find a component, guide, block or starter."
+      >
         <Command>
-          <CommandInput placeholder="Search components and docs…" value={query} onValueChange={setQuery} />
+          <CommandInput
+            placeholder="Search docs, components and blocks…"
+            value={query}
+            onValueChange={setQuery}
+          />
           <CommandList>
             <CommandEmpty>No results found.</CommandEmpty>
             <CommandGroup heading="Sections">
               {docs.map((page) => (
-                <CommandItem key={page.slug} value={`docs ${page.title}`} onSelect={() => go(urlOf(page))}>
+                <CommandItem
+                  key={page.slug}
+                  value={`docs ${page.title}`}
+                  onSelect={() => go(urlOf(page))}
+                >
                   <SearchIcon />
                   <Matched text={page.title} query={query} />
                 </CommandItem>
               ))}
             </CommandGroup>
+            <CommandGroup heading="Glaze Pro">
+              <CommandItem
+                value="Glaze Pro price purchase account"
+                onSelect={() => go("/pro#pro-account")}
+              >
+                Glaze Pro · Lifetime access
+              </CommandItem>
+              {[
+                ["saas", "Meridian · SaaS Starter"],
+                ["docs", "Folio · Dev Docs"],
+                ["starter", "Diya · AI Workspace"],
+              ].map(([id, title]) => (
+                <CommandItem
+                  key={id}
+                  value={"starter " + title}
+                  onSelect={() => window.location.assign("/demos/" + id + "/")}
+                >
+                  <Matched text={title} query={query} />
+                  <span className="ml-auto text-xs text-muted-foreground">
+                    Preview
+                  </span>
+                </CommandItem>
+              ))}
+            </CommandGroup>
             <CommandGroup heading="Library">
               {catalog.map((entry) => (
-                <CommandItem key={entry.slug} value={`library ${entry.title} ${entry.category}`} onSelect={() => go(`/components?component=${entry.slug}`)}>
+                <CommandItem
+                  key={entry.slug}
+                  value={`library ${entry.title} ${entry.category}`}
+                  onSelect={() => go(`/components?component=${entry.slug}`)}
+                >
                   <span className="flex size-4 items-center justify-center">
                     <span className="size-1.5 rounded-full bg-primary" />
                   </span>
                   <Matched text={entry.title} query={query} />
-                  <span className="ml-auto text-xs text-muted-foreground">{entry.category}</span>
+                  <span className="ml-auto text-xs text-muted-foreground">
+                    {entry.category}
+                  </span>
                 </CommandItem>
               ))}
             </CommandGroup>
             <CommandGroup heading="Component docs">
               {components.map((page) => (
-                <CommandItem key={page.slug} value={`component ${page.title}`} onSelect={() => go(urlOf(page))}>
+                <CommandItem
+                  key={page.slug}
+                  value={`component ${page.title}`}
+                  onSelect={() => go(urlOf(page))}
+                >
                   <span className="flex size-4 items-center justify-center">
                     <span className="size-2 rounded-full border border-dashed border-current" />
                   </span>
@@ -221,11 +303,29 @@ function CommandMenu() {
             </CommandGroup>
             <CommandGroup heading="Agents">
               {agents.map((page) => (
-                <CommandItem key={page.slug} value={`agent ${page.title}`} onSelect={() => go(urlOf(page))}>
+                <CommandItem
+                  key={page.slug}
+                  value={`agent ${page.title}`}
+                  onSelect={() => go(urlOf(page))}
+                >
                   <span className="flex size-4 items-center justify-center">
                     <span className="size-2 rounded-full border border-dashed border-current" />
                   </span>
                   <Matched text={page.title} query={query} />
+                </CommandItem>
+              ))}
+            </CommandGroup>
+            <CommandGroup heading="Pro blocks">
+              {libraryBlocks.map((item) => (
+                <CommandItem
+                  key={item.name}
+                  value={"pro block " + item.title + " " + item.name}
+                  onSelect={() => go("/pro?block=" + item.name)}
+                >
+                  <Matched text={item.title} query={query} />
+                  <span className="ml-auto text-xs text-muted-foreground">
+                    Live block
+                  </span>
                 </CommandItem>
               ))}
             </CommandGroup>
@@ -240,24 +340,55 @@ function CommandMenu() {
 function MobileNav() {
   const [open, setOpen] = React.useState(false)
   const { material, setMaterial } = useMaterial()
-  const link = "flex h-9 items-center rounded-md px-2 text-[15px] font-medium outline-none hover:bg-accent focus-visible:bg-accent"
+  const link =
+    "flex h-9 items-center rounded-md px-2 text-[15px] font-medium outline-none hover:bg-accent focus-visible:bg-accent"
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger render={<Button variant="ghost" size="icon" className="glass-held size-8 lg:hidden" />}>
+      <PopoverTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            className="glass-held size-8 lg:hidden"
+          />
+        }
+      >
         <MenuIcon />
         <span className="sr-only">Menu</span>
       </PopoverTrigger>
-      <PopoverContent align="end" className="no-scrollbar max-h-[75svh] w-64 gap-0 overflow-y-auto p-2">
-        {[...NAV, ...docs.slice(1).map((page) => ({ href: urlOf(page), label: page.title }))]
-          .filter((item, index, all) => all.findIndex((entry) => entry.href === item.href) === index)
+      <PopoverContent
+        align="end"
+        className="no-scrollbar max-h-[75svh] w-64 gap-0 overflow-y-auto p-2"
+      >
+        {[
+          ...NAV,
+          ...docs
+            .slice(1)
+            .map((page) => ({ href: urlOf(page), label: page.title })),
+        ]
+          .filter(
+            (item, index, all) =>
+              all.findIndex((entry) => entry.href === item.href) === index,
+          )
           .map((item) => (
-            <Link key={item.href} to={item.href} className={link} onClick={() => setOpen(false)}>
+            <Link
+              key={item.href}
+              to={item.href}
+              className={link}
+              onClick={() => setOpen(false)}
+            >
               {item.label}
             </Link>
           ))}
         <Separator className="my-2" />
-        <p className="px-2 pb-1 text-xs font-medium text-muted-foreground">Finish</p>
-        <div className="grid grid-cols-2 gap-1 px-1 pb-1" role="radiogroup" aria-label="Finish">
+        <p className="px-2 pb-1 text-xs font-medium text-muted-foreground">
+          Finish
+        </p>
+        <div
+          className="grid grid-cols-2 gap-1 px-1 pb-1"
+          role="radiogroup"
+          aria-label="Finish"
+        >
           {MATERIALS.map((m) => (
             <button
               key={m.value}
@@ -267,7 +398,7 @@ function MobileNav() {
               onClick={() => setMaterial(m.value)}
               className={cn(
                 "flex h-8 items-center gap-2 rounded-md px-2 text-xs font-medium text-muted-foreground outline-none hover:bg-accent hover:text-foreground",
-                material === m.value && "glass-chosen text-foreground"
+                material === m.value && "glass-chosen text-foreground",
               )}
             >
               <Swatch material={m.value} />
@@ -275,7 +406,11 @@ function MobileNav() {
             </button>
           ))}
         </div>
-        <Link to="/studies/light" className={link} onClick={() => setOpen(false)}>
+        <Link
+          to="/studies/light"
+          className={link}
+          onClick={() => setOpen(false)}
+        >
           Light studies
         </Link>
       </PopoverContent>
@@ -291,7 +426,10 @@ function GitHubLink() {
       target="_blank"
       rel="noreferrer"
       title="GitHub"
-      className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "size-9 md:hidden")}
+      className={cn(
+        buttonVariants({ variant: "ghost", size: "icon" }),
+        "size-9 md:hidden",
+      )}
     >
       <GithubIcon size={18} />
       <span className="sr-only">GitHub</span>
@@ -317,13 +455,24 @@ function ModeSwitcher() {
 
 const SWATCH: Record<Material, string> = {
   solid: "bg-[var(--primary)]",
-  glass: "bg-[linear-gradient(135deg,oklch(1_0_0/70%),oklch(0.6_0.02_265/40%))]",
-  frost: "bg-[linear-gradient(135deg,oklch(0.8_0.15_200/80%),oklch(0.75_0.17_330/70%))]",
-  aurora: "bg-[conic-gradient(from_0deg,oklch(0.72_0.17_265),oklch(0.8_0.14_200),oklch(0.78_0.15_340),oklch(0.72_0.17_265))]",
+  glass:
+    "bg-[linear-gradient(135deg,oklch(1_0_0/70%),oklch(0.6_0.02_265/40%))]",
+  frost:
+    "bg-[linear-gradient(135deg,oklch(0.8_0.15_200/80%),oklch(0.75_0.17_330/70%))]",
+  aurora:
+    "bg-[conic-gradient(from_0deg,oklch(0.72_0.17_265),oklch(0.8_0.14_200),oklch(0.78_0.15_340),oklch(0.72_0.17_265))]",
 }
 
 function Swatch({ material }: { material: Material }) {
-  return <span aria-hidden className={cn("size-2.5 shrink-0 rounded-full ring-1 ring-black/10", SWATCH[material])} />
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "size-2.5 shrink-0 rounded-full ring-1 ring-black/10",
+        SWATCH[material],
+      )}
+    />
+  )
 }
 
 /** The site's finish, as a compact dropdown: the current one shown, all four a click away. */
@@ -333,35 +482,66 @@ function HeaderMaterial() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Button variant="ghost" size="sm" className="glass-held hidden h-8 gap-1.5 px-2.5 text-[13px] font-medium sm:inline-flex" />}
+        render={
+          <Button
+            variant="ghost"
+            size="sm"
+            className="glass-held hidden h-8 gap-1.5 px-2.5 text-[13px] font-medium sm:inline-flex"
+          />
+        }
         aria-label={`Finish: ${current.label}`}
       >
         <Swatch material={current.value} />
         {current.label}
-        <svg aria-hidden viewBox="0 0 16 16" className="size-3.5 text-muted-foreground" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          aria-hidden
+          viewBox="0 0 16 16"
+          className="size-3.5 text-muted-foreground"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <path d="m4.5 6.5 3.5 3.5 3.5-3.5" />
         </svg>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuGroup>
-        <DropdownMenuLabel className="text-xs text-muted-foreground">Finish</DropdownMenuLabel>
-        <DropdownMenuRadioGroup value={material} onValueChange={(value) => setMaterial(value as Material)}>
-          {MATERIALS.map((m) => (
-            <DropdownMenuRadioItem key={m.value} value={m.value} className="gap-2.5 py-1.5">
-              <Swatch material={m.value} />
-              <span className="flex flex-col">
-                <span>{m.label}</span>
-                <span className="text-xs text-muted-foreground">{m.note}</span>
-              </span>
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
+          <DropdownMenuLabel className="text-xs text-muted-foreground">
+            Finish
+          </DropdownMenuLabel>
+          <DropdownMenuRadioGroup
+            value={material}
+            onValueChange={(value) => setMaterial(value as Material)}
+          >
+            {MATERIALS.map((m) => (
+              <DropdownMenuRadioItem
+                key={m.value}
+                value={m.value}
+                className="gap-2.5 py-1.5"
+              >
+                <Swatch material={m.value} />
+                <span className="flex flex-col">
+                  <span>{m.label}</span>
+                  <span className="text-xs text-muted-foreground">
+                    {m.note}
+                  </span>
+                </span>
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem render={<Link to="/studies/light" />} className="py-1.5">
+        <DropdownMenuItem
+          render={<Link to="/studies/light" />}
+          className="py-1.5"
+        >
           <span className="flex flex-col">
             <span>Light studies</span>
-            <span className="text-xs text-muted-foreground">Genda, Mor, Diya, Kolam, Bawdi</span>
+            <span className="text-xs text-muted-foreground">
+              Genda, Mor, Diya, Kolam, Bawdi
+            </span>
           </span>
         </DropdownMenuItem>
       </DropdownMenuContent>
@@ -380,13 +560,25 @@ export function SiteHeader() {
               <CommandMenu />
             </div>
             <HeaderMaterial />
-            <Separator orientation="vertical" className="ml-1 hidden lg:block" />
+            <Separator
+              orientation="vertical"
+              className="ml-1 hidden lg:block"
+            />
             <GitHubLink />
             <GitHubButton size="sm" className="max-md:hidden" />
             <ModeSwitcher />
             <MobileNav />
             <Separator orientation="vertical" className="hidden lg:block" />
-            <Link to="/docs/installation" data-slot="button" data-variant="default" className={cn(buttonVariants({ size: "sm" }), "hidden h-8 rounded-[10px] px-3 text-[13px] lg:inline-flex")}>
+            <Link
+              to="/docs/installation"
+              data-slot="button"
+              data-variant="default"
+              data-install=""
+              className={cn(
+                buttonVariants({ size: "sm" }),
+                "hidden h-8 rounded-[10px] px-3 text-[13px] lg:inline-flex",
+              )}
+            >
               Get started
             </Link>
           </div>

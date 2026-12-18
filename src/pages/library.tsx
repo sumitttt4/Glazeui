@@ -35,6 +35,8 @@ import { ShaderStage } from "@/site/shader-stage"
 import { addCommand, GitHubButton, REPO_URL } from "@/site/github"
 import { LIGHT_STAGES, stageAccent, type LightStage } from "@/studies/light/stages"
 import "./home.css"
+import "@/site/edition.css"
+import {Engraving,inks} from "@/site/engraving"
 
 const count = (category: string) => catalog.filter((e) => e.category === category).length
 
@@ -198,7 +200,7 @@ function MaterialSwatch({ material }: { material: Material }) {
 
 function HeroShowcase() {
   const { material } = useMaterial()
-  const [stage, setStage] = React.useState<Stage>(material === "solid" ? "aurora" : material)
+  const [stage, setStage] = React.useState<Stage>(material === "solid" ? "diya" : material)
   const study = LIGHT_STAGES.find((s) => s.slug === stage)
   const content = (
     <div className="grid gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)_minmax(0,1fr)]">
@@ -383,10 +385,10 @@ function InstallSection() {
     <section className="home-section grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" aria-labelledby="install-title">
       <div>
         <h2 id="install-title" className="font-display text-[1.75rem] leading-[1.15] text-balance sm:text-[2.5rem] sm:leading-[1.1]">
-          Free, all of it. Install once and stop looking.
+          Free forever. Start with one component.
         </h2>
         <p className="text-muted-foreground mt-4 max-w-md text-base leading-[1.6] sm:text-[17px]">
-          No pro tier and no paywall. Copy one component, add it with one command, or hand the registry to your coding agent.
+          Copy one component, add it with one command, or hand the registry to your coding agent.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button size="lg" nativeButton={false} render={<Link to="/docs/installation" />}>
@@ -405,25 +407,26 @@ function InstallSection() {
 }
 
 export default function Library() {
+  const [index,pick]=React.useState(0)
   return (
     <div className="home">
-      <section className="mx-auto max-w-[1400px] px-4 pt-16 sm:px-6 sm:pt-24 lg:px-8">
-        <div className="grid items-end gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
-          <h1 className="font-display text-[2.25rem] leading-[1.08] text-balance sm:text-[clamp(3rem,6vw,5.25rem)] sm:leading-[1.02] sm:tracking-[-0.045em]">
-            React components, solid or glass
-          </h1>
-          <div className="lg:pb-3">
-            <p className="text-muted-foreground max-w-md text-base leading-[1.6] sm:text-[17px] text-pretty">
-              {catalog.length} free components for interfaces, AI and voice, plus animated icons. Each comes in four finishes. Copy the code, install it with one command, or hand it to your agent.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button size="lg" nativeButton={false} render={<Link to="/components" />}>
-                Browse components
-              </Button>
-              <GitHubButton />
+      <section className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+        <div className="plate edition" style={{"--ink":inks[index][1]} as React.CSSProperties}>
+          <div className="edition-copy">
+            <div className="eyeline">Glaze UI　/　React library</div>
+            <h1>The optical<br/><em>material system</em><br/>for React.</h1>
+            <p className="max-w-sm leading-7 text-stone-300">{catalog.length} free components. Four materials. Change one <code className="text-sm text-stone-100">data-material</code> attribute to turn solid surfaces into glass, frost or aurora.</p>
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <Link className="edition-link" to="/components">Browse components <span aria-hidden>→</span></Link>
+              <Link to="/docs/installation" className="text-sm underline underline-offset-4">Install Glaze</Link>
             </div>
           </div>
+          <div className="edition-art">
+            <Engraving index={index}/>
+            <div className="inks" role="group" aria-label="Light study palette">{inks.map(([name],i)=><button key={name} aria-pressed={i===index} onClick={()=>pick(i)}>{name}</button>)}</div>
+          </div>
         </div>
+        <div className="edition-tray"><Link to="/pro"><strong>Glaze Pro</strong>　100 interactive blocks · 3 Next.js starters　→</Link><div className="flex flex-wrap gap-5 items-center"><Link to="/studies/light">Explore the five Light Studies</Link><GitHubButton/></div></div>
         <div className="mt-16 sm:mt-20">
           <HeroShowcase />
         </div>

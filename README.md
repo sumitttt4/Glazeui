@@ -2,7 +2,7 @@
 
 **React components, solid or glass.** · [glazeui.xyz](https://glazeui.xyz)
 
-Glaze UI is a free React component library: interface components, AI and voice components, and animated icons, designed together and each available in four finishes. Copy a component, install it with one command, or hand it to your coding agent. No pro tier. **Alpha.**
+Glaze UI is a free React component library: interface components, AI and voice components, and animated icons, designed together and each available in four finishes. Copy a component, install it with one command, or hand it to your coding agent. Glaze Pro adds optional paid blocks. **Alpha.**
 
 ![Glaze](docs/screenshots/glaze-home-v2.webp)
 
@@ -19,8 +19,8 @@ Glaze UI is a free React component library: interface components, AI and voice c
 In a project set up with `npx shadcn@latest init` (React 19, Tailwind CSS 4):
 
 ```bash
-npx shadcn@latest add sumitttt4/glazeui/glaze#main         # the theme and four finishes, once
-npx shadcn@latest add sumitttt4/glazeui/chat-window#main   # then any component, by name
+npx shadcn@latest add https://glazeui.xyz/r/glaze.json         # the theme and four finishes, once
+npx shadcn@latest add https://glazeui.xyz/r/chat-window.json   # then any component, by name
 ```
 
 Import the theme after Tailwind:
@@ -56,7 +56,7 @@ npm run build      # static site in dist/
 
 ## Deploy
 
-The site is static. `npm run build` writes `dist/`, including the registry at `dist/r/` and `dist/llms.txt`.
+The free catalog is static. For GitHub sign-in, private registry, HTTP MCP and Polar checkout follow [the Worker setup](server/README.md). `npm run build` writes `dist/`, including the registry at `dist/r/` and `dist/llms.txt`.
 
 - **Cloudflare Workers:** `npx wrangler deploy` uses [`wrangler.jsonc`](wrangler.jsonc), which serves `dist/` and falls back to `index.html` for client-side routes.
 - **Cloudflare Pages:** build command `npm run build`, output directory `dist`.

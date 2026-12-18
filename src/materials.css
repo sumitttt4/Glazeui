@@ -67,7 +67,7 @@
 
   --surface-solid: 62%;
   --mat-outline-bg: var(--glass-control);
-  --mat-pane: inset 0 1px 0 var(--glass-rim), inset 0 0 0 1px var(--glass-inner), 0 0 0 1px var(--glass-edge), 0 1px 2px var(--glass-contact), 0 12px 32px -14px var(--glass-shade);
+  --mat-pane: inset 1px 0 0 var(--glass-inner), inset 0 1px 0 var(--glass-rim), inset 0 0 0 1px var(--glass-inner), 0 0 0 1px var(--glass-edge), 0 1px 2px var(--glass-contact), 0 12px 32px -14px var(--glass-shade);
   --mat-popover: inset 0 1px 0 var(--glass-rim), inset 0 -1px 0 var(--popover-under), 0 0 0 1px var(--popover-edge), 0 24px 60px -18px var(--glass-shade), 0 6px 16px -6px var(--glass-lift);
 }
 
@@ -167,7 +167,7 @@
 
   --surface-solid: 50%;
   --mat-outline-bg: var(--glass-control);
-  --mat-pane: inset 0 1px 0 var(--glass-rim), inset 0 0 0 1px var(--glass-inner), inset 0 -10px 24px -18px oklch(1 0 0 / 60%), 0 0 0 1px var(--glass-edge), 0 1px 2px var(--glass-contact), 0 18px 40px -18px var(--glass-shade);
+  --mat-pane: inset 1px 0 0 var(--glass-inner), inset 0 1px 0 var(--glass-rim), inset 0 0 0 1px var(--glass-inner), inset 0 -10px 24px -18px oklch(1 0 0 / 60%), 0 0 0 1px var(--glass-edge), 0 1px 2px var(--glass-contact), 0 18px 40px -18px var(--glass-shade);
   --mat-popover: inset 0 1px 0 var(--glass-rim), inset 0 0 0 1px var(--glass-inner), 0 0 0 1px var(--popover-edge), 0 24px 60px -18px var(--glass-shade), 0 6px 16px -6px var(--glass-lift);
 }
 
@@ -215,7 +215,7 @@
   --light-1: oklch(0.55 0.2 var(--study-hue) / 50%);
   --light-2: oklch(0.6 0.15 200 / 36%);
   --light-3: oklch(0.55 0.2 340 / 30%);
-  --mat-pane: inset 0 1px 0 var(--glass-rim), inset 0 0 0 1px var(--glass-inner), 0 0 0 1px var(--glass-edge), 0 1px 2px var(--glass-contact), 0 18px 40px -18px var(--glass-shade);
+  --mat-pane: inset 1px 0 0 var(--glass-inner), inset 0 1px 0 var(--glass-rim), inset 0 0 0 1px var(--glass-inner), 0 0 0 1px var(--glass-edge), 0 1px 2px var(--glass-contact), 0 18px 40px -18px var(--glass-shade);
 }
 
 /* ---- The light behind the glass ------------------------------------------------------------
@@ -344,3 +344,17 @@ html[data-material="aurora"] body::before,
     opacity: 0.25;
   }
 }
+
+[data-material="solid"], [data-material="glass"] { --mat-grain: none; }
+[data-material="frost"], [data-material="aurora"] {
+  --mat-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' opacity='.025' filter='url(%23n)' d='M0 0h144v144H0z'/%3E%3C/svg%3E");
+}
+:where([data-material]) :is([data-slot="card"], [data-glaze-instrument]) {
+  background-image: var(--mat-grain);
+}
+
+/* Optional dark surfaces in the private collection. */
+[data-material="solid"] { --glaze-pro-surface: #121113; }
+[data-material="glass"] { --glaze-pro-surface: rgb(18 17 19 / 82%); }
+[data-material="frost"] { --glaze-pro-surface: rgb(27 25 29 / 78%); }
+[data-material="aurora"] { --glaze-pro-surface: rgb(28 22 33 / 76%); }

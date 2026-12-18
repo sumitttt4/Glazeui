@@ -1,0 +1,281 @@
+.plate {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 80% 80%, #261c21, transparent 68%), #121114;
+  color: #fff7ef;
+  overflow: hidden;
+  border-radius: 30px;
+  box-shadow:
+    inset 0 1px 1px #fff3,
+    0 0 0 1px #ffffff12;
+}
+.plate .engraving {
+  width: 100%;
+  mask-image: radial-gradient(ellipse 50% 50%, black 60%, transparent);
+  pointer-events: none;
+}
+.edition {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+  min-height: 530px;
+  margin: 24px auto 0;
+}
+.edition-copy {
+  padding: clamp(32px, 4.7vw, 74px) 0 clamp(32px, 4.7vw, 74px)
+    clamp(32px, 4.7vw, 74px);
+  z-index: 1;
+}
+.edition h1,
+.pro-intro h1 {
+  font:
+    normal clamp(48px, 5.5vw, 82px)/0.99 Georgia,
+    serif;
+  letter-spacing: -0.058em;
+  margin: 26px 0 20px;
+}
+.edition em {
+  color: var(--ink);
+  transition: color 0.35s;
+}
+.eyeline {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font:
+    11px/1.55 ui-monospace,
+    monospace;
+  letter-spacing: 0.145em;
+  text-transform: uppercase;
+}
+.eyeline:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink, #ffbe89);
+  box-shadow: 0 0 13px var(--ink, #f78f49);
+}
+.edition-art {
+  position: relative;
+  padding-bottom: 28px;
+}
+.inks {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #151417c9;
+  border: 1px solid #ffffff24;
+  box-shadow:
+    inset 0 1px #fff2,
+    0 12px 24px #0005;
+  border-radius: 40px;
+  padding: 5px;
+  backdrop-filter: blur(15px);
+}
+.inks button {
+  padding: 0 clamp(9px, 1.25vw, 21px);
+  height: 40px;
+  color: #ded6d1;
+  font-size: 13px;
+  border-radius: 30px;
+  transition: background 0.2s;
+}
+.inks button:hover {
+  background: #ffffff12;
+}
+.inks button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #171217;
+}
+.plate a,
+.plate button,
+.plate select {
+  cursor: pointer;
+}
+.plate :focus-visible {
+  outline: 2px solid #ffcf9e;
+  outline-offset: 3px;
+}
+.edition-link {
+  border-radius: 99px;
+  padding: 14px 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  background: #fff1de;
+  color: #231810;
+  transition: background 0.25s;
+}
+.edition-link:hover {
+  background: var(--ink, #ffbf81);
+}
+.edition-tray {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-bottom: 1px solid var(--border);
+  padding: 24px 4px;
+  font-size: 14px;
+}
+.edition-tray a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.pro-intro .engraving {
+  position: absolute;
+  right: -2%;
+  top: 50%;
+  width: 67%;
+  transform: translateY(-50%);
+  z-index: -1;
+}
+.pro-intro {
+  background: linear-gradient(120deg, #171417, transparent);
+  border-bottom: 1px solid #ffffff19;
+  margin-bottom: 36px;
+}
+.pro-intro form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.pro-intro .price {
+  font: normal 40px Georgia;
+  letter-spacing: -0.04em;
+}
+.pro-intro .eyeline {
+  color: #ffc595;
+}
+#starters article {
+  box-shadow: inset 0 1px #fff1;
+}
+#starters img {
+  transition: transform 0.5s;
+}
+#starters a:hover img {
+  transform: scale(1.035);
+}
+.guide-heading {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  padding: 0 0 26px;
+}
+.guide-heading h1 {
+  font:
+    normal clamp(40px, 4vw, 60px)/1.07 Georgia,
+    serif;
+  letter-spacing: -0.048em;
+  overflow-wrap: anywhere;
+}
+.guide-heading .eyeline {
+  color: var(--muted-foreground);
+  font-size: 10px;
+}
+.guide-rail a[aria-current="page"] {
+  background: color-mix(in srgb, #ed9741 14%, transparent);
+  box-shadow: inset 2px 0 #dd8f4e;
+}
+.guide-rail a {
+  height: auto;
+  min-height: 34px;
+  width: 100%;
+  padding: 6px 12px;
+}
+.guide-progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--header-height);
+  z-index: 31;
+  height: 2px;
+  background: #eeaa68;
+  transform-origin: left;
+}
+.guide-start {
+  display: flex;
+  align-items: center;
+  padding: 24px;
+  margin: 0 0 20px;
+  min-height: 146px;
+}
+.guide-start .engraving {
+  position: absolute;
+  right: -3%;
+  width: 50%;
+  z-index: -1;
+}
+.guide-start span {
+  max-width: 57%;
+  font: 26px/1.12 Georgia;
+  letter-spacing: -0.03em;
+}
+@media (max-width: 900px) {
+  .edition {
+    grid-template-columns: 1fr;
+  }
+  .edition-copy {
+    padding: 34px 25px 0;
+  }
+  .edition-art {
+    margin: -18px auto 0;
+    width: 100%;
+    max-width: 580px;
+  }
+  .inks button {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  .edition h1 {
+    font-size: clamp(42px, 8.7vw, 63px);
+  }
+  .pro-intro .engraving {
+    width: 100%;
+    top: auto;
+    bottom: 0;
+    transform: none;
+  }
+}
+@media (max-width: 400px) {
+  .inks button {
+    padding: 0 6px;
+  }
+  .guide-start span {
+    font-size: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #starters a:hover img {
+    transform: none;
+  }
+}
+header a[data-install] {
+  background: linear-gradient(#ffdaad, #f7b97e) !important;
+  color: #331c11 !important;
+  box-shadow:
+    inset 0 1px #fff9,
+    0 2px 12px #df7d3020 !important;
+}
+header a[data-install]:hover {
+  filter: brightness(1.08);
+}
+header nav a[data-active="true"] {
+  box-shadow: inset 0 -2px #da8e52;
+}
+:root .guide-heading h1.font-display {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+html:not([data-accent]) .home [data-slot="button"][data-variant="default"] {
+  --primary: #ffcb97;
+  --primary-foreground: #26160d;
+  --primary-solid: 97%;
+}

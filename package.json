@@ -15,9 +15,11 @@
     "docs": "node scripts/build-tailwind-palette.mjs && node scripts/build-docs.mjs && node scripts/build-catalog.mjs && node scripts/build-registry.mjs",
     "dev": "npm run docs && vite",
     "build": "npm run docs && vite build",
-    "test": "node --test scripts/block-metadata.test.mjs scripts/glaze.test.mjs",
+    "test": "node --test scripts/block-metadata.test.mjs scripts/glaze.test.mjs server/access.test.mjs",
     "typecheck": "tsc -b",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "preview:collection": "node scripts/preview-collection.mjs",
+    "test:collection": "node server/interactions.cjs && node server/workflows.cjs && node server/accessibility.cjs && node server/live-check.cjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -68,6 +70,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1",
     "shadcn": "^4.21.4",
     "typescript": "~6",
     "vite": "^8"

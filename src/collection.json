@@ -1,0 +1,502 @@
+[
+  {
+    "name": "yantra",
+    "title": "Yantra",
+    "hint": "Tune each model parameter independently."
+  },
+  {
+    "name": "diya-dock",
+    "title": "Diya command dock",
+    "hint": "Write a prompt or pick a starting point."
+  },
+  {
+    "name": "sutra",
+    "title": "Sutra trace",
+    "hint": "Inspect tool payloads and elapsed time."
+  },
+  {
+    "name": "bawdi-chat",
+    "title": "Bawdi workspace",
+    "hint": "Choose a model, inspect context and send a message."
+  },
+  {
+    "name": "resonance",
+    "title": "Resonance",
+    "hint": "Start a session to follow the transcript."
+  },
+  {
+    "name": "seal",
+    "title": "Approval seal",
+    "hint": "Review the requested action before confirming."
+  },
+  {
+    "name": "studio",
+    "title": "Canvas studio",
+    "hint": "Edit a headline and export its markup."
+  },
+  {
+    "name": "prompt-kolam",
+    "title": "Prompt Kolam",
+    "hint": "Pick a prompt, then refine it."
+  },
+  {
+    "name": "split-hero",
+    "title": "Optical hero",
+    "hint": "Compare materials and copy the installation command."
+  },
+  {
+    "name": "pricing",
+    "title": "Prism pricing",
+    "hint": "Compare one-time pricing and monthly plans."
+  },
+  {
+    "name": "bento",
+    "title": "Terraced bento",
+    "hint": "Expand any feature for a closer look."
+  },
+  {
+    "name": "veil",
+    "title": "Material veil",
+    "hint": "Wipe between two finishes."
+  },
+  {
+    "name": "manifesto",
+    "title": "Founder letter",
+    "hint": "Choose a reading size for the letter."
+  },
+  {
+    "name": "chronicle",
+    "title": "Release chronicle",
+    "hint": "Search releases and inspect their details."
+  },
+  {
+    "name": "proof",
+    "title": "Proof wall",
+    "hint": "Navigate the featured customer stories."
+  },
+  {
+    "name": "login",
+    "title": "Obsidian login",
+    "hint": "Choose a provider or request a sign-in link."
+  },
+  {
+    "name": "otp",
+    "title": "Etched code",
+    "hint": "Paste or type a six-digit verification code."
+  },
+  {
+    "name": "onboarding",
+    "title": "Workspace setup",
+    "hint": "Name your space, pick a material and invite a teammate."
+  },
+  {
+    "name": "command",
+    "title": "Command veil",
+    "hint": "Open the palette and search for a material."
+  },
+  {
+    "name": "notifications",
+    "title": "Notification stack",
+    "hint": "Pause, dismiss or replay notifications."
+  },
+  {
+    "name": "telemetry",
+    "title": "Signal strip",
+    "hint": "Switch the observation window for all four readings."
+  },
+  {
+    "name": "logs",
+    "title": "Deployment feed",
+    "hint": "Filter the incoming log stream and copy a single line."
+  },
+  {
+    "name": "vault",
+    "title": "Token vault",
+    "hint": "Issue a read token or revoke a key by its public ID."
+  },
+  {
+    "name": "appearance",
+    "title": "Study studio",
+    "hint": "Mix four materials with five light studies."
+  },
+  {
+    "name": "paywall",
+    "title": "Frost gate",
+    "hint": "Review the offer before opening checkout."
+  },
+  {
+    "name": "solar-arc",
+    "title": "Solar arc",
+    "hint": "Scrub the sun across a twelve-hour arc."
+  },
+  {
+    "name": "aperture",
+    "title": "Iris aperture",
+    "hint": "Step through full stops and compare relative light."
+  },
+  {
+    "name": "focus-plane",
+    "title": "Focus plane",
+    "hint": "Shift depth between the three focal planes."
+  },
+  {
+    "name": "pigment-mixer",
+    "title": "Pigment mixer",
+    "hint": "Blend two custom pigments in OKLab."
+  },
+  {
+    "name": "shadow-clock",
+    "title": "Shadow clock",
+    "hint": "Adjust a cast shadow and copy its CSS."
+  },
+  {
+    "name": "release-lens",
+    "title": "Release lens",
+    "hint": "Compare release size and latency."
+  },
+  {
+    "name": "rollout-wave",
+    "title": "Rollout wave",
+    "hint": "Allocate traffic and confirm the proposed rollout."
+  },
+  {
+    "name": "build-waterfall",
+    "title": "Build waterfall",
+    "hint": "Move the playhead through each pipeline stage."
+  },
+  {
+    "name": "incident-replay",
+    "title": "Incident replay",
+    "hint": "Move through the response timeline one event at a time."
+  },
+  {
+    "name": "region-switch",
+    "title": "Region relay",
+    "hint": "Choose a primary region using observed latency."
+  },
+  {
+    "name": "meeting-sun",
+    "title": "Meeting sun",
+    "hint": "Compare local work hours across time zones."
+  },
+  {
+    "name": "handoff-board",
+    "title": "Handoff board",
+    "hint": "Move tasks between queues and save the handoff."
+  },
+  {
+    "name": "capacity-roster",
+    "title": "Capacity roster",
+    "hint": "Plan weekly allocations within a fixed budget."
+  },
+  {
+    "name": "decision-poll",
+    "title": "Decision poll",
+    "hint": "Preview the vote split and submit your choice."
+  },
+  {
+    "name": "quiet-hours",
+    "title": "Quiet hours",
+    "hint": "Choose when notifications pause and resume."
+  },
+  {
+    "name": "inference-cost",
+    "title": "Inference cost",
+    "hint": "Estimate input and output token spend separately."
+  },
+  {
+    "name": "quota-well",
+    "title": "Quota well",
+    "hint": "Set the usage alert and test a threshold crossing."
+  },
+  {
+    "name": "seat-estimate",
+    "title": "Seat estimate",
+    "hint": "Calculate monthly or annual seat costs."
+  },
+  {
+    "name": "runway-scale",
+    "title": "Runway scale",
+    "hint": "Model how operating costs and revenue affect cash."
+  },
+  {
+    "name": "conversion-steps",
+    "title": "Conversion steps",
+    "hint": "Select a stage to inspect drop-off."
+  },
+  {
+    "name": "type-proof",
+    "title": "Type proof",
+    "hint": "Set custom type size and tracking, then copy CSS."
+  },
+  {
+    "name": "reading-ruler",
+    "title": "Reading ruler",
+    "hint": "Advance through the text one passage at a time."
+  },
+  {
+    "name": "margin-notes",
+    "title": "Margin notes",
+    "hint": "Pin annotations to a passage and remove them individually."
+  },
+  {
+    "name": "revision-layers",
+    "title": "Revision layers",
+    "hint": "Compare two versions and choose which to keep."
+  },
+  {
+    "name": "outline-map",
+    "title": "Outline map",
+    "hint": "Move chapters and save their new order."
+  },
+  {
+    "name": "wave-trim",
+    "title": "Wave splicer",
+    "hint": "Set in and out points on a waveform and export a cut."
+  },
+  {
+    "name": "stereo-field",
+    "title": "Stereo field",
+    "hint": "Position a source and compare equal-power channel gains."
+  },
+  {
+    "name": "pulse-sequencer",
+    "title": "Pulse sequencer",
+    "hint": "Arrange an eight-step loop and audition it at your tempo."
+  },
+  {
+    "name": "sound-envelope",
+    "title": "Envelope bench",
+    "hint": "Shape attack, decay, sustain and release."
+  },
+  {
+    "name": "chapter-deck",
+    "title": "Chapter deck",
+    "hint": "Jump between chapters and save a timestamp."
+  },
+  {
+    "name": "cohort-weave",
+    "title": "Cohort weave",
+    "hint": "Select a retention cell to inspect the cohort."
+  },
+  {
+    "name": "distribution-lens",
+    "title": "Distribution lens",
+    "hint": "Adjust bin count to inspect a latency distribution."
+  },
+  {
+    "name": "slope-chart",
+    "title": "Slope comparison",
+    "hint": "Highlight one series to inspect the change."
+  },
+  {
+    "name": "event-calendar",
+    "title": "Event calendar",
+    "hint": "Browse a month of activity and inspect any day."
+  },
+  {
+    "name": "percentile-band",
+    "title": "Percentile band",
+    "hint": "Measure a latency percentile against a service target."
+  },
+  {
+    "name": "session-ledger",
+    "title": "Session ledger",
+    "hint": "Inspect signed-in devices and close a remote session."
+  },
+  {
+    "name": "role-matrix",
+    "title": "Role matrix",
+    "hint": "Set individual permissions and review pending changes."
+  },
+  {
+    "name": "invite-batch",
+    "title": "Invite batch",
+    "hint": "Validate addresses and remove duplicates before inviting."
+  },
+  {
+    "name": "consent-receipt",
+    "title": "Consent receipt",
+    "hint": "Review each purpose and save a versioned preference record."
+  },
+  {
+    "name": "retention-rule",
+    "title": "Retention policy",
+    "hint": "Preview the records affected by a retention limit."
+  },
+  {
+    "name": "invoice-builder",
+    "title": "Invoice builder",
+    "hint": "Add line items in cents and check the invoice total."
+  },
+  {
+    "name": "credit-allocation",
+    "title": "Credit allocation",
+    "hint": "Distribute a shared credit balance without overspending."
+  },
+  {
+    "name": "purchase-order",
+    "title": "Purchase review",
+    "hint": "Check a purchase against the remaining budget and route it."
+  },
+  {
+    "name": "currency-ledger",
+    "title": "Currency ledger",
+    "hint": "Compare a converted amount with a user-supplied exchange rate."
+  },
+  {
+    "name": "tax-breakdown",
+    "title": "Tax breakdown",
+    "hint": "Separate tax from an inclusive or exclusive price."
+  },
+  {
+    "name": "contrast-lab",
+    "title": "Contrast lab",
+    "hint": "Check text and interface contrast against WCAG ratios."
+  },
+  {
+    "name": "gradient-loom",
+    "title": "Gradient loom",
+    "hint": "Set two colors, a bearing and the depth of the weave."
+  },
+  {
+    "name": "spacing-scale",
+    "title": "Terrace scale",
+    "hint": "Generate a spacing scale and export CSS variables."
+  },
+  {
+    "name": "radius-workbench",
+    "title": "Corner workshop",
+    "hint": "Adjust each corner and copy the resulting radius rule."
+  },
+  {
+    "name": "motion-curve",
+    "title": "Motion curve",
+    "hint": "Tune an easing curve, play it back and export CSS."
+  },
+  {
+    "name": "horizon-print",
+    "title": "Horizon press",
+    "hint": "Move the sun and export a layered engraving."
+  },
+  {
+    "name": "orbit-clock",
+    "title": "Orbit clock",
+    "hint": "Compare local time around a shared UTC dial."
+  },
+  {
+    "name": "thread-rose",
+    "title": "Thread rose",
+    "hint": "Trace a closed polar curve and copy the path."
+  },
+  {
+    "name": "stepwell-plan",
+    "title": "Stepwell plan",
+    "hint": "Calculate the rise and run of a terraced profile."
+  },
+  {
+    "name": "phase-lantern",
+    "title": "Phase lantern",
+    "hint": "Inspect illumination through a lunar cycle."
+  },
+  {
+    "name": "sprint-map",
+    "title": "Sprint map",
+    "hint": "Move a selected milestone across a two-week plan."
+  },
+  {
+    "name": "priority-grid",
+    "title": "Priority grid",
+    "hint": "Plot a task by impact and effort to choose its next step."
+  },
+  {
+    "name": "scope-balance",
+    "title": "Scope balance",
+    "hint": "Trade features against a fixed point limit."
+  },
+  {
+    "name": "review-queue",
+    "title": "Review queue",
+    "hint": "Advance through pending changes and undo the last decision."
+  },
+  {
+    "name": "launch-sequence",
+    "title": "Launch sequence",
+    "hint": "Complete release checks in order and reopen a previous stage."
+  },
+  {
+    "name": "uptime-ribbon",
+    "title": "Uptime ribbon",
+    "hint": "Inspect downtime by day and compare availability with the service goal."
+  },
+  {
+    "name": "retry-ladder",
+    "title": "Retry ladder",
+    "hint": "Compare linear and exponential retry schedules."
+  },
+  {
+    "name": "cache-lab",
+    "title": "Cache lab",
+    "hint": "Estimate origin requests and avoided transfer for a cache policy."
+  },
+  {
+    "name": "trace-budget",
+    "title": "Trace budget",
+    "hint": "Locate expensive spans in a request and adjust the latency target."
+  },
+  {
+    "name": "maintenance-window",
+    "title": "Maintenance window",
+    "hint": "Choose a UTC maintenance interval and check its end date."
+  },
+  {
+    "name": "snippet-shelf",
+    "title": "Snippet shelf",
+    "hint": "Pick a package manager and copy its install command."
+  },
+  {
+    "name": "schema-browser",
+    "title": "Schema browser",
+    "hint": "Filter fields by name and inspect types, defaults and constraints."
+  },
+  {
+    "name": "json-workbench",
+    "title": "JSON workbench",
+    "hint": "Check JSON locally, format it and copy the result."
+  },
+  {
+    "name": "reading-path",
+    "title": "Reading path",
+    "hint": "Mark completed lessons and continue from the next unread chapter."
+  },
+  {
+    "name": "feedback-rail",
+    "title": "Feedback rail",
+    "hint": "Rate the article and add specific feedback."
+  },
+  {
+    "name": "focus-hour",
+    "title": "Focus hour",
+    "hint": "Start, pause and reset a timer that tracks elapsed wall time."
+  },
+  {
+    "name": "digest-rules",
+    "title": "Digest rules",
+    "hint": "Route each event type to an immediate alert or a daily digest."
+  },
+  {
+    "name": "storage-split",
+    "title": "Storage split",
+    "hint": "Estimate space recovered by archiving selected folders."
+  },
+  {
+    "name": "shortcut-keys",
+    "title": "Shortcut keys",
+    "hint": "Assign a key combination and check it against existing shortcuts."
+  },
+  {
+    "name": "light-console",
+    "title": "Light console",
+    "hint": "Mix three architectural light sources and export the CSS."
+  }
+]

@@ -111,6 +111,7 @@ const registry = {
         "The stylesheet: the whole material in one file. Thick, smoky glass for every shadcn/ui component you already have.",
       files: [{ path: "src/solid-glass.css", type: "registry:file", target: "src/solid-glass.css" }],
     },
+    {name:"light-instruments",type:"registry:block",title:"Light instruments",description:"Three free interactive studies in reflection, interference and depth.",files:[{path:"src/instruments/light-instruments.tsx",type:"registry:component"}]},
     ...components,
     ...blocks,
   ],
@@ -136,7 +137,7 @@ copyFileSync(join(root, "src/materials.css"), join(out, "materials.css"))
 // llms.txt: every installable item with its command, for coding agents (https://llmstxt.org).
 const catalog = JSON.parse(read("src/site/catalog.generated.json"))
 const about = new Map((Array.isArray(catalog) ? catalog : catalog.items ?? []).map((entry) => [entry.slug, entry.description]))
-const add = (name) => `npx shadcn@latest add ${repo}/${name}#${ref}`
+const add = (name) => `npx shadcn@latest add ${origin}/r/${name}.json`
 const line = (item) => `- ${item.name}: ${about.get(item.name) ?? item.description ?? item.title}\n  ${add(item.name)}`
 const llms = `# Glaze
 
@@ -153,6 +154,7 @@ const llms = `# Glaze
 Each component installs its own dependencies, including other Glaze components. Import from \`@/components/ui/<name>\`.
 Source for any item, to copy instead of installing: https://github.com/${repo}/blob/${ref}/src/components/ui/<name>.tsx
 Docs: ${origin}/docs · Live previews: ${origin}/components
+MCP: claude mcp add --transport http glaze ${origin}/api/mcp
 
 ## Components
 
@@ -160,6 +162,8 @@ ${components.map(line).join("\n")}
 
 ## Blocks
 
+- light-instruments · Three free interactive studies
+  ${add("light-instruments")}
 ${blocks.map(line).join("\n")}
 `
 writeFileSync(join(root, "public/llms.txt"), llms)

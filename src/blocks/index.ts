@@ -12,7 +12,11 @@ export type Block = {
   name: string;
   title: string;
   description: string;
-  category: "Agents" | "Dashboard" | "Sidebar" | "Login";
+  category: "Agents" | "Dashboard" | "Sidebar" | "Login" | "Marketing" | "Billing";
+  /** Glaze Pro: a single file in src/blocks/pro/, kept out of the public registry. */
+  pro?: boolean;
+  /** The states the block can be shown in (`?state=` on its frame); the first is its resting state. */
+  states?: readonly ("ready" | "loading" | "empty" | "error")[];
   /** Shown first, under Featured. */
   featured?: boolean;
   /** Glaze's own, installed from its registry; otherwise shadcn/ui's, installed from there. */
@@ -34,6 +38,7 @@ const sources = import.meta.glob<string>(
 const pages = import.meta.glob<{ default: React.ComponentType }>([
   "/src/blocks/*.tsx",
   "/src/blocks/*/page.tsx",
+  "/src/blocks/pro/*.tsx",
 ]);
 
 function transformSource(name: string, path: string, raw: string) {
@@ -45,9 +50,9 @@ function transformSource(name: string, path: string, raw: string) {
 }
 
 /** The files a block is made of, the page first, loaded lazily when inspected. */
-function filesOf(name: string, own?: boolean, overview?: boolean) {
-  if (own) {
-    const load = sources[`/src/blocks/${name}.tsx`];
+function filesOf(name: string, own?: boolean, overview?: boolean, pro?: boolean) {
+  if (own || pro) {
+    const load = sources[pro ? `/src/blocks/pro/${name}.tsx` : `/src/blocks/${name}.tsx`];
     return [
       {
         path: `components/${name}.tsx`,
@@ -85,22 +90,80 @@ const FILLED =
   "From shadcn/ui the page comes with empty boxes where this one has <Overview />: a page of Glaze's own, shown with the block's files.";
 
 const block = (entry: Omit<Block, "files" | "component">): Block => {
-  const files = filesOf(entry.name, entry.own, entry.overview);
+  const files = filesOf(entry.name, entry.own, entry.overview, entry.pro);
   return {
     ...entry,
     note: entry.overview ? FILLED : undefined,
     files,
     component: React.lazy(
       pages[
-        entry.own
-          ? `/src/blocks/${entry.name}.tsx`
-          : `/src/blocks/${entry.name}/page.tsx`
+        entry.pro
+          ? `/src/blocks/pro/${entry.name}.tsx`
+          : entry.own
+            ? `/src/blocks/${entry.name}.tsx`
+            : `/src/blocks/${entry.name}/page.tsx`
       ],
     ),
   };
 };
 
+const STATES = ["ready", "loading", "empty", "error"] as const;
+
 export const blocks: Block[] = [
+  block({
+    name: "agent-run",
+    title: "Agent run",
+    description: "One agent run: its steps and tool calls, an approval it is waiting on, and what it produced",
+    category: "Agents",
+    pro: true,
+    states: STATES,
+    height: 780,
+  }),
+  block({
+    name: "model-compare",
+    title: "Model compare",
+    description: "One prompt sent to three models side by side, with speed, tokens and cost, and a vote",
+    category: "Agents",
+    pro: true,
+    states: STATES,
+    height: 760,
+  }),
+  block({
+    name: "pricing-plans",
+    title: "Pricing",
+    description: "Plans with a monthly and yearly switch, a recommended plan and a feature comparison",
+    category: "Marketing",
+    pro: true,
+    states: STATES,
+    height: 980,
+  }),
+  block({
+    name: "feature-bento",
+    title: "Feature bento",
+    description: "A bento grid of features, each tile a small live piece of the product",
+    category: "Marketing",
+    pro: true,
+    states: ["ready", "loading"],
+    height: 820,
+  }),
+  block({
+    name: "billing-usage",
+    title: "Billing and usage",
+    description: "The current plan, usage against its limits, the payment method and past invoices",
+    category: "Billing",
+    pro: true,
+    states: STATES,
+    height: 900,
+  }),
+  block({
+    name: "workspace-onboarding",
+    title: "Workspace onboarding",
+    description: "Three steps to a new workspace: name and address, teammates, and a default model",
+    category: "Billing",
+    pro: true,
+    states: ["ready", "loading", "error"],
+    height: 760,
+  }),
   block({
     name: "agent-workspace",
     title: "Agent workspace",

@@ -27,17 +27,18 @@ function BlockViewer({ block }: { block: Block }) {
   const [view, setView] = React.useState<"preview" | "code">("preview")
   const [width, setWidth] = React.useState(WIDTHS[0].width)
   const [round, setRound] = React.useState(0)
+  const [state, setState] = React.useState(block.states?.[0] ?? "ready")
   const { isCopied, copyToClipboard } = useCopyToClipboard()
   const [file, setFile] = React.useState(0)
   const [source, setSource] = React.useState("")
   // The frame is kept out of sight until what is in it has been drawn: a window that is still
   // loading is white for a moment, and on a dark page that is a flash.
-  const frame = `${theme}-${round}`
+  const frame = `${theme}-${round}-${state}`
   const [drawn, setDrawn] = React.useState("")
   // Glaze's own come from its registry; shadcn/ui's from shadcn/ui, and take the material from the stylesheet.
   const command = block.own ? addCommand(block.name) : `npx shadcn@latest add ${block.name}`
   // The frame is a window of its own: it is told the theme, and loaded again when the theme changes.
-  const address = `${base}/view/${block.name}?theme=${theme}`
+  const address = `${base}/view/${block.name}?theme=${theme}${state === "ready" ? "" : `&state=${state}`}`
 
   React.useEffect(() => {
     if (view !== "code") return
@@ -68,7 +69,26 @@ function BlockViewer({ block }: { block: Block }) {
           ))}
         </div>
         <span className="hidden h-4 w-px bg-border sm:block" />
+        {block.pro && <span className="bg-foreground text-background rounded-md px-1.5 py-0.5 text-[11px] font-semibold">Pro</span>}
         <p className="min-w-0 flex-1 truncate text-sm font-medium">{block.description}</p>
+        {block.states && block.states.length > 1 && (
+          <div role="group" aria-label="State" className="glass-panel flex gap-0.5 rounded-lg p-0.5 text-xs">
+            {block.states.map((name) => (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={state === name}
+                onClick={() => {
+                  setView("preview")
+                  setState(name)
+                }}
+                className={cn("rounded-md px-2 py-1 text-muted-foreground capitalize outline-none hover:text-foreground", state === name && "glass-chosen text-foreground")}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="glass-panel hidden gap-0.5 rounded-lg p-0.5 md:flex">
           {WIDTHS.map((entry) => (
             <button
@@ -92,10 +112,16 @@ function BlockViewer({ block }: { block: Block }) {
             <RotateCwIcon className="size-4" />
           </button>
         </div>
-        <Button variant="outline" size="sm" className="max-w-full font-mono text-xs" onClick={() => copyToClipboard(command)}>
-          {isCopied ? <CheckIcon /> : <TerminalIcon />}
-          <span className="truncate">npx shadcn add {block.own ? `${REPO}/${block.name}` : block.name}</span>
-        </Button>
+        {block.pro ? (
+          <Link to="/pro" data-slot="button" data-variant="outline" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "text-xs")}>
+            With Glaze Pro
+          </Link>
+        ) : (
+          <Button variant="outline" size="sm" className="max-w-full font-mono text-xs" onClick={() => copyToClipboard(command)}>
+            {isCopied ? <CheckIcon /> : <TerminalIcon />}
+            <span className="truncate">npx shadcn add {block.own ? `${REPO}/${block.name}` : block.name}</span>
+          </Button>
+        )}
       </div>
 
       {view === "preview" ? (
@@ -146,11 +172,11 @@ function BlockViewer({ block }: { block: Block }) {
 }
 
 /** Blocks: whole screens made of the components, to look at, to read, and to install with one command. */
-const CATEGORIES = ["Featured", "Agents", "Dashboard", "Sidebar", "Login"] as const
+const CATEGORIES = ["Featured", "Pro", "Agents", "Marketing", "Billing", "Dashboard", "Sidebar", "Login"] as const
 
 export function Blocks() {
   const [category, setCategory] = React.useState<(typeof CATEGORIES)[number]>("Featured")
-  const shown = blocks.filter((block) => (category === "Featured" ? block.featured : block.category === category))
+  const shown = blocks.filter((block) => (category === "Featured" ? block.featured : category === "Pro" ? block.pro : block.category === category))
   return (
     <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-4 sm:px-6 lg:px-8">
       <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 pt-16 pb-10 sm:pt-20">

@@ -14,7 +14,7 @@ Glaze needs React 19, Tailwind CSS 4 and a `components.json` (from `npx shadcn@l
 ## 2. Install the theme once
 
 ```bash
-npx shadcn@latest add sumitttt4/glazeui/glaze#main
+npx shadcn@latest add https://glazeui.xyz/r/glaze.json
 npm i @fontsource-variable/manrope
 ```
 
@@ -31,7 +31,7 @@ Without this step components install but look unstyled.
 ## 3. Add components by name
 
 ```bash
-npx shadcn@latest add sumitttt4/glazeui/<name>#main
+npx shadcn@latest add https://glazeui.xyz/r/<name>.json
 ```
 
 Each item brings its own npm packages and any other Glaze components it uses. Several names can go in one command. The full list with one-line descriptions is at https://glazeui.xyz/llms.txt. Common picks:
@@ -68,3 +68,4 @@ Glass, Frost and Aurora need something behind them to read as glass: add the `ma
 - Use sentence case for labels, realistic example data, and pair any status color with a word or icon.
 - If a component's source is needed without installing, read it at `https://github.com/sumitttt4/glazeui/blob/main/src/components/ui/<name>.tsx`.
 - Live previews and props: `https://glazeui.xyz/components?component=<name>`.
+claude mcp add --transport http glaze https://glazeui.xyz/api/mcp

@@ -4,11 +4,13 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom"
 import { Toaster } from "@/components/ui/sonner"
 import { Toaster as ToastToaster } from "@/components/ui/toast"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import {ordered} from "@/site/pages"
 import Library from "@/pages/library"
 import { SiteFooter } from "@/site/site-footer"
 import { ACCENT_KEY, applyAccent } from "@/site/accent"
 import { SiteHeader } from "@/site/site-header"
 
+const Pro = React.lazy(() => import("@/pages/pro"))
 const Collection = React.lazy(() => import("@/pages/collection"))
 const DocsLayout = React.lazy(() => import("@/site/docs").then((m) => ({ default: m.DocsLayout })))
 const DocPage = React.lazy(() => import("@/site/docs").then((m) => ({ default: m.DocPage })))
@@ -31,7 +33,19 @@ function PageFallback() {
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
   React.useEffect(() => {
-    if (!hash) window.scrollTo(0, 0)
+    const title=ordered.find(x=>x.url===pathname)?.title || ({"/pro":"Glaze Pro · 100 blocks and 3 starters","/components":"Components","/blocks":"Blocks","/studies/light":"Light Studies"} as Record<string,string>)[pathname]
+    document.title=title?title+" — Glaze UI":"Glaze UI — The optical material system for React"
+    const canonical="https://glazeui.xyz"+pathname
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href",canonical)
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content",document.title)
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content",canonical)
+    if (!hash) {window.scrollTo(0,0);return}
+    const jump=()=>{const node=document.getElementById(hash.slice(1));node?.scrollIntoView();return !!node}
+    if(jump())return
+    const observer=new MutationObserver(()=>{if(jump())observer.disconnect()})
+    observer.observe(document.body,{childList:true,subtree:true})
+    const timer=setTimeout(()=>observer.disconnect(),5000)
+    return ()=>{clearTimeout(timer);observer.disconnect()}
   }, [pathname, hash])
   return null
 }
@@ -73,6 +87,7 @@ export function App() {
         <main className="flex min-h-0 flex-1 flex-col">
           <Routes>
             <Route index element={<Library />} />
+            <Route path="pro" element={<React.Suspense fallback={<PageFallback />}><Pro /></React.Suspense>} />
             <Route path="components" element={<React.Suspense fallback={<PageFallback />}><Collection /></React.Suspense>} />
             <Route path="create" element={<Navigate to="/components" replace />} />
             <Route path="color-study" element={<Navigate to="/" replace />} />

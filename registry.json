@@ -40,6 +40,18 @@
       ]
     },
     {
+      "name": "light-instruments",
+      "type": "registry:block",
+      "title": "Light instruments",
+      "description": "Three free interactive studies in reflection, interference and depth.",
+      "files": [
+        {
+          "path": "src/instruments/light-instruments.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",

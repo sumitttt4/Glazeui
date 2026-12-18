@@ -8,7 +8,7 @@ import { GithubIcon } from "@/components/ui/animated-icons"
 export const REPO = "sumitttt4/glazeui"
 export const REPO_URL = `https://github.com/${REPO}`
 /** The command that installs one registry item from this repository. */
-export const addCommand = (name: string) => `npx shadcn@latest add ${REPO}/${name}#main`
+export const addCommand = (name: string) => `npx shadcn@latest add https://glazeui.xyz/r/${name}.json`
 /** A file's page on GitHub. */
 export const sourceUrl = (path: string) => `${REPO_URL}/blob/main/${path}`
 

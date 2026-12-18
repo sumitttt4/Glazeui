@@ -8,8 +8,10 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button"
 import { CopySnippet } from "@/components/ui/copy-snippet"
 import { Input } from "@/components/ui/input"
+import { Switch } from "@/components/ui/switch"
 import catalog from "@/site/catalog.generated.json"
 import { addCommand, GitHubButton, mcpCommand } from "@/site/github"
+import { PreviewTile, StudyTile } from "@/site/preview-tile"
 import "./home.css"
 
 /** Where "Get early access" goes once a checkout exists (Polar, Dodo…): set VITE_PRO_CHECKOUT_URL at build time. */
@@ -89,53 +91,117 @@ function Waitlist({ className }: { className?: string }) {
     )
   }
   return (
-    <form onSubmit={submit} className={cn("flex w-full max-w-md flex-col gap-2", className)}>
+    <form onSubmit={submit} className={cn("flex w-full max-w-sm flex-col gap-2", className)}>
       <div className="flex gap-2">
         <Input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" aria-label="Email" className="h-10" />
         <Button type="submit" size="lg" variant="outline" disabled={state === "sending"}>
-          {state === "sending" ? "Joining…" : "Unlock 3 free"}
+          {state === "sending" ? "Joining…" : "Sign up free"}
         </Button>
       </div>
-      <p className="text-muted-foreground text-xs" role={state === "error" ? "alert" : undefined}>
-        {state === "error" ? "That did not go through. Check the address, or try again in a minute." : "Free account: three Pro blocks, no card. One email when a batch ships."}
-      </p>
+      {state === "error" && (
+        <p className="text-destructive text-xs" role="alert">
+          That did not go through. Check the address, or try again in a minute.
+        </p>
+      )}
     </form>
   )
 }
 
-function Hero({ india }: { india: boolean }) {
+/** Two-tone heading: the claim, then the detail in grey. */
+function Heading({ id, lead, rest, as: Tag = "h2" }: { id?: string; lead: string; rest?: string; as?: "h1" | "h2" }) {
   return (
-    <section className="mx-auto max-w-[1400px] px-4 pt-16 sm:px-6 sm:pt-24 lg:px-8">
-      <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
-        <div>
-          <p className="text-muted-foreground mb-6 text-sm">Glaze Pro · Early access</p>
-          <h1 className="font-display text-[2.25rem] leading-[1.06] text-balance sm:text-[clamp(3rem,5.5vw,4.75rem)] sm:leading-[1.02] sm:tracking-[-0.045em]">
-            Whole screens, already built.
-          </h1>
-          <p className="text-muted-foreground mt-5 max-w-xl text-base leading-[1.6] sm:text-[17px] text-pretty">
-            Production blocks and starter apps in Glaze&rsquo;s materials: every state designed, installed with the command line you already use, served to your coding agent over MCP.
+    <Tag id={id} className={cn("font-display text-balance", Tag === "h1" ? "text-[2.25rem] leading-[1.06] sm:text-[clamp(3rem,5vw,4.5rem)] sm:leading-[1.02] sm:tracking-[-0.045em]" : "text-[1.75rem] leading-[1.15] sm:text-[2.25rem] sm:leading-[1.12]")}>
+      {lead}
+      {rest && <span className="text-muted-foreground"> {rest}</span>}
+    </Tag>
+  )
+}
+
+/* A tilted wall of previews: neutral component cards, with the light studies as the only colour. */
+function MiniChat() {
+  return (
+    <div className="flex h-full flex-col justify-end gap-2 p-3 text-[11px]">
+      <span className="bg-muted self-end rounded-xl rounded-br-sm px-2.5 py-1.5">Plan a launch for Friday</span>
+      <span className="text-muted-foreground self-start">Drafting three steps…</span>
+      <span className="bg-muted h-2 w-3/4 rounded-full" />
+      <span className="bg-muted h-2 w-1/2 rounded-full" />
+    </div>
+  )
+}
+function MiniToggles() {
+  return (
+    <div className="flex h-full flex-col justify-center gap-2.5 p-3 text-[11px] font-medium">
+      {["Streaming", "Tool approval", "Voice"].map((label, i) => (
+        <span key={label} className="flex items-center justify-between gap-2">
+          {label}
+          <Switch size="sm" defaultChecked={i !== 1} tabIndex={-1} aria-hidden />
+        </span>
+      ))}
+    </div>
+  )
+}
+function MiniChart() {
+  const bars = [30, 52, 40, 68, 48, 82, 60, 74]
+  return (
+    <div className="flex h-full items-end gap-1 p-3">
+      {bars.map((h, i) => (
+        <span key={i} className={cn("flex-1 rounded-t-[3px]", i === 5 ? "bg-primary" : "bg-foreground/15")} style={{ height: `${h}%` }} />
+      ))}
+    </div>
+  )
+}
+
+function Wall() {
+  const tile = "h-36"
+  return (
+    <div aria-hidden className="pointer-events-none relative h-[440px] overflow-hidden [mask-image:radial-gradient(75%_70%_at_50%_45%,#000_55%,transparent_100%)] lg:h-[520px]">
+      <div className="absolute top-1/2 left-1/2 grid w-[820px] grid-cols-4 gap-3 [transform:translate(-50%,-50%)_perspective(1800px)_rotateX(24deg)_rotateZ(-14deg)]">
+        <PreviewTile title="Run timeline" tier="Pro" className={tile}><MiniChat /></PreviewTile>
+        <StudyTile slug="diya" tier="Free" className={tile} />
+        <PreviewTile title="Usage" tier="Pro" className={tile}><MiniChart /></PreviewTile>
+        <PreviewTile title="Settings" tier="Pro" className={tile}><MiniToggles /></PreviewTile>
+        <PreviewTile title="Settings" tier="Pro" className={tile}><MiniToggles /></PreviewTile>
+        <PreviewTile title="Agent chat" tier="Pro" className={tile}><MiniChat /></PreviewTile>
+        <StudyTile slug="kolam" tier="Free" className={tile} />
+        <PreviewTile title="Billing" tier="Pro" className={tile}><MiniChart /></PreviewTile>
+        <PreviewTile title="Usage" tier="Pro" className={tile}><MiniChart /></PreviewTile>
+        <PreviewTile title="Approvals" tier="Pro" className={tile}><MiniToggles /></PreviewTile>
+        <PreviewTile title="Inbox" tier="Pro" className={tile}><MiniChat /></PreviewTile>
+        <StudyTile slug="genda" tier="Free" className={tile} />
+      </div>
+    </div>
+  )
+}
+
+function Hero({ india }: { india: boolean }) {
+  const price = india ? "₹1,999" : "$49"
+  return (
+    <section className="mx-auto max-w-[1400px] px-4 pt-12 sm:px-6 sm:pt-20 lg:px-8">
+      <div className="grid items-center gap-x-10 gap-y-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+        <div className="relative z-10">
+          <p className="mb-6 flex items-center gap-2 text-sm">
+            <span className="bg-primary text-primary-foreground rounded-md px-1.5 py-0.5 text-[11px] font-semibold">Pro</span>
+            <span className="text-muted-foreground">Early access</span>
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button size="lg" nativeButton={false} render={<a href={CHECKOUT ?? "#pricing"} />}>
-              Get Pro, {india ? "₹1,999" : "$49"} once
+          <Heading as="h1" lead="Whole screens, already built." />
+          <p className="text-muted-foreground mt-5 max-w-xl text-base leading-[1.6] sm:text-[17px] text-pretty">
+            <span className="text-foreground font-medium">100 production blocks</span> and <span className="text-foreground font-medium">3 starter apps</span> in Glaze&rsquo;s materials, every state designed. Installed with the shadcn CLI, served to your agent over MCP.
+          </p>
+          <p className="mt-8 flex items-baseline gap-3">
+            <span className="font-display text-5xl tracking-[-0.03em]">{price}</span>
+            <span className="text-muted-foreground text-sm">once, every update included</span>
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Button size="lg" nativeButton={false} render={<a href={CHECKOUT ?? "#join"} />}>
+              Get Glaze Pro {price}
             </Button>
-            <Button size="lg" variant="outline" nativeButton={false} render={<a href="#join" />}>
-              3 blocks free
+            <Button size="lg" variant="ghost" nativeButton={false} render={<a href="#inside" />}>
+              See what is inside
             </Button>
           </div>
+          <p className="text-muted-foreground mt-5 text-xs">One licence for you or your whole team · 14-day refund</p>
         </div>
-        <div className="bg-card flex flex-col gap-4 rounded-2xl p-5">
-          <p className="text-sm font-semibold">In the first batch</p>
-          {BATCH_ONE.map((b) => (
-            <div key={b.title} className="flex gap-3">
-              <span className="bg-muted text-foreground grid size-9 shrink-0 place-items-center rounded-lg text-sm font-semibold tabular-nums">{b.n}</span>
-              <div>
-                <p className="text-sm font-medium">{b.title}</p>
-                <p className="text-muted-foreground text-xs leading-relaxed">{b.note}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+        <Wall />
       </div>
     </section>
   )
@@ -143,12 +209,20 @@ function Hero({ india }: { india: boolean }) {
 
 function Compare() {
   return (
-    <section className="home-section" aria-labelledby="compare-title">
-      <div className="mb-12 max-w-[38rem]">
-        <h2 id="compare-title" className="font-display text-[1.75rem] leading-[1.15] text-balance sm:text-[2.5rem] sm:leading-[1.1]">
-          Free for every project. Pro for the ones you ship.
-        </h2>
-        <p className="text-muted-foreground mt-4 text-base leading-[1.6] sm:text-[17px]">The core stays open source. Pro is the finished product on top of it.</p>
+    <section id="inside" className="home-section scroll-mt-20" aria-labelledby="compare-title">
+      <div className="mb-12 max-w-[44rem]">
+        <Heading id="compare-title" lead="Free for every project." rest="Pro for the ones you ship." />
+        <div className="mt-10 grid gap-3 sm:grid-cols-3">
+          {BATCH_ONE.map((b) => (
+            <div key={b.title} className="flex gap-3">
+              <span className="bg-muted grid size-9 shrink-0 place-items-center rounded-lg text-sm font-semibold tabular-nums">{b.n}</span>
+              <div>
+                <p className="text-sm font-medium">{b.title}</p>
+                <p className="text-muted-foreground text-xs leading-relaxed">{b.note}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
       <div className="bg-card overflow-x-auto rounded-[20px]">
         <table className="w-full min-w-[640px] text-left text-sm">
@@ -177,28 +251,39 @@ function Compare() {
 }
 
 function Pricing({ india }: { india: boolean }) {
+  const price = india ? "₹1,999" : "$49"
   return (
     <section id="pricing" className="home-section scroll-mt-20" aria-labelledby="pricing-title">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
-        <div className="max-w-[38rem]">
-          <h2 id="pricing-title" className="font-display text-[1.75rem] leading-[1.15] text-balance sm:text-[2.5rem] sm:leading-[1.1]">
-            One price. Pay once.
-          </h2>
-          <p className="text-muted-foreground mt-4 text-base leading-[1.6] sm:text-[17px]">No subscription. Every Pro release is included, the ones still to come too.</p>
-        </div>
-        <div className="bg-card flex flex-col gap-6 rounded-[20px] p-6 sm:p-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-sm font-semibold">Glaze Pro</p>
-              <p className="mt-3 font-display text-5xl tracking-[-0.03em]">{india ? "₹1,999" : "$49"}</p>
-              <p className="text-muted-foreground mt-1 text-sm">Once, lifetime updates</p>
-            </div>
-            <Button size="lg" nativeButton={false} render={<a href={CHECKOUT ?? "#join"} />}>
-              {CHECKOUT ? "Get Pro" : "Join early access"}
-            </Button>
+      <div className="mb-12 max-w-[44rem]">
+        <Heading id="pricing-title" lead="One price, pay once." rest={`Everything in Pro, today and every batch after it, for ${price}.`} />
+      </div>
+      <div className="relative mx-auto max-w-2xl">
+        <span className="bg-primary text-primary-foreground absolute -top-3 left-1/2 z-10 -translate-x-1/2 rounded-full px-3 py-1 text-[11px] font-semibold">The full kit</span>
+        <div className="bg-card flex flex-col gap-6 rounded-[24px] p-6 ring-1 ring-border sm:p-8">
+          <div>
+            <p className="text-sm font-semibold">Glaze Pro</p>
+            <p className="text-muted-foreground text-sm">Everything in the free core, and the rest of the product.</p>
           </div>
-          <ul className="grid gap-2.5 text-sm sm:grid-cols-2">
-            {["Everything in the free core", "100 production blocks, as they ship", "3 starter apps (Next.js)", "15 more optical microinteractions", "Private registry and MCP token", "One licence for your team"].map((f) => (
+          <p className="flex items-baseline gap-2">
+            <span className="font-display text-5xl tracking-[-0.03em]">{price}</span>
+            <span className="text-muted-foreground text-sm">lifetime</span>
+          </p>
+          <div className="flex flex-col gap-2">
+            <Button size="lg" className="w-full" nativeButton={false} render={<a href={CHECKOUT ?? "#join"} />}>
+              {CHECKOUT ? `Get Glaze Pro ${price}` : "Join early access"}
+            </Button>
+            <p className="text-muted-foreground text-center text-xs">One payment, every update for life · 14-day refund</p>
+          </div>
+          <div>
+            <p className="text-muted-foreground mb-2.5 text-xs">See it live</p>
+            <div className="grid grid-cols-3 gap-2">
+              <StudyTile slug="diya" className="h-28" />
+              <StudyTile slug="mor" className="h-28" />
+              <StudyTile slug="bawdi" className="h-28" />
+            </div>
+          </div>
+          <ul className="border-border grid gap-2.5 border-t pt-6 text-sm sm:grid-cols-2">
+            {["Everything in the free core", "100 production blocks, as they ship", "3 starter apps (Next.js)", "15 more optical microinteractions", "Private registry and MCP token", "One licence for your team", "Unlimited personal and client projects", "Every Pro release after you buy"].map((f) => (
               <Feature key={f}>{f}</Feature>
             ))}
           </ul>
@@ -211,7 +296,7 @@ function Pricing({ india }: { india: boolean }) {
 function Feature({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex items-start gap-2.5">
-      <HugeiconsIcon icon={CheckmarkCircle02Icon} size={17} className="text-muted-foreground mt-px shrink-0" />
+      <HugeiconsIcon icon={CheckmarkCircle02Icon} size={17} className="mt-px shrink-0 text-emerald-500" />
       {children}
     </li>
   )
@@ -221,12 +306,7 @@ function Agents() {
   return (
     <section className="home-section grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" aria-labelledby="agents-title">
       <div>
-        <h2 id="agents-title" className="font-display text-[1.75rem] leading-[1.15] text-balance sm:text-[2.5rem] sm:leading-[1.1]">
-          Your agent installs it without guessing
-        </h2>
-        <p className="text-muted-foreground mt-4 max-w-md text-base leading-[1.6] sm:text-[17px]">
-          One registry for people and agents. The MCP server lets Cursor and Claude Code search Glaze, read a component&rsquo;s source and install it by its real name.
-        </p>
+        <Heading id="agents-title" lead="Your agent installs it without guessing." rest="Cursor and Claude Code search, read and install Glaze over MCP." />
       </div>
       <div className="flex min-w-0 flex-col gap-3">
         <CopySnippet label="Claude Code" code={mcpCommand} />
@@ -238,13 +318,11 @@ function Agents() {
 
 function Join() {
   return (
-    <section id="join" className="home-section scroll-mt-20" aria-labelledby="join-title">
-      <div className="bg-card flex flex-col items-start gap-6 rounded-[28px] p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
-        <div className="max-w-xl">
-          <h2 id="join-title" className="font-display text-[1.75rem] leading-[1.15] text-balance sm:text-[2.25rem]">
-            Get three Pro blocks free
-          </h2>
-          <p className="text-muted-foreground mt-3 text-base leading-[1.6]">Leave an email. When the first batch ships you get three blocks of your choice.</p>
+    <section id="join" className="scroll-mt-20 pt-16" aria-labelledby="join-title">
+      <div className="bg-card flex flex-col gap-5 rounded-2xl p-5 ring-1 ring-border sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div>
+          <h2 id="join-title" className="text-sm font-semibold">Sign up and get 3 Pro blocks on us.</h2>
+          <p className="text-muted-foreground text-xs">Pick them when the first batch ships. No card.</p>
         </div>
         <Waitlist />
       </div>
@@ -256,9 +334,7 @@ function Questions() {
   return (
     <section className="home-section grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" aria-labelledby="faq-title">
       <div>
-        <h2 id="faq-title" className="font-display text-[1.75rem] leading-[1.15] text-balance sm:text-[2.5rem] sm:leading-[1.1]">
-          Questions
-        </h2>
+        <Heading id="faq-title" lead="Fair questions." />
         <div className="mt-8">
           <GitHubButton />
         </div>
@@ -290,8 +366,8 @@ export default function Pro() {
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         <Compare />
         <Pricing india={india} />
-        <Agents />
         <Join />
+        <Agents />
         <Questions />
       </div>
     </div>

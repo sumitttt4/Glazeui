@@ -19,13 +19,13 @@ import { Button } from "@/components/ui/button"
 import { ChatWindow } from "@/components/ui/chat-window"
 import { CopySnippet } from "@/components/ui/copy-snippet"
 import { Input } from "@/components/ui/input"
-import { MaterialPicker, MATERIALS, type Material } from "@/components/ui/material-picker"
+import { MATERIALS, type Material } from "@/components/ui/material-picker"
 import { ModelPicker } from "@/components/ui/model-picker"
 import { PalettePicker } from "@/components/ui/palette-picker"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Switch } from "@/components/ui/switch"
 import { TokenCounter } from "@/components/ui/token-counter"
-import { VoiceOrb } from "@/components/ui/voice-orb"
+import {Pause,Play} from "lucide-react"
 import { DEMO_MODELS, demoRespond } from "@/lib/demo-ai"
 import { ACCENT_KEY, applyAccent } from "@/site/accent"
 import catalog from "@/site/catalog.generated.json"
@@ -36,7 +36,7 @@ import { addCommand, GitHubButton, REPO_URL } from "@/site/github"
 import { LIGHT_STAGES, stageAccent, type LightStage } from "@/studies/light/stages"
 import "./home.css"
 import "@/site/edition.css"
-import {Engraving,inks} from "@/site/engraving"
+
 
 const count = (category: string) => catalog.filter((e) => e.category === category).length
 
@@ -55,12 +55,14 @@ function SectionHead({ title, body, aside }: { title: React.ReactNode; body?: st
 /* ---- Hero showcase: real components on a glass stage ---------------------------------- */
 
 function VoiceCard() {
-  const levels = useSimulatedLevels(true, 28)
-  const level = levels.reduce((a, b) => a + b, 0) / levels.length
+  const [active,setActive]=React.useState(true)
+  const levels = useSimulatedLevels(active, 38)
   return (
-    <div className="bg-card flex flex-1 flex-col items-center justify-center gap-5 rounded-2xl p-6">
-      <VoiceOrb state="listening" level={level * 1.6} size={72} />
-      <AudioWaveform levels={levels} height={28} className="w-full" />
+    <div className="bg-card flex flex-1 flex-col justify-between gap-5 rounded-2xl p-6">
+      <div className="flex items-center justify-between text-sm font-semibold">Voice preview
+        <button className="rounded-full bg-muted p-2 cursor-pointer" onClick={()=>setActive(!active)} aria-label={active?"Pause waveform":"Resume waveform"}>{active?<Pause size={15}/>:<Play size={15}/>}</button>
+      </div>
+      <AudioWaveform levels={levels.map((v,i)=>Math.min(1,v+.52*Math.abs(Math.sin(i*.32)*Math.cos(i*.7))))} height={95} className="w-full text-foreground"/>
       <p className="text-muted-foreground text-center text-xs leading-relaxed">
         “Book a table for two<span className="text-foreground"> at eight tonight…</span>”
       </p>
@@ -91,13 +93,15 @@ function SettingsCard() {
 }
 
 function SignInCard() {
+  const [created,setCreated]=React.useState(false)
+  if(created)return <div role="status" className="bg-card grid gap-4 rounded-2xl p-5"><strong>Demo workspace ready</strong><p className="text-sm">No email was sent or stored.</p><button className="text-left underline" onClick={()=>setCreated(false)}>Reset preview</button></div>
   return (
-    <form className="bg-card flex flex-col gap-3 rounded-2xl p-5" onSubmit={(e) => e.preventDefault()}>
+    <form className="bg-card flex flex-col gap-3 rounded-2xl p-5" onSubmit={(e) => {e.preventDefault();setCreated(true)}}>
       <div>
         <p className="text-sm font-semibold">Create your workspace</p>
-        <p className="text-muted-foreground mt-1 text-xs">Free forever. No card needed.</p>
+        <p className="text-muted-foreground mt-1 text-xs">Preview only. Use a sample email.</p>
       </div>
-      <Input placeholder="you@company.com" aria-label="Work email" />
+      <Input type="email" required placeholder="you@company.com" aria-label="Work email" />
       <Button type="submit" className="w-full">
         Continue
       </Button>
@@ -169,7 +173,7 @@ function StagePicker({ value, onValueChange }: { value: Stage; onValueChange: (v
     <div
       role="radiogroup"
       aria-label="Finish or light study"
-      className="no-scrollbar bg-muted inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full p-1"
+      className="finish-options no-scrollbar bg-muted inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full p-1"
       onKeyDown={(event) => {
         const index = all.findIndex((item) => item.value === value)
         const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0
@@ -200,7 +204,7 @@ function MaterialSwatch({ material }: { material: Material }) {
 
 function HeroShowcase() {
   const { material } = useMaterial()
-  const [stage, setStage] = React.useState<Stage>(material === "solid" ? "diya" : material)
+  const [stage, setStage] = React.useState<Stage>(material === "solid" ? "mor" : material)
   const study = LIGHT_STAGES.find((s) => s.slug === stage)
   const content = (
     <div className="grid gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)_minmax(0,1fr)]">
@@ -226,7 +230,7 @@ function HeroShowcase() {
   return (
     <div className="relative">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-muted-foreground text-sm">Live components. Try a finish, or a light study.</p>
+        <p className="font-semibold text-sm">Live preview</p>
         <StagePicker value={stage} onValueChange={setStage} />
       </div>
       {study ? (
@@ -407,31 +411,23 @@ function InstallSection() {
 }
 
 export default function Library() {
-  const [index,pick]=React.useState(0)
   return (
     <div className="home">
-      <section className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-        <div className="plate edition" style={{"--ink":inks[index][1]} as React.CSSProperties}>
-          <div className="edition-copy">
-            <div className="eyeline">Glaze UI　/　React library</div>
-            <h1>The optical<br/><em>material system</em><br/>for React.</h1>
-            <p className="max-w-sm leading-7 text-stone-300">{catalog.length} free components. Four materials. Change one <code className="text-sm text-stone-100">data-material</code> attribute to turn solid surfaces into glass, frost or aurora.</p>
-            <div className="mt-8 flex flex-wrap items-center gap-6">
-              <Link className="edition-link" to="/components">Browse components <span aria-hidden>→</span></Link>
-              <Link to="/docs/installation" className="text-sm underline underline-offset-4">Install Glaze</Link>
-            </div>
+      <section className="frame">
+        <div className="intro">
+          <div>
+            <h1>React components<br/>in four materials.</h1>
+            <p>{catalog.length} open-source components for React and Tailwind. Switch between solid, glass, frost and aurora with one attribute.</p>
           </div>
-          <div className="edition-art">
-            <Engraving index={index}/>
-            <div className="inks" role="group" aria-label="Light study palette">{inks.map(([name],i)=><button key={name} aria-pressed={i===index} onClick={()=>pick(i)}>{name}</button>)}</div>
+          <div className="start-links">
+            <Link to="/components">Browse components <ArrowRightIcon size={16}/></Link>
+            <Link to="/docs/installation">Installation</Link>
           </div>
         </div>
-        <div className="edition-tray"><Link to="/pro"><strong>Glaze Pro</strong>　100 interactive blocks · 3 Next.js starters　→</Link><div className="flex flex-wrap gap-5 items-center"><Link to="/studies/light">Explore the five Light Studies</Link><GitHubButton/></div></div>
-        <div className="mt-16 sm:mt-20">
-          <HeroShowcase />
-        </div>
+        <HeroShowcase />
+        <div className="understage"><Link to="/studies/light">Explore the five Light Studies</Link><Link to="/pro">Glaze Pro · 100 blocks and 3 starters →</Link></div>
       </section>
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+      <div className="frame">
         <MaterialsSection />
         <CategoriesSection />
         <IconsSection />

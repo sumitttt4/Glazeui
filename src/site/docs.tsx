@@ -1,4 +1,4 @@
-import { Engraving } from "./engraving"
+
 import * as React from "react"
 import { ArrowLeftIcon, ArrowRightIcon, TerminalIcon } from "lucide-react"
 import Markdown from "react-markdown"
@@ -600,13 +600,10 @@ function DocShell({
           </div>
           <div className="w-full flex-1">
             {url === "/docs" && (
-              <Link className="guide-start plate" to="/docs/installation">
-                <span>
-                  Install your first component{" "}
-                  <ArrowRightIcon className="inline size-5" />
-                </span>
-                <Engraving index={2} />
-              </Link>
+              <div className="mb-10">
+                <div className="flex items-center justify-between mb-3 gap-4 text-sm"><strong>Install the theme</strong><Link className="flex items-center gap-1 hover:underline" to="/docs/installation">Setup guide <ArrowRightIcon size={15}/></Link></div>
+                <CommandBlock command="npx shadcn@latest add glaze"/>
+              </div>
             )}
             {children}
           </div>

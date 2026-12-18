@@ -30,9 +30,15 @@ const assert = require("node:assert/strict")
           ),
         )
         if (name === "home") {
-          await p.locator(".inks button").last().click()
+          await p
+            .locator("[aria-label='Finish or light study'] button")
+            .last()
+            .click()
           assert.equal(
-            await p.locator(".inks button").last().getAttribute("aria-pressed"),
+            await p
+              .locator("[aria-label='Finish or light study'] button")
+              .last()
+              .getAttribute("aria-checked"),
             "true",
           )
         }

@@ -3,7 +3,7 @@ import CollectionStudio from "./collection-studio"
 import { LightInstruments } from "../instruments/light-instruments"
 import { useEffect, useState } from "react"
 import blocks from "../pro.json"
-import { Engraving } from "@/site/engraving"
+
 type Account = {
   signedIn: boolean
   loginEnabled: boolean
@@ -15,13 +15,13 @@ type Account = {
   hasToken: boolean
 }
 const action =
-  "inline-flex rounded-full bg-[#ffca94] px-5 py-3 text-sm font-semibold text-[#25160f] hover:bg-[#ffdebc]"
+  "inline-flex rounded-lg bg-foreground px-4 py-2.5 text-sm font-semibold text-background hover:opacity-85"
 export default function Pro() {
   const route = useLocation()
   const [account, set] = useState<Account>()
   const [token, show] = useState("")
   const [error, warn] = useState("")
-  const [value, tune] = useState(65)
+
   const returned = new URLSearchParams(location.search).get("paid") === "1"
   const [cycle, recheck] = useState(0)
   const [checking, check] = useState(true)
@@ -119,29 +119,22 @@ export default function Pro() {
     }
   }
   return (
-    <div className="plate mx-auto my-8 w-[96%] max-w-7xl overflow-hidden rounded-[32px] bg-[#100f10] text-[#fff6ed]">
-      <section
-        id="pro-account"
-        className="pro-intro scroll-mt-24 relative isolate grid items-center gap-9 overflow-hidden p-6 sm:p-14 lg:grid-cols-[1.35fr_1fr]"
-      >
-        <Engraving />
-        <div className="min-w-0">
-          <p className="eyeline">Glaze Pro　/　Collection 100</p>
-          <h1>
-            Tools shaped
-            <br />
-            <em className="text-orange-200">by light.</em>
-          </h1>
-          <p className="max-w-md leading-7 text-stone-200">
-            {blocks.length} interactive React blocks, three Next.js starters and
-            private registry access for your editor and AI tools.
+    <div className="frame pro-page">
+      <section id="pro-account" className="intro scroll-mt-24">
+        <div>
+          <h1>Glaze Pro</h1>
+          <p>
+            {blocks.length} React blocks and three Next.js starters. Preview
+            every state, then install the source with the CLI or your editor.
           </p>
-          <div className="flex items-baseline gap-3 mt-6 flex-wrap">
+        </div>
+        <div className="buy">
+          <div className="flex items-baseline gap-3 flex-wrap">
             <span className="price">
               {account?.india ? "₹2,199" : account?.price || "$99"}
             </span>
-            <span className="text-sm text-stone-300">
-              Lifetime access · One payment
+            <span className="text-sm text-muted-foreground">
+              Lifetime access
             </span>
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-4">
@@ -186,7 +179,10 @@ export default function Pro() {
               Preview apps
             </a>
           </div>
-          <div className="mt-4 max-w-md text-sm text-stone-300" role="status">
+          <div
+            className="mt-4 max-w-md text-sm text-muted-foreground"
+            role="status"
+          >
             {error ||
               (!account
                 ? "Checking account…"
@@ -200,7 +196,7 @@ export default function Pro() {
                       : "Your first three blocks are free. Polar calculates applicable taxes at checkout."
                     : account.loginEnabled
                       ? "Sign in for three free blocks or buy Pro. We use your verified GitHub email for account access."
-                      : "Preview mode · Sign-in and checkout are unavailable.")}
+                      : "Preview only. Checkout is closed.")}
             {!checking &&
               (error || (returned && account?.signedIn && !account.pro)) && (
                 <button
@@ -212,48 +208,19 @@ export default function Pro() {
               )}
           </div>
         </div>
-        <div className="mx-auto w-full max-w-xs rounded-[2rem] border border-white/15 bg-[#151416]/80 p-7 shadow-[inset_1px_1px_0_#ffffff24,0_30px_60px_#0008] backdrop-blur-2xl">
-          <div className="flex justify-between font-mono text-xs uppercase tracking-widest">
-            <span>01 / Yantra</span>
-            <span>Live</span>
-          </div>
-          <div className="relative mx-auto my-7 grid aspect-square w-4/5 place-items-center rounded-full bg-[repeating-conic-gradient(#ffd9ac88_0_1deg,transparent_1deg_6deg)]">
-            <div
-              className="absolute inset-3 rounded-full bg-radial-[at_30%_10%] from-[#57433a] to-[#141314] shadow-xl transition-transform duration-300 ease-[cubic-bezier(.2,1.3,.4,1)] motion-reduce:transition-none"
-              style={{ transform: "rotate(" + (value * 3 - 150) + "deg)" }}
-            >
-              <div className="mx-auto h-5 w-0.5 bg-orange-200 shadow-[0_0_10px_orange]" />
-            </div>
-            <output className="relative font-mono text-3xl">
-              {(value / 100).toFixed(2)}
-            </output>
-          </div>
-          <label className="text-sm">
-            Temperature
-            <input
-              type="range"
-              className="mt-3 w-full accent-orange-200"
-              value={value}
-              onChange={(e) => tune(+e.target.value)}
-            />
-          </label>
-        </div>
       </section>
-      <section className="px-3 pb-10 sm:px-10 sm:pb-16">
-        <nav
-          className="mb-10 flex gap-6 flex-wrap text-sm text-orange-100"
-          aria-label="Pro sections"
-        >
-          <a href="#starters">01　Starter apps</a>
-          <a href="#collection">02　Block library</a>
-          <a href="#instruments">03　Free instruments</a>
-          {account?.signedIn && <a href="#registry">04　Registry</a>}
+      <section className="pb-16">
+        <nav className="pro-jump" aria-label="Pro sections">
+          <a href="#starters">Starter apps</a>
+          <a href="#collection">Block library</a>
+          <a href="#instruments">Free instruments</a>
+          {account?.signedIn && <a href="#registry">Registry</a>}
         </nav>
         <section className="mb-16 scroll-mt-24" id="starters">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
-            <h2 className="font-display text-4xl">Starter apps</h2>
-            <span className="font-mono text-xs text-orange-200">
-              NEXT.JS　/　01 — 03
+            <h2 className="font-display text-2xl">Starter apps</h2>
+            <span className="font-mono text-xs text-muted-foreground">
+              Next.js
             </span>
           </div>
           <div className="grid gap-5 lg:grid-cols-3">
@@ -279,7 +246,7 @@ export default function Pro() {
             ].map(([slug, title, category, summary]) => (
               <article
                 key={slug}
-                className="overflow-hidden rounded-3xl border border-white/15 bg-[#191819] flex flex-col"
+                className="overflow-hidden rounded-xl border bg-card flex flex-col"
               >
                 <a
                   href={"/demos/" + slug + "/"}
@@ -295,14 +262,14 @@ export default function Pro() {
                   />
                 </a>
                 <div className="grid gap-3 p-6 grow">
-                  <small className="text-orange-200 font-mono uppercase tracking-widest">
+                  <small className="text-muted-foreground font-mono uppercase tracking-widest">
                     {category}
                   </small>
-                  <h3 className="text-3xl font-display">{title}</h3>
-                  <p className="text-stone-300 text-sm">{summary}</p>
+                  <h3 className="text-xl font-display">{title}</h3>
+                  <p className="text-muted-foreground text-sm">{summary}</p>
                   <div className="flex flex-wrap gap-4 items-center mt-3">
                     <a className={action} href={"/demos/" + slug + "/"}>
-                      Live preview ↗
+                      Open demo →
                     </a>
                     {account?.pro && (
                       <a
@@ -325,10 +292,10 @@ export default function Pro() {
           pro={!!account?.pro}
         />
         <div className="mt-16" />
-        <h2 id="instruments" className="scroll-mt-24 font-display text-4xl">
+        <h2 id="instruments" className="scroll-mt-24 font-display text-2xl">
           Free light instruments
         </h2>
-        <p className="my-5 text-sm text-stone-300">
+        <p className="my-5 text-sm text-muted-foreground">
           Drag the sliders or press the terraces. All three ship in one file.
         </p>
         <LightInstruments />
@@ -380,7 +347,7 @@ export default function Pro() {
             </pre>
           </div>
         )}
-        <p className="mt-10 text-sm text-stone-300">
+        <p className="mt-10 text-sm text-muted-foreground">
           One purchase includes all 100 blocks and three starter apps.
         </p>
         <a

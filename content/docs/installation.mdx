@@ -11,7 +11,7 @@ React 19, Tailwind CSS 4 and Base UI. Type is Manrope throughout (`npm i @fontso
 ## 1. Add the theme
 
 ```bash
-npx shadcn@latest add sumitttt4/glazeui/glaze#main
+npx shadcn@latest add https://glazeui.xyz/r/glaze.json
 ```
 
 This copies three stylesheets: `glaze.css` (colors, type, controls), `materials.css` (Glass, Frost and Aurora) and `solid-glass.css` (the foundation both build on). Import them after Tailwind:
@@ -31,10 +31,22 @@ This copies three stylesheets: `glaze.css` (colors, type, controls), `materials.
 Any component, by name. Its dependencies come with it.
 
 ```bash
-npx shadcn@latest add sumitttt4/glazeui/chat-window#main
-npx shadcn@latest add sumitttt4/glazeui/animated-icons#main
-npx shadcn@latest add sumitttt4/glazeui/button#main
+npx shadcn@latest add https://glazeui.xyz/r/chat-window.json
+npx shadcn@latest add https://glazeui.xyz/r/animated-icons.json
+npx shadcn@latest add https://glazeui.xyz/r/button.json
 ```
+
+Prefer short names? Add Glaze as a namespace in `components.json` once:
+
+```json
+{
+  "registries": {
+    "@glaze": "https://glazeui.xyz/r/{name}.json"
+  }
+}
+```
+
+Then `npx shadcn@latest add @glaze/chat-window` works for any item.
 
 Every component page at /components has an Install tab with its command and a Code tab with the full source, if you would rather copy it.
 
@@ -55,14 +67,15 @@ Glass needs something behind it to read as glass. The page draws soft light of i
 
 Agents can install Glaze on their own. Pick whichever fits your agent:
 
+- **MCP server:** `claude mcp add --transport http glaze https://glazeui.xyz/api/mcp` gives Claude Code, Cursor or any MCP client tools to search the registry, read a component's source and get its exact install command, so the agent never guesses a name. In Cursor, add `{"mcpServers": {"glaze": {"url": "https://glazeui.xyz/api/mcp"}}}` to `.cursor/mcp.json`.
 - **Agent skill:** `npx skills add sumitttt4/glazeui` installs the Glaze skill, which tells the agent how to add the theme, pick components and set finishes. In Claude Code you can also copy [`skills/glaze`](https://github.com/sumitttt4/glazeui/tree/main/skills/glaze) into `.claude/skills/`.
 - **llms.txt:** point the agent at [glazeui.xyz/llms.txt](/llms.txt), a plain-text list of every component with its install command.
 - **A prompt:** paste this into any agent:
 
 ```text
 Use Glaze (github.com/sumitttt4/glazeui) for UI. The component list is at https://glazeui.xyz/llms.txt.
-Add the theme once: npx shadcn@latest add sumitttt4/glazeui/glaze#main
-Add components with: npx shadcn@latest add sumitttt4/glazeui/<name>#main
+Add the theme once: npx shadcn@latest add https://glazeui.xyz/r/glaze.json
+Add components with: npx shadcn@latest add https://glazeui.xyz/r/<name>.json
 Use data-material="glass" on <html> for the glass finish.
 ```
 

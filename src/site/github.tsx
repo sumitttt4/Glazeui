@@ -7,8 +7,14 @@ import { GithubIcon } from "@/components/ui/animated-icons"
 
 export const REPO = "sumitttt4/glazeui"
 export const REPO_URL = `https://github.com/${REPO}`
-/** The command that installs one registry item from this repository. */
-export const addCommand = (name: string) => `npx shadcn@latest add ${REPO}/${name}#main`
+/** Where the site, and its registry, are served. */
+export const SITE = "https://glazeui.xyz"
+/** One registry item's address: what the shadcn command line reads. */
+export const itemUrl = (name: string) => `${SITE}/r/${name}.json`
+/** The command that installs one registry item from Glaze's hosted registry. */
+export const addCommand = (name: string) => `npx shadcn@latest add ${itemUrl(name)}`
+/** The command that adds Glaze's MCP server to Claude Code. */
+export const mcpCommand = `claude mcp add --transport http glaze ${SITE}/api/mcp`
 /** A file's page on GitHub. */
 export const sourceUrl = (path: string) => `${REPO_URL}/blob/main/${path}`
 

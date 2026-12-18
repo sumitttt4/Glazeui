@@ -34,6 +34,7 @@ import { useMaterial } from "@/site/material"
 import { ShaderStage } from "@/site/shader-stage"
 import { addCommand, GitHubButton, mcpCommand, REPO_URL } from "@/site/github"
 import { LIGHT_STAGES, stageAccent, type LightStage } from "@/studies/light/stages"
+import { StudyTile } from "@/site/preview-tile"
 import "./home.css"
 
 const count = (category: string) => catalog.filter((e) => e.category === category).length
@@ -41,9 +42,12 @@ const count = (category: string) => catalog.filter((e) => e.category === categor
 function SectionHead({ title, body, aside }: { title: React.ReactNode; body?: string; aside?: React.ReactNode }) {
   return (
     <div className="mb-12 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-      <div className="max-w-[38rem]">
-        <h2 className="font-display text-[1.75rem] leading-[1.15] text-balance sm:text-[2.5rem] sm:leading-[1.1]">{title}</h2>
-        {body && <p className="text-muted-foreground mt-4 text-base leading-[1.6] sm:text-[17px] text-pretty">{body}</p>}
+      <div className="max-w-[44rem]">
+        {/* Two-tone: the claim, then the detail in grey. */}
+        <h2 className="font-display text-[1.75rem] leading-[1.15] text-balance sm:text-[2.25rem] sm:leading-[1.12]">
+          {title}
+          {body && <span className="text-muted-foreground"> {body}</span>}
+        </h2>
       </div>
       {aside}
     </div>
@@ -198,8 +202,8 @@ function MaterialSwatch({ material }: { material: Material }) {
 
 function HeroShowcase() {
   const { material } = useMaterial()
-  // Diya leads: one warm flame on obsidian is the screenshot people should know Glaze by.
-  const [stage, setStage] = React.useState<Stage>(material === "solid" ? "diya" : material)
+  // Glass leads: smoky and quiet, so the components carry the colour. The studies are a tap away.
+  const [stage, setStage] = React.useState<Stage>(material === "solid" ? "glass" : material)
   const study = LIGHT_STAGES.find((s) => s.slug === stage)
   const content = (
     <div className="grid gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)_minmax(0,1fr)]">
@@ -269,8 +273,8 @@ function MaterialsSection() {
   return (
     <section className="home-section" aria-labelledby="materials-title">
       <SectionHead
-        title={<span id="materials-title">One component, four finishes</span>}
-        body="Every component ships in four finishes. Switch the whole site, or set one attribute on any element and only that part changes."
+        title={<span id="materials-title">One component, four finishes.</span>}
+        body="Switch the whole site, or set one attribute on any element and only that part changes."
         aside={
           <Popover>
             <PopoverTrigger render={<Button variant="outline" />}>
@@ -325,7 +329,7 @@ const CATEGORIES = [
 function CategoriesSection() {
   return (
     <section className="home-section" aria-labelledby="everything-title">
-      <SectionHead title={<span id="everything-title">Stop collecting libraries</span>} body="Interface, AI and motion, designed together: one spacing scale, one type system, one set of colors and materials." />
+      <SectionHead title={<span id="everything-title">Stop collecting libraries.</span>} body="Interface, AI and motion, designed together: one spacing scale, one type system, one set of colors and materials." />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {CATEGORIES.map((c) => (
           <Link key={c.title} to={c.href} data-press="" className="group bg-card relative flex flex-col gap-5 rounded-[20px] p-6 shadow-[0_0_0_1px_var(--border)] transition-[box-shadow,transform] [@media(hover:hover)]:hover:shadow-[0_0_0_1px_var(--border),0_12px_32px_-16px_#15171c40]">
@@ -351,8 +355,8 @@ function IconsSection() {
   return (
     <section className="home-section" aria-labelledby="icons-title">
       <SectionHead
-        title={<span id="icons-title">Icons that move like the thing they show</span>}
-        body="Built on Hugeicons, with a full dashboard set: charts that grow, filters that slide, bells that ring. Hover one, or pass any of the 4,000+ Hugeicons and a motion preset."
+        title={<span id="icons-title">Icons that move like the thing they show.</span>}
+        body="Charts that grow, bells that ring. Animate any of 4,000+ Hugeicons."
         aside={
           <label className="flex items-center gap-2.5 text-sm font-medium">
             <Switch checked={loop} onCheckedChange={setLoop} /> Play on loop
@@ -410,30 +414,29 @@ function InstallSection() {
 function ProSection() {
   return (
     <section className="home-section" aria-labelledby="pro-title">
-      <div className="bg-card flex flex-col gap-8 rounded-[28px] p-8 sm:p-12 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-xl">
-          <p className="text-muted-foreground text-sm">Glaze Pro · Early access</p>
-          <h2 id="pro-title" className="font-display mt-3 text-[1.75rem] leading-[1.15] text-balance sm:text-[2.5rem] sm:leading-[1.1]">
-            The rest of the product, already built
-          </h2>
-          <p className="text-muted-foreground mt-4 text-base leading-[1.6] sm:text-[17px]">
-            100 production blocks with every state designed, three starter apps and a private registry for your agent. $49 once.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <Button size="lg" nativeButton={false} render={<Link to="/pro" />}>
-            See Glaze Pro
-          </Button>
-          <Button size="lg" variant="outline" nativeButton={false} render={<Link to="/pro#join" />}>
-            3 blocks free
-          </Button>
-        </div>
+      <SectionHead
+        title={<span id="pro-title">Build free. Finish with Pro.</span>}
+        body="The components stay free for good. Pro adds 100 blocks, three starter apps and a private registry, for $49 once."
+        aside={
+          <div className="flex flex-wrap gap-3">
+            <Button nativeButton={false} render={<Link to="/pro" />}>
+              Get Glaze Pro $49
+            </Button>
+            <Button variant="outline" nativeButton={false} render={<Link to="/pro#join" />}>
+              3 blocks free
+            </Button>
+          </div>
+        }
+      />
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <StudyTile slug="diya" tier="Free" className="h-56" />
+        <StudyTile slug="genda" tier="Free" className="h-56" />
+        <StudyTile slug="kolam" tier="Free" className="h-56" />
+        <StudyTile slug="bawdi" tier="Free" className="h-56" />
       </div>
     </section>
   )
 }
-
-
 
 export default function Library() {
   return (

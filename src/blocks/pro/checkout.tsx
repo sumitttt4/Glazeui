@@ -19,7 +19,7 @@ const LockIcon = icon(LockPasswordIcon)
 
 /**
  * Checkout: the page between "Upgrade" and a paid account. On the left, what is being bought on a
- * tinted panel over a faint grid: the plan, seats you can change, a top-up of credits and the total
+ * tinted panel: the plan, seats you can change, a top-up of credits and the total
  * with tax. On the right, how to pay: a method, the card, the billing country.
  *
  * `loading` while the session is prepared, `error` a declined card with what to do about it. A good
@@ -63,8 +63,7 @@ export function Checkout({ state = "ready" }: { state?: BlockState }) {
         <section
           aria-label="Order summary"
           data-tone="fern"
-          className="relative border-b border-border p-6 md:border-r md:border-b-0 md:p-8"
-          style={{ backgroundColor: "var(--tone-soft)", backgroundImage: "linear-gradient(color-mix(in oklab, var(--tone-edge) 30%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--tone-edge) 30%, transparent) 1px, transparent 1px)", backgroundSize: "24px 24px", }}
+          className="relative border-b border-border bg-(--tone-soft) p-6 md:border-r md:border-b-0 md:p-8"
         >
           <p className="text-[13px] text-muted-foreground">Upgrade Acme to</p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight">Glaze {PLAN.name}</h1>

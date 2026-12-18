@@ -32,7 +32,7 @@ import catalog from "@/site/catalog.generated.json"
 import { blockCount } from "@/site/pages"
 import { useMaterial } from "@/site/material"
 import { ShaderStage } from "@/site/shader-stage"
-import { addCommand, GitHubButton, REPO_URL } from "@/site/github"
+import { addCommand, GitHubButton, mcpCommand, REPO_URL } from "@/site/github"
 import { LIGHT_STAGES, stageAccent, type LightStage } from "@/studies/light/stages"
 import "./home.css"
 
@@ -198,7 +198,8 @@ function MaterialSwatch({ material }: { material: Material }) {
 
 function HeroShowcase() {
   const { material } = useMaterial()
-  const [stage, setStage] = React.useState<Stage>(material === "solid" ? "aurora" : material)
+  // Diya leads: one warm flame on obsidian is the screenshot people should know Glaze by.
+  const [stage, setStage] = React.useState<Stage>(material === "solid" ? "diya" : material)
   const study = LIGHT_STAGES.find((s) => s.slug === stage)
   const content = (
     <div className="grid gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)_minmax(0,1fr)]">
@@ -383,10 +384,10 @@ function InstallSection() {
     <section className="home-section grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" aria-labelledby="install-title">
       <div>
         <h2 id="install-title" className="font-display text-[1.75rem] leading-[1.15] text-balance sm:text-[2.5rem] sm:leading-[1.1]">
-          Free, all of it. Install once and stop looking.
+          The core is free, forever. Install once and stop looking.
         </h2>
         <p className="text-muted-foreground mt-4 max-w-md text-base leading-[1.6] sm:text-[17px]">
-          No pro tier and no paywall. Copy one component, add it with one command, or hand the registry to your coding agent.
+          Every component, finish and light study is open source. Copy one, add it from the registry with one command, or connect your coding agent to Glaze&rsquo;s MCP server.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button size="lg" nativeButton={false} render={<Link to="/docs/installation" />}>
@@ -398,11 +399,47 @@ function InstallSection() {
       <div className="flex min-w-0 flex-col gap-3">
         <CopySnippet label="Theme and materials" code={addCommand("glaze")} />
         <CopySnippet label="Any component" code={addCommand("chat-window")} />
+        <CopySnippet label="MCP for Claude Code and Cursor" code={mcpCommand} />
         <CopySnippet label="Or tell your agent" code={`Use Glaze (${REPO_URL}) for UI. Read https://glazeui.xyz/llms.txt for the component list.\nAdd the theme once: ${addCommand("glaze")}\nAdd components with: ${addCommand("<name>")}\nUse data-material="glass" on <html> for the glass finish.`} />
       </div>
     </section>
   )
 }
+
+/** Glaze Pro, in one band: what it adds and what it costs. */
+function ProSection() {
+  return (
+    <section className="home-section" aria-labelledby="pro-title">
+      <div className="hero-stage dark relative isolate overflow-hidden rounded-[28px]" style={{ "--primary": PRO_STAGE.accent } as React.CSSProperties}>
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <PRO_STAGE.Art still className="size-full" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,oklch(0.08_0.02_40/88%)_0%,oklch(0.08_0.02_40/55%)_45%,transparent_75%)]" />
+        </div>
+        <div data-material="glass" style={stageAccent(PRO_STAGE)} className="text-foreground flex flex-col gap-8 p-8 sm:p-12 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-xl">
+            <p className="text-primary text-sm font-semibold">Glaze Pro · Early access</p>
+            <h2 id="pro-title" className="font-display mt-3 text-[1.75rem] leading-[1.15] text-balance sm:text-[2.5rem] sm:leading-[1.1]">
+              The rest of the product, already lit
+            </h2>
+            <p className="text-muted-foreground mt-4 text-base leading-[1.6] sm:text-[17px]">
+              100 production blocks with every state designed, three starter apps and a private registry for your agent. Pay once.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Button size="lg" nativeButton={false} render={<Link to="/pro" />}>
+              See Pro, $49 once
+            </Button>
+            <Button size="lg" variant="outline" nativeButton={false} render={<Link to="/pro#join" />}>
+              3 blocks free
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const PRO_STAGE = LIGHT_STAGES.find((s) => s.slug === "genda")!
 
 export default function Library() {
   return (
@@ -410,17 +447,19 @@ export default function Library() {
       <section className="mx-auto max-w-[1400px] px-4 pt-16 sm:px-6 sm:pt-24 lg:px-8">
         <div className="grid items-end gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
           <h1 className="font-display text-[2.25rem] leading-[1.08] text-balance sm:text-[clamp(3rem,6vw,5.25rem)] sm:leading-[1.02] sm:tracking-[-0.045em]">
-            React components, solid or glass
+            The optical material system for React
           </h1>
           <div className="lg:pb-3">
             <p className="text-muted-foreground max-w-md text-base leading-[1.6] sm:text-[17px] text-pretty">
-              {catalog.length} free components for interfaces, AI and voice, plus animated icons. Each comes in four finishes. Copy the code, install it with one command, or hand it to your agent.
+              {catalog.length} free components for interfaces, AI and voice, in four finishes and five light studies. One attribute turns an app from crisp solid into real glass. Install with one command, or let your agent do it over MCP.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button size="lg" nativeButton={false} render={<Link to="/components" />}>
                 Browse components
               </Button>
-              <GitHubButton />
+              <Button size="lg" variant="outline" nativeButton={false} render={<Link to="/pro" />}>
+                Glaze Pro
+              </Button>
             </div>
           </div>
         </div>
@@ -433,6 +472,7 @@ export default function Library() {
         <CategoriesSection />
         <IconsSection />
         <InstallSection />
+        <ProSection />
       </div>
     </div>
   )

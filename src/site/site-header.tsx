@@ -42,6 +42,7 @@ const NAV = [
   { href: "/components?filter=Icons&component=animated-icons", label: "Icons" },
   { href: "/blocks", label: "Blocks" },
   { href: "/docs", label: "Docs" },
+  { href: "/pro", label: "Pro" },
 ]
 
 /**

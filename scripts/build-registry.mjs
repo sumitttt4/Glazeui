@@ -127,6 +127,13 @@ for (const file of readdirSync(out).filter((file) => file.endsWith(".json"))) {
   const served = text.replaceAll(new RegExp(`"${repo}/([a-z0-9-]+)(?:#[^\"]+)?"`, "g"), (_, name) => JSON.stringify(`${origin}/r/${name}.json`))
   if (served !== text) writeFileSync(path, served)
 }
+// A compact index of every item, which the MCP server (worker/mcp.js) searches.
+const indexItems = registry.items.map(({ name, type, title, description, dependencies, registryDependencies }) => ({
+  name, type, title, description,
+  ...(dependencies?.length ? { dependencies } : {}),
+  ...(registryDependencies?.length ? { registryDependencies: registryDependencies.map((dep) => dep.replace(new RegExp(`^${repo}/([a-z0-9-]+)(?:#.*)?$`), "$1")) } : {}),
+}))
+writeFileSync(join(out, "index.json"), `${JSON.stringify({ origin, items: indexItems })}\n`)
 // The stylesheet as it is, for whoever would rather copy one file than run a command.
 copyFileSync(join(root, "src/solid-glass.css"), join(out, "solid-glass.css"))
 copyFileSync(join(root, "src/glaze.css"), join(out, "glaze.css"))
@@ -136,7 +143,7 @@ copyFileSync(join(root, "src/materials.css"), join(out, "materials.css"))
 // llms.txt: every installable item with its command, for coding agents (https://llmstxt.org).
 const catalog = JSON.parse(read("src/site/catalog.generated.json"))
 const about = new Map((Array.isArray(catalog) ? catalog : catalog.items ?? []).map((entry) => [entry.slug, entry.description]))
-const add = (name) => `npx shadcn@latest add ${repo}/${name}#${ref}`
+const add = (name) => `npx shadcn@latest add ${origin}/r/${name}.json`
 const line = (item) => `- ${item.name}: ${about.get(item.name) ?? item.description ?? item.title}\n  ${add(item.name)}`
 const llms = `# Glaze
 
@@ -149,6 +156,8 @@ const llms = `# Glaze
 3. Install the font: \`npm i @fontsource-variable/manrope\`
 4. In the main stylesheet, after Tailwind: \`@import "@fontsource-variable/manrope"; @import "./glaze.css"; @import "./materials.css";\`
 5. Optional finish: \`<html data-material="glass">\` (or "solid", "frost", "aurora"), on <html> or any element.
+
+MCP server (search, source and install commands as tools): \`claude mcp add --transport http glaze ${origin}/api/mcp\`
 
 Each component installs its own dependencies, including other Glaze components. Import from \`@/components/ui/<name>\`.
 Source for any item, to copy instead of installing: https://github.com/${repo}/blob/${ref}/src/components/ui/<name>.tsx

@@ -15,7 +15,7 @@
     "docs": "node scripts/build-tailwind-palette.mjs && node scripts/build-docs.mjs && node scripts/build-catalog.mjs && node scripts/build-registry.mjs",
     "dev": "npm run docs && vite",
     "build": "npm run docs && vite build",
-    "test": "node --test scripts/block-metadata.test.mjs scripts/glaze.test.mjs",
+    "test": "node --test scripts/block-metadata.test.mjs scripts/glaze.test.mjs scripts/worker.test.mjs",
     "typecheck": "tsc -b",
     "preview": "vite preview"
   },

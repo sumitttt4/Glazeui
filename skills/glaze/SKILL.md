@@ -5,7 +5,7 @@ description: Build React UI with Glaze (glazeui.xyz), a free shadcn-compatible c
 
 # Glaze
 
-Glaze components are plain source files installed with the shadcn command line from the GitHub repository `sumitttt4/glazeui`. They land in `src/components/ui/` and are imported from `@/components/ui/<name>`.
+Glaze components are plain source files installed with the shadcn command line from Glaze's hosted registry at `https://glazeui.xyz/r/<name>.json` (an MCP server is at `https://glazeui.xyz/api/mcp`). They land in `src/components/ui/` and are imported from `@/components/ui/<name>`.
 
 ## 1. Check the project
 
@@ -14,7 +14,7 @@ Glaze needs React 19, Tailwind CSS 4 and a `components.json` (from `npx shadcn@l
 ## 2. Install the theme once
 
 ```bash
-npx shadcn@latest add sumitttt4/glazeui/glaze#main
+npx shadcn@latest add https://glazeui.xyz/r/glaze.json
 npm i @fontsource-variable/manrope
 ```
 
@@ -31,7 +31,7 @@ Without this step components install but look unstyled.
 ## 3. Add components by name
 
 ```bash
-npx shadcn@latest add sumitttt4/glazeui/<name>#main
+npx shadcn@latest add https://glazeui.xyz/r/<name>.json
 ```
 
 Each item brings its own npm packages and any other Glaze components it uses. Several names can go in one command. The full list with one-line descriptions is at https://glazeui.xyz/llms.txt. Common picks:

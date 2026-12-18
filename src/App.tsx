@@ -10,6 +10,7 @@ import { ACCENT_KEY, applyAccent } from "@/site/accent"
 import { SiteHeader } from "@/site/site-header"
 
 const Collection = React.lazy(() => import("@/pages/collection"))
+const Pro = React.lazy(() => import("@/pages/pro"))
 const DocsLayout = React.lazy(() => import("@/site/docs").then((m) => ({ default: m.DocsLayout })))
 const DocPage = React.lazy(() => import("@/site/docs").then((m) => ({ default: m.DocPage })))
 const ComponentsIndex = React.lazy(() => import("@/site/docs").then((m) => ({ default: m.ComponentsIndex })))
@@ -74,6 +75,7 @@ export function App() {
           <Routes>
             <Route index element={<Library />} />
             <Route path="components" element={<React.Suspense fallback={<PageFallback />}><Collection /></React.Suspense>} />
+            <Route path="pro" element={<React.Suspense fallback={<PageFallback />}><Pro /></React.Suspense>} />
             <Route path="create" element={<Navigate to="/components" replace />} />
             <Route path="color-study" element={<Navigate to="/" replace />} />
             <Route

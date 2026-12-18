@@ -12,7 +12,7 @@ import generated from "@/docs/generated.json"
 import { agents, components, docs, ordered, resolveHref, urlOf, type Block, type Page, type PageMeta } from "@/site/pages"
 
 const fullPages = generated as Page[]
-import { REPO } from "@/site/github"
+import { addCommand, REPO } from "@/site/github"
 import { WIDGETS } from "@/site/widgets"
 
 /* ---- The column of names down the left ---------------------------------- */
@@ -131,7 +131,7 @@ const ManagerContext = React.createContext<[Manager, (next: Manager) => void]>([
 /** One command, said for whichever package manager the reader uses; the choice is kept across the site. */
 function CommandBlock({ command }: { command: string }) {
   const [manager, setManager] = React.useContext(ManagerContext)
-  const text = MANAGERS[manager](command.replace(/^npx shadcn@latest add ([a-z0-9-]+)$/, `npx shadcn@latest add ${REPO}/$1#main`).replace("{origin}", window.location.origin + import.meta.env.BASE_URL.replace(/\/$/, "")))
+  const text = MANAGERS[manager](command.replace(/^npx shadcn@latest add (?:sumitttt4\/glazeui\/)?([a-z0-9-]+)(?:#[\w.-]+)?$/, (_, name: string) => addCommand(name)).replace("{origin}", window.location.origin + import.meta.env.BASE_URL.replace(/\/$/, "")))
   return (
     <div className="relative my-6 overflow-hidden rounded-xl bg-code">
       <div className="flex items-center gap-2 border-b border-border/50 px-3 py-1">

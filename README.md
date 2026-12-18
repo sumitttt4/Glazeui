@@ -1,8 +1,8 @@
 # Glaze
 
-**React components, solid or glass.** · [glazeui.xyz](https://glazeui.xyz)
+**The optical material system for React.** · [glazeui.xyz](https://glazeui.xyz) · [Glaze Pro](https://glazeui.xyz/pro)
 
-Glaze UI is a free React component library: interface components, AI and voice components, and animated icons, designed together and each available in four finishes. Copy a component, install it with one command, or hand it to your coding agent. No pro tier. **Alpha.**
+Glaze UI is a free React component library: interface components, AI and voice components, and animated icons, designed together and each available in four finishes. Copy a component, install it with one command, or hand it to your coding agent over MCP. The core is free and Apache 2.0 licensed, forever; [Glaze Pro](https://glazeui.xyz/pro) adds production blocks and starter apps on top. **Alpha.**
 
 ![Glaze](docs/screenshots/glaze-home-v2.webp)
 
@@ -19,8 +19,8 @@ Glaze UI is a free React component library: interface components, AI and voice c
 In a project set up with `npx shadcn@latest init` (React 19, Tailwind CSS 4):
 
 ```bash
-npx shadcn@latest add sumitttt4/glazeui/glaze#main         # the theme and four finishes, once
-npx shadcn@latest add sumitttt4/glazeui/chat-window#main   # then any component, by name
+npx shadcn@latest add https://glazeui.xyz/r/glaze.json         # the theme and four finishes, once
+npx shadcn@latest add https://glazeui.xyz/r/chat-window.json   # then any component, by name
 ```
 
 Import the theme after Tailwind:
@@ -38,6 +38,7 @@ Every component page on [glazeui.xyz/components](https://glazeui.xyz/components)
 
 ## Use with a coding agent
 
+- **MCP server:** `claude mcp add --transport http glaze https://glazeui.xyz/api/mcp`. Tools to search the registry, read a component's source and get its exact install command. In Cursor: `{"mcpServers": {"glaze": {"url": "https://glazeui.xyz/api/mcp"}}}` in `.cursor/mcp.json`.
 - **Any agent:** point it at [glazeui.xyz/llms.txt](https://glazeui.xyz/llms.txt), a plain-text list of every component with its install command.
 - **Agent skill:** `npx skills add sumitttt4/glazeui` installs the Glaze skill from [`skills/glaze`](skills/glaze/SKILL.md), which teaches the agent to install the theme, pick components and set finishes. For Claude Code you can also copy that folder into `.claude/skills/`.
 
@@ -56,10 +57,10 @@ npm run build      # static site in dist/
 
 ## Deploy
 
-The site is static. `npm run build` writes `dist/`, including the registry at `dist/r/` and `dist/llms.txt`.
+`npm run build` writes `dist/`, including the registry at `dist/r/` and `dist/llms.txt`. A small Worker ([`worker/`](worker)) answers `/api/*`: the MCP server at `/api/mcp` and the Pro waitlist at `/api/waitlist`.
 
-- **Cloudflare Workers:** `npx wrangler deploy` uses [`wrangler.jsonc`](wrangler.jsonc), which serves `dist/` and falls back to `index.html` for client-side routes.
-- **Cloudflare Pages:** build command `npm run build`, output directory `dist`.
+- **Cloudflare Workers:** `npx wrangler deploy` uses [`wrangler.jsonc`](wrangler.jsonc), which serves `dist/`, falls back to `index.html` for client-side routes and runs the Worker for `/api/*`. To keep waitlist sign-ups, create a KV namespace and bind it as `WAITLIST` (see the comment in `wrangler.jsonc`). Set `VITE_PRO_CHECKOUT_URL` at build time to send "Get early access" to a checkout.
+- **Static hosts (Cloudflare Pages, Vercel):** build command `npm run build`, output directory `dist`. The registry works; `/api/mcp` and `/api/waitlist` need the Worker.
 
 ## Color, type and motion
 

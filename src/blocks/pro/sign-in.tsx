@@ -5,6 +5,7 @@ import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
+import { LIGHT_STAGES, stageAccent } from "@/studies/light/stages"
 
 type IconProps = { className?: string }
 const icon = (svg: IconSvgElement) =>
@@ -18,8 +19,8 @@ const EyeIcon = icon(ViewIcon)
 const EyeOffIcon = icon(ViewOffIcon)
 
 /**
- * Sign in: the form on the left, kept plain, and on the right a pastel stage holding a small piece
- * of the product, so the page says what you are signing in to. Two providers, an email and a
+ * Sign in: the form on the left, kept plain, and on the right Genda, the marigold study, under Glaze glass with
+ * a small piece of the product on it, so the page says what you are signing in to. Two providers, an email and a
  * password that can be shown, and a magic link for people who would rather not type one.
  *
  * `loading` is the request in flight, `error` a wrong password, which keeps the email and says how
@@ -27,6 +28,8 @@ const EyeOffIcon = icon(ViewOffIcon)
  */
 
 type BlockState = "ready" | "loading" | "error"
+
+const GENDA = LIGHT_STAGES.find((s) => s.slug === "genda")!
 
 function usePreviewState(): BlockState {
   const v = new URLSearchParams(window.location.search).get("state")
@@ -53,7 +56,7 @@ export function SignIn({ state = "ready" }: { state?: BlockState }) {
   return (
     <div className="grid min-h-svh bg-background lg:grid-cols-2">
       <main className="flex flex-col px-6 py-8 md:px-12">
-        <p className="flex items-center gap-2 text-[15px] font-semibold"><span data-tone="iris" className="size-5 rounded-md bg-[linear-gradient(140deg,var(--tone-edge),var(--tone-solid))]" />Acme</p>
+        <p className="flex items-center gap-2 text-[15px] font-semibold"><span className="size-5 rounded-md bg-foreground" />Acme</p>
 
         <div className="m-auto w-full max-w-sm py-10">
           <h1 className="text-2xl font-semibold tracking-tight">Welcome back</h1>
@@ -105,18 +108,18 @@ export function SignIn({ state = "ready" }: { state?: BlockState }) {
         <p className="text-center text-xs text-muted-foreground">New here? <a href="#" className="text-foreground underline underline-offset-4">Create a workspace</a></p>
       </main>
 
-      <aside aria-hidden data-tone="iris" className="relative m-3 hidden overflow-hidden rounded-2xl bg-[linear-gradient(160deg,var(--tone-soft)_5%,color-mix(in_oklab,var(--tone-edge)_80%,var(--tone-soft)))] lg:block">
-        <div data-tone="clay" className="absolute -right-20 -bottom-24 size-96 rounded-full bg-(--tone-soft) opacity-70 blur-3xl" />
-        <div className="absolute inset-x-12 top-1/2 -translate-y-1/2 space-y-3">
-          <div className="bg-card rounded-xl border border-border/70 p-4 text-[13px] shadow-xl">
-            <p className="text-xs text-muted-foreground">Overnight · 6 runs</p>
-            {[["Refunded duplicate charge, Northwind", "fern", "Done"], ["Drafted outage email to 18 customers", "sun", "Waiting on you"], ["Opened PR #2318 for checkout fix", "fern", "Done"]].map(([t, tone, s]) => (
-              <p key={t} className="mt-2.5 flex items-center gap-2"><span className="min-w-0 flex-1 truncate">{t}</span><span data-tone={tone} className="cw-tone-soft rounded-full border px-2 py-0.5 text-[11px] font-medium">{s}</span></p>
+      <aside aria-hidden className={cn("relative isolate m-3 hidden overflow-hidden rounded-2xl lg:block", GENDA.dark && "dark")}>
+        <div className="absolute inset-0 -z-10"><GENDA.Art still className="size-full" /></div>
+        <div data-material="glass" style={stageAccent(GENDA)} className="flex size-full items-end p-10 text-foreground">
+          <div className="glass-panel w-full max-w-sm rounded-xl p-4 text-[13px]">
+            <p className="text-xs text-muted-foreground">While you were away · 6 runs</p>
+            {[["Refunded a duplicate charge, Northwind", "Done"], ["Drafted the outage email to 18 customers", "Needs you"], ["Opened PR #2318 for the checkout fix", "Done"]].map(([t, s]) => (
+              <p key={t} className="mt-2.5 flex items-center gap-2">
+                <span className={cn("size-1.5 shrink-0 rounded-full", s === "Done" ? "bg-muted-foreground" : "bg-(--primary)")} />
+                <span className="min-w-0 flex-1 truncate">{t}</span>
+                <span className={cn("text-xs", s === "Done" ? "text-muted-foreground" : "font-medium text-(--primary)")}>{s}</span>
+              </p>
             ))}
-          </div>
-          <div className="bg-card ml-16 rounded-xl border border-border/70 p-4 text-[13px] shadow-xl">
-            <p className="font-serif text-lg leading-snug">“I read three things over coffee and the rest was already done.”</p>
-            <p className="mt-2 text-xs text-muted-foreground">Priya Raman, Northwind</p>
           </div>
         </div>
       </aside>

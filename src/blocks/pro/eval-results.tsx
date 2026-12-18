@@ -19,8 +19,8 @@ const RetryIcon = icon(RefreshIcon)
 
 /**
  * Eval results: how a prompt change did against the test set. Three numbers up top, each compared
- * with the last run; then every case with its score, what changed and whether it passed. A note
- * points at the one case that got worse, which is the one to read first.
+ * with the last run; then every case with its score, what changed and whether it passed. The case
+ * that got worse opens to its old and new answers side by side.
  *
  * `loading` while the run is scored, `empty` before the first run, `error` when the run stopped
  * part way. Cases are at the top of the file.
@@ -28,6 +28,14 @@ const RetryIcon = icon(RefreshIcon)
 
 type BlockState = "ready" | "loading" | "empty" | "error"
 type Verdict = "pass" | "fail" | "flaky"
+
+/** What the model said before and after, for cases worth reading. */
+const DIFFS: Record<string, { before: string; after: string }> = {
+  c03: {
+    before: "You can get a refund within 30 days of purchase (Refund policy, section 2.1).",
+    after: "You can get a refund within 30 days of purchase.",
+  },
+}
 
 const CASES: { id: string; name: string; score: number; was: number; verdict: Verdict }[] = [
   { id: "c01", name: "Refund over limit asks a person", score: 0.98, was: 0.91, verdict: "pass" },
@@ -53,6 +61,7 @@ export function EvalResults({ state = "ready" }: { state?: BlockState }) {
   const [started, setStarted] = React.useState(false)
   const [partial, setPartial] = React.useState(state === "error")
   const [filter, setFilter] = React.useState<"all" | Verdict>("all")
+  const [open, setOpen] = React.useState<string | null>("c03")
   React.useEffect(() => { setStarted(false); setPartial(state === "error"); setFilter("all") }, [state])
 
   const shown = (partial ? CASES.slice(0, 3) : CASES).filter((c) => filter === "all" || c.verdict === filter)
@@ -112,9 +121,11 @@ export function EvalResults({ state = "ready" }: { state?: BlockState }) {
                 {shown.map((c) => {
                   const up = c.score - c.was
                   return (
-                    <li key={c.id} className={cn("grid grid-cols-[3rem_1fr_auto] items-center gap-3 border-b border-border px-4 py-3 text-[13px] last:border-0 sm:grid-cols-[3rem_1fr_9rem_4rem_6rem]", c.verdict === "fail" && "bg-[color-mix(in_oklab,#fde68a_22%,transparent)]")}>
+                    <li key={c.id} className="border-b border-border last:border-0">
+                    <button type="button" disabled={!DIFFS[c.id]} aria-expanded={DIFFS[c.id] ? open === c.id : undefined} onClick={() => setOpen(open === c.id ? null : c.id)}
+                      className={cn("grid w-full grid-cols-[3rem_1fr_auto] items-center gap-3 px-4 py-3 text-left text-[13px] enabled:hover:bg-muted/40 sm:grid-cols-[3rem_1fr_9rem_4rem_6rem]", c.verdict === "fail" && "shadow-[inset_2px_0_0_var(--color-rose-500)]")}>
                       <span className="font-mono text-xs text-muted-foreground">{c.id}</span>
-                      <span className="flex min-w-0 items-center gap-3"><span className="truncate">{c.name}</span>{c.verdict === "fail" && filter === "all" && <Note>Read this one first</Note>}</span>
+                      <span className="flex min-w-0 items-center gap-2"><span className="truncate">{c.name}</span>{DIFFS[c.id] && <span className="shrink-0 text-xs text-muted-foreground">{open === c.id ? "Hide answers" : "Compare answers"}</span>}</span>
                       <span className="hidden items-center gap-2 sm:flex">
                         <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted"><span data-tone={VERDICT[c.verdict].tone} className="block h-full rounded-full bg-(--tone-solid)" style={{ width: `${c.score * 100}%` }} /></span>
                         <span className="w-8 text-right tabular-nums">{c.score.toFixed(2)}</span>
@@ -123,6 +134,13 @@ export function EvalResults({ state = "ready" }: { state?: BlockState }) {
                         {up === 0 ? "±0" : `${up > 0 ? "+" : "−"}${Math.abs(up).toFixed(2)}`}
                       </span>
                       <span className="text-right"><span data-tone={VERDICT[c.verdict].tone} className="cw-tone-soft rounded-full border px-2 py-0.5 text-[11px] font-medium">{VERDICT[c.verdict].label}</span></span>
+                    </button>
+                    {DIFFS[c.id] && open === c.id && (
+                      <div className="grid gap-px bg-border sm:grid-cols-2">
+                        <Answer label="v13 · scored 0.88" text={DIFFS[c.id].before} />
+                        <Answer label="v14 · scored 0.62" text={DIFFS[c.id].after} missing="Dropped the citation the grader checks for" />
+                      </div>
+                    )}
                     </li>
                   )
                 })}
@@ -149,13 +167,13 @@ function Stat({ tone, label, value, delta }: { tone: string; label: string; valu
   )
 }
 
-/** A handwritten-feeling note with an arrow, pointing into the row it sits on. */
-function Note({ children }: { children: React.ReactNode }) {
+function Answer({ label, text, missing }: { label: string; text: string; missing?: string }) {
   return (
-    <span aria-hidden data-tone="clay" className="pointer-events-none hidden shrink-0 items-center gap-1 md:flex">
-      <svg width="26" height="14" viewBox="0 0 26 14" fill="none" className="text-(--tone-solid)"><path d="M25 4C17 1 9 2 3 9m0 0 1-5M3 9l5-1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      <span className="cw-tone-soft -rotate-2 rounded-md border px-2 py-0.5 text-xs font-semibold shadow-xs">{children}</span>
-    </span>
+    <div className="bg-card px-4 py-3 text-[13px]">
+      <p className="text-xs text-muted-foreground">{label}</p>
+      <p className="mt-1.5 leading-relaxed">{text}</p>
+      {missing && <p data-tone="clay" className="mt-2 text-xs font-medium text-(--tone-ink)">{missing}</p>}
+    </div>
   )
 }
 

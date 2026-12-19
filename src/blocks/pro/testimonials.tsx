@@ -51,7 +51,7 @@ export function Testimonials({ state = "ready" }: { state?: BlockState }) {
   const s = STORIES[i]
 
   return (
-    <div className="min-h-svh bg-background px-4 py-16 md:px-8">
+    <div data-pro className="min-h-svh bg-background px-4 py-16 md:px-8">
       <div className="mx-auto max-w-6xl">
         <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">What changed for them</h1>
 

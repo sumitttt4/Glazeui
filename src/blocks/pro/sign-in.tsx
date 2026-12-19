@@ -54,7 +54,7 @@ export function SignIn({ state = "ready" }: { state?: BlockState }) {
   }
 
   return (
-    <div className="grid min-h-svh bg-background lg:grid-cols-2">
+    <div data-pro className="grid min-h-svh bg-background lg:grid-cols-2">
       <main className="flex flex-col px-6 py-8 md:px-12">
         <p className="flex items-center gap-2 text-[15px] font-semibold"><span className="size-5 rounded-md bg-foreground" />Acme</p>
 

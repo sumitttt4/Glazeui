@@ -61,7 +61,7 @@ export function Checkout({ state = "ready" }: { state?: BlockState }) {
   }
 
   return (
-    <div className="flex min-h-svh items-center justify-center bg-background p-4 md:p-8">
+    <div data-pro className="flex min-h-svh items-center justify-center bg-background p-4 md:p-8">
       <div className="bg-card grid w-full max-w-4xl overflow-hidden rounded-2xl border border-border md:grid-cols-[1fr_1.05fr]">
         <section
           aria-label="Order summary"

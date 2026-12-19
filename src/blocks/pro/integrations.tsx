@@ -75,7 +75,7 @@ export function Integrations({ state = "ready" }: { state?: BlockState }) {
   const picked = INTEGRATIONS.find((i) => i.name === open)
 
   return (
-    <div className="min-h-svh bg-background px-4 py-14 md:px-8">
+    <div data-pro className="min-h-svh bg-background px-4 py-14 md:px-8">
       <div className="mx-auto max-w-5xl">
         <header className="max-w-xl">
           <h2 className="text-3xl font-semibold tracking-tight">Works with what you run</h2>

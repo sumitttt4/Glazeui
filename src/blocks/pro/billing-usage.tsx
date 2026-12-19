@@ -52,7 +52,7 @@ export function BillingUsage({ state = "ready" }: { state?: BlockState }) {
   const fresh = state === "empty"
 
   return (
-    <div className="min-h-svh bg-background px-4 py-10 md:px-8">
+    <div data-pro className="min-h-svh bg-background px-4 py-10 md:px-8">
       <div className="mx-auto max-w-4xl">
         <header>
           <h1 className="text-xl font-semibold tracking-tight">Billing</h1>

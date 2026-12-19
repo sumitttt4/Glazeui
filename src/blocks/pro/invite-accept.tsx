@@ -46,7 +46,7 @@ export function InviteAccept({ state = "ready" }: { state?: BlockState }) {
   const join = () => { setPhase("joining"); window.setTimeout(() => setPhase("joined"), 900) }
 
   return (
-    <div className="flex min-h-svh items-center justify-center bg-background p-4">
+    <div data-pro className="flex min-h-svh items-center justify-center bg-background p-4">
       <div className="bg-card w-full max-w-md rounded-2xl border border-border p-7">
         {state === "loading" ? (
           <div aria-busy="true" aria-label="Checking the invite" className="space-y-4"><Skeleton className="size-11 rounded-full" /><Skeleton className="h-5 w-3/4" /><Skeleton className="h-3 w-1/2" /><Skeleton className="mt-6 h-28 w-full" /><Skeleton className="h-9 w-full" /></div>

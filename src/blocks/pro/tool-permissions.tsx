@@ -63,7 +63,7 @@ export function ToolPermissions({ state = "ready" }: { state?: BlockState }) {
   const save = () => { setPhase("saving"); window.setTimeout(() => { setSaved(rules); setPhase("idle") }, 800) }
 
   return (
-    <div className="min-h-svh bg-background p-4 md:p-8">
+    <div data-pro className="min-h-svh bg-background p-4 md:p-8">
       <div className="bg-card mx-auto max-w-5xl overflow-hidden rounded-xl border border-border">
         <header className="border-b border-border px-5 py-4">
           <h1 className="text-[15px] font-medium">Tool permissions</h1>

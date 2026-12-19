@@ -75,7 +75,7 @@ export function TraceWaterfall({ state = "ready" }: { state?: BlockState }) {
   const span = SPANS.find((s) => s.id === selected) ?? SPANS[0]
 
   return (
-    <div className="min-h-svh bg-background p-4 md:p-8">
+    <div data-pro className="min-h-svh bg-background p-4 md:p-8">
       <div className="bg-card mx-auto max-w-5xl overflow-hidden rounded-xl border border-border">
         <header className="flex flex-wrap items-end justify-between gap-4 border-b border-border px-5 py-4">
           <div>

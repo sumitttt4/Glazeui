@@ -70,7 +70,7 @@ export function AgentApprovals({ state = "ready" }: { state?: BlockState }) {
   }
 
   return (
-    <div className="min-h-svh bg-background p-4 md:p-8">
+    <div data-pro className="min-h-svh bg-background p-4 md:p-8">
       <div className="bg-card mx-auto flex max-w-5xl flex-col overflow-hidden rounded-xl border border-border">
         <header className="flex items-center gap-3 border-b border-border px-5 py-3.5">
           <h1 className="text-[15px] font-medium">Approvals</h1>

@@ -69,7 +69,7 @@ export function EvalResults({ state = "ready" }: { state?: BlockState }) {
   const passed = CASES.filter((c) => c.verdict === "pass").length
 
   return (
-    <div className="min-h-svh bg-background p-4 md:p-8">
+    <div data-pro className="min-h-svh bg-background p-4 md:p-8">
       <div className="mx-auto max-w-4xl">
         <header className="flex flex-wrap items-end gap-3">
           <div className="mr-auto">

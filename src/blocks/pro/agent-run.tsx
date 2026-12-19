@@ -349,7 +349,7 @@ function Loading() {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-svh items-start justify-center bg-background p-4 md:p-8">
+    <div data-pro className="flex min-h-svh items-start justify-center bg-background p-4 md:p-8">
       <div className="bg-card w-full max-w-5xl overflow-hidden rounded-2xl border border-border">{children}</div>
     </div>
   )

@@ -79,7 +79,7 @@ export function WorkspaceOnboarding({ state = "ready" }: { state?: BlockState })
   }
 
   return (
-    <div className="flex min-h-svh items-center justify-center bg-background p-4">
+    <div data-pro className="flex min-h-svh items-center justify-center bg-background p-4">
       <div className="bg-card w-full max-w-md rounded-xl border border-border p-6 md:p-8">
         {state === "loading" ? (
           <div aria-busy="true" aria-label="Loading" className="space-y-4">

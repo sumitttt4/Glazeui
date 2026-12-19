@@ -91,7 +91,7 @@ export function PromptVersions({ state = "ready" }: { state?: BlockState }) {
   }
 
   return (
-    <div className="min-h-svh bg-background p-4 md:p-8">
+    <div data-pro className="min-h-svh bg-background p-4 md:p-8">
       <div className="bg-card mx-auto grid max-w-5xl overflow-hidden rounded-xl border border-border md:grid-cols-[17rem_1fr]">
         <aside className="border-b border-border md:border-r md:border-b-0">
           <header className="px-5 pt-5 pb-3">

@@ -73,7 +73,7 @@ export function PricingPlans({ state = "ready" }: { state?: BlockState }) {
   }
 
   return (
-    <div className="min-h-svh bg-background px-4 py-14 md:px-8">
+    <div data-pro className="min-h-svh bg-background px-4 py-14 md:px-8">
       <div className="mx-auto max-w-5xl">
         <header className="mx-auto max-w-xl text-center">
           <h1 className="text-3xl font-semibold tracking-tight text-balance">Pay for the agents you run</h1>

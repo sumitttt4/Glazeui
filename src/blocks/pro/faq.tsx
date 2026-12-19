@@ -63,7 +63,7 @@ export function Faq({ state = "ready" }: { state?: BlockState }) {
   const groups = GROUPS.map((g) => ({ ...g, items: g.items.filter(([a, b]) => `${a} ${b}`.toLowerCase().includes(q.toLowerCase())) })).filter((g) => g.items.length)
 
   return (
-    <div className="min-h-svh bg-background px-4 py-14 md:px-8">
+    <div data-pro className="min-h-svh bg-background px-4 py-14 md:px-8">
       <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
         <aside className="md:sticky md:top-14 md:self-start">
           <h1 className="text-3xl font-semibold tracking-tight">Questions</h1>

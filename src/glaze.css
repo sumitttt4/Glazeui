@@ -252,6 +252,50 @@
 :root [data-slot="button"]:not(:disabled):active { transform: scale(0.97); }
 :root [data-slot="button"]:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 :root [data-slot="button"]:disabled { cursor: not-allowed; opacity: .5; box-shadow: none; }
+/* ---- Pro blocks ----------------------------------------------------------------------
+   One product language for every Pro block (root carries `data-pro`): pure neutral greys,
+   filled surfaces with larger radii, pill buttons in plain ink, 40px inputs. Colour is left to
+   tones, status and data. */
+[data-pro] {
+  --background: #ffffff;
+  --card: oklch(0.985 0.002 248);
+  --muted: oklch(0.967 0.003 264);
+  --secondary: oklch(0.967 0.003 264);
+  --accent: oklch(0.945 0.004 264);
+  --border: oklch(0.928 0.006 264);
+  --input: oklch(0.885 0.008 262);
+}
+.dark [data-pro], [data-pro].dark {
+  --background: #090909;
+  --card: #111111;
+  --muted: #181818;
+  --secondary: #181818;
+  --accent: #212121;
+  --border: #212121;
+  --input: #2b2b2b;
+}
+[data-pro] .bg-card { box-shadow: none; }
+[data-pro] .rounded-2xl { border-radius: 1.5rem; }
+[data-pro] .rounded-xl { border-radius: 1rem; }
+[data-pro] [data-slot="button"] { border-radius: 9999px; font-weight: 550; letter-spacing: 0.005em; }
+[data-pro] [data-slot="button"]:is([data-size="default"],:not([data-size])) { padding-inline: 1.1rem; }
+[data-pro] [data-slot="button"][data-variant="default"]:not([data-tone]) {
+  background: var(--foreground);
+  color: var(--background);
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-pro] [data-slot="button"][data-variant="outline"] { background: transparent; border-color: var(--border); box-shadow: none; }
+[data-pro] [data-slot="button"][data-variant="secondary"]:not([data-tone]) { background: var(--muted); border-color: color-mix(in oklab, var(--foreground) 5%, transparent); }
+@media (hover: hover) and (pointer: fine) {
+  [data-pro] [data-slot="button"][data-variant="default"]:not([data-tone]):not(:disabled):hover { background: var(--foreground); opacity: 0.86; }
+  [data-pro] [data-slot="button"]:is([data-variant="secondary"],[data-variant="outline"],[data-variant="ghost"]):not([data-tone]):not(:disabled):hover { background: var(--accent); color: var(--foreground); }
+}
+[data-pro] [data-slot="input"] { height: 2.5rem; border-radius: 0.75rem; border-color: var(--border); background: var(--background); }
+[data-pro] [data-slot="input"]:focus-visible { border-color: color-mix(in oklab, var(--foreground) 30%, transparent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--foreground) 10%, transparent); }
+
 /* Any other pressable thing gets the same press. */
 :root :is([data-slot="toggle"],[data-slot="toggle-group-item"],[data-slot="tabs-trigger"],[data-slot="model-picker"],[data-slot="token-counter"],[data-press]) { transition: transform 160ms var(--ease-out), background-color 150ms ease, color 150ms ease; }
 :root :is([data-slot="toggle"],[data-slot="toggle-group-item"],[data-slot="model-picker"],[data-slot="token-counter"],[data-press]):not(:disabled):active { transform: scale(0.97); }

@@ -88,7 +88,7 @@ export function KnowledgeSources({ state = "ready" }: { state?: BlockState }) {
   const total = sources.reduce((n, s) => n + s.docs, 0)
 
   return (
-    <div className="min-h-svh bg-background p-4 md:p-8">
+    <div data-pro className="min-h-svh bg-background p-4 md:p-8">
       <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[1fr_22rem]">
         <section className="bg-card overflow-hidden rounded-xl border border-border">
           <header className="flex items-end justify-between gap-4 border-b border-border px-5 py-4">

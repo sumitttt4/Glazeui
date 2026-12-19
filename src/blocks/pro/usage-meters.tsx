@@ -60,7 +60,7 @@ export function UsageMeters({ state = "ready" }: { state?: BlockState }) {
   const max = Math.max(...series)
 
   return (
-    <div className="min-h-svh bg-background p-4 md:p-8">
+    <div data-pro className="min-h-svh bg-background p-4 md:p-8">
       <div className="bg-card mx-auto grid max-w-6xl overflow-hidden rounded-xl border border-border md:grid-cols-[15rem_1fr]">
         <nav aria-label="Meters" className="border-b border-border p-2 md:border-r md:border-b-0">
           <p className="px-2 py-2 text-xs font-medium text-muted-foreground">Meters</p>

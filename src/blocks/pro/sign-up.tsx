@@ -58,7 +58,7 @@ export function SignUp({ state = "ready" }: { state?: BlockState }) {
   const ready = rules.every(([, ok]) => ok) && /@.+\./.test(email)
 
   return (
-    <div className="flex min-h-svh items-center justify-center bg-background p-4">
+    <div data-pro className="flex min-h-svh items-center justify-center bg-background p-4">
       <div className="bg-card grid w-full max-w-3xl overflow-hidden rounded-2xl border border-border md:grid-cols-[1.15fr_1fr]">
         <form className="p-7 md:p-9" onSubmit={(e) => { e.preventDefault(); setPhase("sending"); window.setTimeout(() => setPhase(email.startsWith("dana@") ? "taken" : "idle"), 900) }}>
           <h1 className="text-xl font-semibold tracking-tight">Create your workspace</h1>

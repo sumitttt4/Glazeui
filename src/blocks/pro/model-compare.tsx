@@ -74,7 +74,7 @@ export function ModelCompare({ state = "ready" }: { state?: BlockState }) {
   const fastest = Math.min(...MODELS.filter((m) => m.id !== failed).map((m) => m.ms))
 
   return (
-    <div className="flex min-h-svh items-start justify-center bg-background p-4 md:p-8">
+    <div data-pro className="flex min-h-svh items-start justify-center bg-background p-4 md:p-8">
       <div className="bg-card flex w-full max-w-6xl flex-col overflow-hidden rounded-xl border border-border">
         <form onSubmit={send} className="flex items-center gap-2 border-b border-border p-3">
           <label htmlFor="compare-prompt" className="sr-only">Prompt</label>

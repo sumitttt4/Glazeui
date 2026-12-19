@@ -70,7 +70,7 @@ export function TeamMembers({ state = "ready" }: { state?: BlockState }) {
   }
 
   return (
-    <div className="min-h-svh bg-background p-4 md:p-8">
+    <div data-pro className="min-h-svh bg-background p-4 md:p-8">
       <div className="mx-auto max-w-3xl">
         <header className="flex flex-wrap items-end gap-4">
           <div className="mr-auto">

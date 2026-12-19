@@ -56,7 +56,7 @@ export function TwoFactor({ state = "ready" }: { state?: BlockState }) {
   }
 
   return (
-    <div className="flex min-h-svh items-center justify-center bg-background p-4">
+    <div data-pro className="flex min-h-svh items-center justify-center bg-background p-4">
       <div className="bg-card w-full max-w-sm rounded-2xl border border-border p-7 text-center">
         <span className="mx-auto grid size-10 place-items-center rounded-full bg-muted"><ShieldIcon /></span>
         {phase === "ok" ? (

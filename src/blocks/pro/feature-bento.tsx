@@ -37,7 +37,7 @@ function usePreviewState(): BlockState {
 
 export function FeatureBento({ state = "ready" }: { state?: BlockState }) {
   return (
-    <div className="min-h-svh bg-background px-4 py-14 md:px-8">
+    <div data-pro className="min-h-svh bg-background px-4 py-14 md:px-8">
       <div className="mx-auto max-w-5xl">
         <header className="max-w-xl">
           <p className="text-xs font-medium text-muted-foreground">Platform</p>

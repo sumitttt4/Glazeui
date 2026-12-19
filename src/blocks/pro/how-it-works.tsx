@@ -73,7 +73,7 @@ export function HowItWorks({ state = "ready" }: { state?: BlockState }) {
   }, [held, state])
 
   return (
-    <div className="min-h-svh bg-background px-4 py-16 md:px-8">
+    <div data-pro className="min-h-svh bg-background px-4 py-16 md:px-8">
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight text-balance md:text-4xl">How it works</h1>

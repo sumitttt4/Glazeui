@@ -115,13 +115,14 @@ export function TraceWaterfall({ state = "ready" }: { state?: BlockState }) {
               <p className="text-muted-foreground">
                 Slowest tool call: <button className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground" onClick={() => setSelected(slowest.id)}>{slowest.name}</button>, {ms(slowest.end - slowest.start)}
               </p>
-              <label className="flex items-center gap-2 text-muted-foreground">
+              <label className="flex shrink-0 items-center gap-2 whitespace-nowrap text-muted-foreground">
                 <Switch checked={slowOnly} onCheckedChange={setSlowOnly} size="sm" />
                 Over 1 s only
               </label>
             </div>
 
-            <div role="listbox" aria-label="Spans" className="relative px-2 pb-3">
+            <div className="overflow-x-auto">
+            <div role="listbox" aria-label="Spans" className="relative min-w-[640px] px-2 pb-3">
               {/* The shared clock: labels in their own row, lines behind the bars. */}
               <div aria-hidden className="pointer-events-none absolute inset-y-0 right-5 left-64">
                 {TICKS.map((t) => (
@@ -163,6 +164,8 @@ export function TraceWaterfall({ state = "ready" }: { state?: BlockState }) {
                   </button>
                 )
               })}
+            </div>
+
             </div>
 
             <section aria-label="Span details" className="grid gap-px border-t border-border bg-border md:grid-cols-[1fr_1fr_14rem]">

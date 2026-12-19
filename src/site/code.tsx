@@ -68,7 +68,7 @@ export function CodeBlock({
         </figcaption>
       )}
       <CopyButton value={text} className={title ? "top-2" : undefined} />
-      <pre className={cn("md-code no-scrollbar overflow-auto px-4 py-3.5 font-mono text-[13px] leading-relaxed", maxHeight && "max-h-96")}>
+      <pre tabIndex={0} className={cn("md-code no-scrollbar overflow-auto px-4 py-3.5 font-mono text-[13px] leading-relaxed", maxHeight && "max-h-96")}>
         <code dangerouslySetInnerHTML={{ __html: html }} />
       </pre>
     </figure>

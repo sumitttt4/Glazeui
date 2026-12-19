@@ -111,7 +111,7 @@ export function AgentRun({ state = "ready" }: { state?: BlockState }) {
   return (
     <Shell>
       <header className="flex flex-wrap items-start gap-x-6 gap-y-3 border-b border-border px-5 py-4">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 basis-64">
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span>Run 1,284</span>
             <span aria-hidden>·</span>

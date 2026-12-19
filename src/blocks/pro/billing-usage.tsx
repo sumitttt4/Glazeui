@@ -136,7 +136,8 @@ export function BillingUsage({ state = "ready" }: { state?: BlockState }) {
                   </EmptyHeader>
                 </Empty>
               ) : (
-                <table className="w-full text-[13px]">
+                <div className="relative overflow-x-auto">
+                <table className="w-full min-w-[480px] text-[13px]">
                   <thead>
                     <tr className="border-y border-border text-xs text-muted-foreground">
                       <th className="px-5 py-2 text-left font-normal">Invoice</th>
@@ -151,8 +152,8 @@ export function BillingUsage({ state = "ready" }: { state?: BlockState }) {
                       const status = failed && i === 0 ? "Failed" : inv.status
                       return (
                         <tr key={inv.id} className="border-b border-border last:border-0">
-                          <td className="px-5 py-2.5 font-mono text-xs">{inv.id}</td>
-                          <td className="px-5 py-2.5 text-muted-foreground">{inv.date}</td>
+                          <td className="px-5 py-2.5 font-mono text-xs whitespace-nowrap">{inv.id}</td>
+                          <td className="px-5 py-2.5 whitespace-nowrap text-muted-foreground">{inv.date}</td>
                           <td className="px-5 py-2.5 text-right tabular-nums">{inv.amount}</td>
                           <td className="px-5 py-2.5"><Badge variant={status === "Failed" ? "destructive" : status === "Paid" ? "outline" : "secondary"}>{status}</Badge></td>
                           <td className="px-5 py-2.5 text-right">
@@ -163,6 +164,7 @@ export function BillingUsage({ state = "ready" }: { state?: BlockState }) {
                     })}
                   </tbody>
                 </table>
+                </div>
               )}
             </Card>
           </div>

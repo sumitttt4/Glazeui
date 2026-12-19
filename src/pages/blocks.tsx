@@ -175,7 +175,11 @@ function BlockViewer({ block }: { block: Block }) {
 const CATEGORIES = ["Featured", "Pro", "Agents", "Marketing", "Billing", "Dashboard", "Sidebar", "Login"] as const
 
 export function Blocks() {
-  const [category, setCategory] = React.useState<(typeof CATEGORIES)[number]>("Featured")
+  // `/blocks?category=Pro` opens on a category, so other pages can link straight to it.
+  const [category, setCategory] = React.useState<(typeof CATEGORIES)[number]>(() => {
+    const asked = new URLSearchParams(window.location.search).get("category")
+    return CATEGORIES.find((c) => c === asked) ?? "Featured"
+  })
   const shown = blocks.filter((block) => (category === "Featured" ? block.featured : category === "Pro" ? block.pro : block.category === category))
   return (
     <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-4 sm:px-6 lg:px-8">

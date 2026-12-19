@@ -180,7 +180,7 @@ function Compare() {
   return (
     <section aria-label="Compare plans" className="mt-16">
       <h2 className="text-lg font-semibold tracking-tight">Compare plans</h2>
-      <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+      <div className="relative mt-4 overflow-x-auto rounded-xl border border-border">
         <table className="bg-card w-full min-w-[560px] text-[13px]">
           <thead>
             <tr className="border-b border-border">

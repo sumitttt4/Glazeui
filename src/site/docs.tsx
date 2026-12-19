@@ -156,7 +156,7 @@ function CommandBlock({ command }: { command: string }) {
         </div>
       </div>
       <CopyButton value={text} className="top-2" />
-      <pre className="md-code no-scrollbar overflow-x-auto px-4 py-3.5 font-mono text-[13px]">
+      <pre tabIndex={0} className="md-code no-scrollbar overflow-x-auto px-4 py-3.5 font-mono text-[13px]">
         <code dangerouslySetInnerHTML={{ __html: highlight(text, "bash") }} />
       </pre>
     </div>

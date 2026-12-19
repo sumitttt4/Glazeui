@@ -3,6 +3,7 @@ import { Clock01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 
 import { cn } from "@/lib/utils"
+import { Avatar, AvatarFallback, AvatarGroup } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
@@ -60,7 +61,7 @@ export function InviteAccept({ state = "ready" }: { state?: BlockState }) {
           </Message>
         ) : phase === "joined" ? (
           <Message icon={<CheckIcon />} title={`Welcome to ${INVITE.workspace}`} body="These people are here already. Approvals for Support now reach you too.">
-            <div className="flex justify-center -space-x-2">{INVITE.members.map((m) => <Avatar key={m} initials={m} />)}</div>
+            <AvatarGroup className="justify-center">{INVITE.members.map((m) => <Person key={m} initials={m} />)}</AvatarGroup>
             <Button className="mt-5 w-full">Open the workspace</Button>
           </Message>
         ) : phase === "declined" ? (
@@ -68,7 +69,7 @@ export function InviteAccept({ state = "ready" }: { state?: BlockState }) {
         ) : (
           <>
             <div className="flex items-center gap-3">
-              <Avatar initials="MC" large />
+              <Person initials="MC" large />
               <p className="text-[13.5px] text-muted-foreground"><span className="font-medium text-foreground">{INVITE.from}</span> invited you to join</p>
             </div>
             <h1 className="mt-4 text-2xl font-semibold tracking-tight">{INVITE.workspace}</h1>
@@ -92,8 +93,8 @@ export function InviteAccept({ state = "ready" }: { state?: BlockState }) {
   )
 }
 
-function Avatar({ initials, large }: { initials: string; large?: boolean }) {
-  return <span aria-hidden className={cn("grid shrink-0 place-items-center rounded-full bg-muted font-semibold text-muted-foreground ring-2 ring-card", large ? "size-11 text-sm" : "size-8 text-[11px]")}>{initials}</span>
+function Person({ initials, large }: { initials: string; large?: boolean }) {
+  return <Avatar aria-hidden size={large ? "lg" : "default"} className={cn("ring-2 ring-card", large && "size-11")}><AvatarFallback className={cn("font-medium", large ? "text-sm" : "text-[11px]")}>{initials}</AvatarFallback></Avatar>
 }
 
 function Message({ icon, title, body, children }: { icon: React.ReactNode; title: string; body: string; children?: React.ReactNode }) {

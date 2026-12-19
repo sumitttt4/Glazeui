@@ -3,6 +3,7 @@ import { Alert02Icon, ArrowUpRight01Icon, ChartLineData01Icon, RefreshIcon } fro
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 
 import { cn } from "@/lib/utils"
+import { AnimatedNumber } from "@/components/ui/animated-number"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -113,7 +114,7 @@ export function UsageMeters({ state = "ready" }: { state?: BlockState }) {
                 </div>
               )}
               <p className="mt-5 flex items-baseline gap-3">
-                <span className="text-3xl font-semibold tracking-tight tabular-nums">{(hover !== null ? series[hover] : meter.total).toLocaleString()}</span>
+                <span className="text-3xl font-semibold tracking-tight tabular-nums"><AnimatedNumber value={hover !== null ? series[hover] : meter.total} duration={hover !== null ? 300 : 600} /></span>
                 <span className="text-[13px] text-muted-foreground">{hover !== null ? `${meter.unit} on day ${hover + 1}` : meter.unit}</span>
                 {hover === null && (
                   <span className={cn("flex items-center gap-0.5 text-xs font-medium", meter.change >= 0 ? "text-muted-foreground" : "text-rose-700 dark:text-rose-300")}>
@@ -137,7 +138,7 @@ export function UsageMeters({ state = "ready" }: { state?: BlockState }) {
                   <li key={name} className="flex items-center gap-3 py-2">
                     <span className="w-28 truncate">{name}</span>
                     <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted"><span className="block h-full rounded-full bg-foreground/35" style={{ width: `${(n / meter.top[0][1]) * 100}%` }} /></span>
-                    <span className="w-20 text-right tabular-nums text-muted-foreground">{n.toLocaleString()}</span>
+                    <span className="w-20 text-right tabular-nums text-muted-foreground"><AnimatedNumber value={n} /></span>
                   </li>
                 ))}
               </ul>

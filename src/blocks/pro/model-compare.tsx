@@ -3,6 +3,7 @@ import { Alert02Icon, ArrowUp01Icon, RefreshIcon, ThumbsUpIcon } from "@hugeicon
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 
 import { cn } from "@/lib/utils"
+import { AnimatedNumber } from "@/components/ui/animated-number"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -151,9 +152,9 @@ function Column({ model, loading, failed, fastest, chosen, onVote, onRetry }: {
 
       <footer className="mt-5 flex items-center gap-3 border-t border-border pt-3 text-xs text-muted-foreground">
         <dl className="flex gap-3 tabular-nums">
-          <div><dt className="sr-only">Time</dt><dd>{loading || failed ? "–" : `${(model.ms / 1000).toFixed(2)}s`}</dd></div>
-          <div><dt className="sr-only">Tokens</dt><dd>{loading || failed ? "–" : `${model.tokens} tok`}</dd></div>
-          <div><dt className="sr-only">Cost</dt><dd>{loading || failed ? "–" : `$${model.cost.toFixed(4)}`}</dd></div>
+          <div><dt className="sr-only">Time</dt><dd>{loading || failed ? "–" : <><AnimatedNumber value={model.ms / 1000} format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }} />s</>}</dd></div>
+          <div><dt className="sr-only">Tokens</dt><dd>{loading || failed ? "–" : <><AnimatedNumber value={model.tokens} /> tok</>}</dd></div>
+          <div><dt className="sr-only">Cost</dt><dd>{loading || failed ? "–" : <AnimatedNumber value={model.cost} format={{ style: "currency", currency: "USD", minimumFractionDigits: 4 }} />}</dd></div>
         </dl>
         <Button
           size="xs"

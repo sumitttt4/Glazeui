@@ -117,7 +117,7 @@ export const blocks: Block[] = [
     category: "Agents",
     pro: true,
     states: STATES,
-    height: 780,
+    height: 960,
   }),
   block({
     name: "model-compare",

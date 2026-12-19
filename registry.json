@@ -110,6 +110,20 @@
       ]
     },
     {
+      "name": "animated-number",
+      "type": "registry:ui",
+      "title": "animated number",
+      "description": "Editable animated-number source with the Glaze theme.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/animated-number.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "ask-card",
       "type": "registry:ui",
       "title": "Ask Card",

@@ -2,6 +2,7 @@ import * as React from "react"
 import { Alert02Icon, CheckmarkCircle02Icon, CreditCardIcon, LockPasswordIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 
+import { AnimatedNumber } from "@/components/ui/animated-number"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -38,7 +39,9 @@ function usePreviewState(): BlockState {
   return v === "loading" || v === "error" ? v : "ready"
 }
 
+const USD = { style: "currency", currency: "USD" } as const
 const money = (n: number) => `$${n.toFixed(2)}`
+const Money = ({ value }: { value: number }) => <AnimatedNumber value={value} format={USD} />
 
 export function Checkout({ state = "ready" }: { state?: BlockState }) {
   const [seats, setSeats] = React.useState(5)
@@ -79,7 +82,7 @@ export function Checkout({ state = "ready" }: { state?: BlockState }) {
                   </span>
                   <div className="flex items-center rounded-md border border-border">
                     <button type="button" aria-label="One seat fewer" onClick={() => setSeats(Math.max(1, seats - 1))} className="grid size-7 place-items-center text-muted-foreground hover:text-foreground">−</button>
-                    <span className="w-7 text-center tabular-nums" aria-live="polite">{seats}</span>
+                    <span className="w-7 text-center tabular-nums" aria-live="polite"><AnimatedNumber value={seats} duration={400} /></span>
                     <button type="button" aria-label="One seat more" onClick={() => setSeats(seats + 1)} className="grid size-7 place-items-center text-muted-foreground hover:text-foreground">+</button>
                   </div>
                 </div>
@@ -98,15 +101,15 @@ export function Checkout({ state = "ready" }: { state?: BlockState }) {
               </div>
 
               <dl className="mt-6 space-y-2 text-[13.5px]">
-                <Line label={`${PLAN.name} × ${seats}`} value={money(PLAN.price * seats)} />
-                {credits > 0 && <Line label="Credits" value={money(credits)} />}
-                <Line label="GST 18%" value={money(tax)} muted />
+                <Line label={<>{PLAN.name} × <AnimatedNumber value={seats} /></>} value={<Money value={PLAN.price * seats} />} />
+                {credits > 0 && <Line label="Credits" value={<Money value={credits} />} />}
+                <Line label="GST 18%" value={<Money value={tax} />} muted />
                 <div className="flex items-baseline justify-between border-t border-border pt-3">
                   <dt className="font-medium">Due today</dt>
-                  <dd className="text-2xl font-semibold tracking-tight tabular-nums">{money(total)}</dd>
+                  <dd className="text-2xl font-semibold tracking-tight tabular-nums"><Money value={total} /></dd>
                 </div>
               </dl>
-              <p className="mt-2 text-xs text-muted-foreground">Then {money(PLAN.price * seats * (1 + TAX))} a month. Cancel any time.</p>
+              <p className="mt-2 text-xs text-muted-foreground">Then <Money value={PLAN.price * seats * (1 + TAX)} /> a month. Cancel any time.</p>
             </>
           )}
         </section>
@@ -158,7 +161,7 @@ export function Checkout({ state = "ready" }: { state?: BlockState }) {
               )}
 
               <Button type="submit" size="lg" className="mt-6 w-full" disabled={state === "loading" || phase === "paying"}>
-                {phase === "paying" ? <><Spinner />Paying</> : `Pay ${money(total)}`}
+                {phase === "paying" ? <><Spinner />Paying</> : <>Pay<Money value={total} /></>}
               </Button>
               <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted-foreground"><LockIcon className="size-3.5" />Encrypted. We never see your full card number.</p>
             </form>
@@ -175,7 +178,7 @@ function Field({ label, id, children }: { label: string; id: string; children: R
   return <div className="space-y-1.5"><label htmlFor={id} className="text-[13px] font-medium">{label}</label>{children}</div>
 }
 
-function Line({ label, value, muted }: { label: string; value: string; muted?: boolean }) {
+function Line({ label, value, muted }: { label: React.ReactNode; value: React.ReactNode; muted?: boolean }) {
   return <div className={cn("flex justify-between", muted && "text-muted-foreground")}><dt>{label}</dt><dd className="tabular-nums">{value}</dd></div>
 }
 

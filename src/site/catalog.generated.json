@@ -66,6 +66,15 @@
     "category": "Icons"
   },
   {
+    "slug": "animated-number",
+    "title": "Animated Number",
+    "description": "A number that rolls digit by digit to its new value, for prices, totals and counters.",
+    "origin": "Glaze",
+    "examples": [],
+    "hasDocs": false,
+    "category": "Components"
+  },
+  {
     "slug": "ask-card",
     "title": "Ask Card",
     "description": "A decision the agent has put to the user, with its choices as buttons.",

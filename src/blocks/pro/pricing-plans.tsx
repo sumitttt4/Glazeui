@@ -3,6 +3,7 @@ import { Alert02Icon, GlobeIcon, MinusSignIcon, RefreshIcon, Tick02Icon } from "
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 
 import { cn } from "@/lib/utils"
+import { AnimatedNumber } from "@/components/ui/animated-number"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -159,11 +160,11 @@ function PlanCard({ plan, cycle }: { plan: Plan; cycle: Cycle }) {
         {plan.recommended && <span className="rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground">Most teams</span>}
       </div>
       <p className="mt-4 flex items-baseline gap-1">
-        <span className="text-4xl font-semibold tracking-tight tabular-nums">${price}</span>
+        <span className="text-4xl font-semibold tracking-tight tabular-nums">$<AnimatedNumber value={price} /></span>
         <span className="text-[13px] text-muted-foreground">{price ? "per seat / month" : "forever"}</span>
       </p>
       <p className="mt-1 h-4 text-xs text-muted-foreground">
-        {price > 0 && cycle === "yearly" && `$${price * 12} billed yearly · save $${(plan.monthly - plan.yearly) * 12}`}
+        {price > 0 && cycle === "yearly" && <span className="animate-in fade-in">${price * 12} billed yearly · save ${(plan.monthly - plan.yearly) * 12}</span>}
       </p>
       <p className="mt-4 text-[13px] text-muted-foreground">{plan.blurb}</p>
       <Button className="mt-5 w-full" variant={plan.recommended ? "default" : "outline"}>{plan.cta}</Button>

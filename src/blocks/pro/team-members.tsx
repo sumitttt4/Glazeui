@@ -3,6 +3,8 @@ import { Search01Icon, UserAdd01Icon, UserGroupIcon } from "@hugeicons/core-free
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 
 import { cn } from "@/lib/utils"
+import { AnimatedNumber } from "@/components/ui/animated-number"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -77,7 +79,7 @@ export function TeamMembers({ state = "ready" }: { state?: BlockState }) {
           </div>
           {state !== "loading" && (
             <div className="w-44 text-xs">
-              <div className="flex justify-between text-muted-foreground"><span>Seats</span><span className="tabular-nums">{used} of {SEATS}</span></div>
+              <div className="flex justify-between text-muted-foreground"><span>Seats</span><span className="tabular-nums"><AnimatedNumber value={used} /> of {SEATS}</span></div>
               <div className="mt-1.5 flex gap-0.5">
                 {Array.from({ length: SEATS }, (_, i) => <span key={i} data-tone="sun" className={cn("h-1.5 flex-1 rounded-full", i >= used ? "bg-muted" : used >= SEATS ? "bg-(--tone-solid)" : "bg-foreground/45")} />)}
               </div>
@@ -137,7 +139,9 @@ function Row({ person: p, onRole }: { person: Person; onRole: (r: Role) => void 
   const tone = ROLE_TONE[p.role]
   return (
     <div className="flex items-center gap-3 px-4 py-3">
-      <span data-tone={p.tone} className={cn("grid size-8 shrink-0 place-items-center rounded-full border text-[11px] font-semibold", p.pending ? "border-dashed border-border text-muted-foreground" : "cw-tone-soft")} aria-hidden>{initials}</span>
+      <Avatar aria-hidden className={cn(p.pending && "after:border-dashed")}>
+        <AvatarFallback className={cn("text-[11px] font-medium", p.pending ? "bg-transparent" : "text-foreground")}>{initials}</AvatarFallback>
+      </Avatar>
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2 text-[13.5px] font-medium">
           {p.name || p.email}

@@ -3,6 +3,7 @@ import { Alert02Icon, RefreshIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 
 import { cn } from "@/lib/utils"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { LIGHT_STAGES, stageAccent } from "@/studies/light/stages"
@@ -96,7 +97,7 @@ export function Testimonials({ state = "ready" }: { state?: BlockState }) {
               {STORIES.map((p, k) => (
                 <button key={p.name} type="button" role="tab" aria-selected={k === i} onClick={() => setI(k)}
                   className={cn("flex items-center gap-2.5 rounded-full border py-1 pr-3.5 pl-1 text-[13px] transition-colors", k === i ? "border-foreground/30 bg-muted" : "border-transparent text-muted-foreground hover:text-foreground")}>
-                  <span data-tone={p.tone} className="cw-tone-soft grid size-7 place-items-center rounded-full border text-[11px] font-semibold" aria-hidden>{initials(p.name)}</span>
+                  <Avatar aria-hidden className="size-7"><AvatarFallback className="text-[10.5px] font-medium text-foreground">{initials(p.name)}</AvatarFallback></Avatar>
                   {p.company}
                 </button>
               ))}

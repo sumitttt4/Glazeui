@@ -3,6 +3,7 @@ import { Alert02Icon, ChartLineData01Icon, PlayIcon, RefreshIcon } from "@hugeic
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 
 import { cn } from "@/lib/utils"
+import { AnimatedNumber } from "@/components/ui/animated-number"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -95,9 +96,9 @@ export function EvalResults({ state = "ready" }: { state?: BlockState }) {
         ) : (
           <>
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
-              <Stat tone="fern" label="Pass rate" value={partial ? "–" : `${Math.round((passed / CASES.length) * 100)}%`} delta="+17 pts" />
-              <Stat tone="iris" label="Mean score" value={partial ? "–" : "0.87"} delta="+0.03" />
-              <Stat tone="ocean" label="Cost per case" value={partial ? "–" : "$0.004"} delta="−12%" />
+              <Stat tone="fern" label="Pass rate" value={partial ? "–" : <><AnimatedNumber value={Math.round((passed / CASES.length) * 100)} />%</>} delta="+17 pts" />
+              <Stat tone="iris" label="Mean score" value={partial ? "–" : <AnimatedNumber value={0.87} format={{ minimumFractionDigits: 2 }} />} delta="+0.03" />
+              <Stat tone="ocean" label="Cost per case" value={partial ? "–" : <AnimatedNumber value={0.004} format={{ style: "currency", currency: "USD", minimumFractionDigits: 3 }} />} delta="−12%" />
             </div>
 
             {partial && (
@@ -154,7 +155,7 @@ export function EvalResults({ state = "ready" }: { state?: BlockState }) {
   )
 }
 
-function Stat({ tone, label, value, delta }: { tone: string; label: string; value: string; delta: string }) {
+function Stat({ tone, label, value, delta }: { tone: string; label: string; value: React.ReactNode; delta: string }) {
   return (
     <div data-tone={tone} className="bg-card relative overflow-hidden rounded-xl border border-border p-4">
       <p className="relative text-xs text-muted-foreground">{label}</p>

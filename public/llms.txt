@@ -26,6 +26,8 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/alert-dialog.json
 - animated-icons: 65 animated icons for dashboards and everyday actions: hover to play, loop them, or switch two-state icons.
   npx shadcn@latest add https://glazeui.xyz/r/animated-icons.json
+- animated-number: A number that rolls digit by digit to its new value, for prices, totals and counters.
+  npx shadcn@latest add https://glazeui.xyz/r/animated-number.json
 - ask-card: A decision the agent has put to the user, with its choices as buttons.
   npx shadcn@latest add https://glazeui.xyz/r/ask-card.json
 - aspect-ratio: Keeps content at a fixed width-to-height ratio.

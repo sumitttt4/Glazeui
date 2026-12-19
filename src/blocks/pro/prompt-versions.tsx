@@ -3,6 +3,7 @@ import { Alert02Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 
 import { cn } from "@/lib/utils"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
@@ -111,7 +112,7 @@ export function PromptVersions({ state = "ready" }: { state?: BlockState }) {
                         <span className="font-mono text-xs tabular-nums text-muted-foreground">{x.score.toFixed(2)}</span>
                       </span>
                       <span className="mt-0.5 block truncate text-xs text-muted-foreground">{x.note}</span>
-                      <span className="mt-0.5 block text-[11px] text-muted-foreground/80">{x.by} · {x.at}</span>
+                      <span className="mt-1 flex items-center gap-1.5 text-[11px] text-muted-foreground/80"><Person name={x.by} />{x.by} · {x.at}</span>
                     </button>
                   </li>
                 )
@@ -176,7 +177,7 @@ export function PromptVersions({ state = "ready" }: { state?: BlockState }) {
                     ))}
                   </ol>
                 )}
-                <p className="mt-4 text-xs text-muted-foreground">{version.note} · {version.by}, {version.at}</p>
+                <p className="mt-4 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground"><Person name={version.by} />{version.by}, {version.at} · {version.note}</p>
               </div>
             </>
           )}
@@ -188,4 +189,12 @@ export function PromptVersions({ state = "ready" }: { state?: BlockState }) {
 
 export default function PromptVersionsBlock() {
   return <PromptVersions state={usePreviewState()} />
+}
+
+function Person({ name }: { name: string }) {
+  return (
+    <Avatar aria-hidden className="size-4 after:hidden">
+      <AvatarFallback className="bg-foreground/10 text-[7.5px] font-semibold text-foreground">{name.split(" ").map((s) => s[0]).join("")}</AvatarFallback>
+    </Avatar>
+  )
 }

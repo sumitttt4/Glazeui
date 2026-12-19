@@ -172,15 +172,15 @@ function BlockViewer({ block }: { block: Block }) {
 }
 
 /** Blocks: whole screens made of the components, to look at, to read, and to install with one command. */
-const CATEGORIES = ["Featured", "Pro", "Agents", "Marketing", "Billing", "Dashboard", "Sidebar", "Login"] as const
+const CATEGORIES = ["Featured", "Agents", "Dashboard", "Sidebar", "Login"] as const
 
 export function Blocks() {
-  // `/blocks?category=Pro` opens on a category, so other pages can link straight to it.
+  // `/blocks?category=Login` opens on a category, so other pages can link straight to it.
   const [category, setCategory] = React.useState<(typeof CATEGORIES)[number]>(() => {
     const asked = new URLSearchParams(window.location.search).get("category")
     return CATEGORIES.find((c) => c === asked) ?? "Featured"
   })
-  const shown = blocks.filter((block) => (category === "Featured" ? block.featured : category === "Pro" ? block.pro : block.category === category))
+  const shown = blocks.filter((block) => (category === "Featured" ? block.featured : block.category === category))
   return (
     <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-4 sm:px-6 lg:px-8">
       <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 pt-16 pb-10 sm:pt-20">

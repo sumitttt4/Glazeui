@@ -379,15 +379,12 @@ function ProSection() {
   return (
     <section className="home-section" aria-labelledby="pro-title">
       <SectionHead
-        title={<span id="pro-title">Build free. Finish with Pro.</span>}
-        body="The components stay free for good. Pro adds 100 blocks, three starter apps and a private registry, for $49 once."
+        title={<span id="pro-title">Build free. Pro is coming.</span>}
+        body="The components stay free for good. Glaze Pro, with production blocks, starter apps and a private registry, is on its way."
         aside={
           <div className="flex flex-wrap gap-3">
-            <Button nativeButton={false} render={<Link to="/pro" />}>
-              Get Glaze Pro $49
-            </Button>
-            <Button variant="outline" nativeButton={false} render={<Link to="/pro#join" />}>
-              3 blocks free
+            <Button variant="outline" nativeButton={false} render={<Link to="/pro" />}>
+              Join the waitlist
             </Button>
           </div>
         }

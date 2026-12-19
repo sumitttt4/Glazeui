@@ -15,7 +15,7 @@ export function SiteFooter() {
             <GlazeMark className="size-5" />
             Glaze
           </Link>
-          <p className="leading-relaxed text-muted-foreground">The optical material system for React. Free core under Apache 2.0, Pro blocks and starter apps on top.</p>
+          <p className="leading-relaxed text-muted-foreground">The optical material system for React. Free core under Apache 2.0. Glaze Pro is coming soon.</p>
           <p className="text-foreground">
             Made by{" "}
             <a href={PORTFOLIO} target="_blank" rel="noreferrer" className="font-medium underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground">

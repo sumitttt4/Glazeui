@@ -18,7 +18,6 @@ const DevBanner = React.lazy(() => import("@/pages/dev-banner").then((m) => ({ d
 const DevExamples = React.lazy(() => import("@/pages/dev-examples").then((m) => ({ default: m.DevExamples })))
 const DevWorst = React.lazy(() => import("@/pages/dev-worst"))
 const DevLaunch = React.lazy(() => import("@/pages/dev-launch"))
-const DevPosts = React.lazy(() => import("@/pages/dev-posts"))
 // Concept studies for a future finish: a page of its own, fetched only when visited.
 const LightStudies = React.lazy(() => import("@/studies/light/page"))
 // The blocks carry their own source to show it: fetched with the Blocks page, not with every page.
@@ -46,8 +45,6 @@ export function App() {
   // The README's banner is a picture of the material and nothing else: no header, no footer behind it.
   if (import.meta.env.DEV && pathname === "/dev/banner") return <React.Suspense fallback={null}><DevBanner /></React.Suspense>
   // The launch video, drawn frame by frame for video/render.mjs.
-  // Glaze Pro sneak-peek posts, screenshotted by posts/render.cjs.
-  if (import.meta.env.DEV && pathname === "/dev/posts") return <React.Suspense fallback={null}><DevPosts /></React.Suspense>
   if (import.meta.env.DEV && pathname === "/dev/launch") return <React.Suspense fallback={null}><DevLaunch /></React.Suspense>
   // The light studies stand on their own ground: no header, no footer, none of the site's theme.
   if (pathname === "/studies/light") return <React.Suspense fallback={null}><LightStudies /></React.Suspense>

@@ -109,7 +109,8 @@ export function SignIn({ state = "ready" }: { state?: BlockState }) {
       </main>
 
       <aside aria-hidden className={cn("relative isolate m-3 hidden overflow-hidden rounded-2xl lg:block", GENDA.dark && "dark")}>
-        <div className="absolute inset-0 -z-10"><GENDA.Art still className="size-full" /></div>
+        <div aria-hidden className="absolute inset-0 -z-10 saturate-[.6]"><GENDA.Art still className="size-full" /></div>
+          <div aria-hidden className="absolute inset-0 -z-10 bg-background/40" />
         <div data-material="glass" style={stageAccent(GENDA)} className="flex size-full items-end p-10 text-foreground">
           <div className="glass-panel w-full max-w-sm rounded-xl p-4 text-[13px]">
             <p className="text-xs text-muted-foreground">While you were away · 6 runs</p>

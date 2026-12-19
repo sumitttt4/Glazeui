@@ -76,14 +76,15 @@ export function Testimonials({ state = "ready" }: { state?: BlockState }) {
               </figure>
 
               <div className={cn("relative isolate overflow-hidden rounded-2xl", KOLAM.dark && "dark")}>
-                <div aria-hidden className="absolute inset-0 -z-10"><KOLAM.Art still className="size-full" /></div>
+                <div aria-hidden className="absolute inset-0 -z-10 saturate-[.5]"><KOLAM.Art still className="size-full" /></div>
+          <div aria-hidden className="absolute inset-0 -z-10 bg-background/45" />
                 <div data-material="glass" style={stageAccent(KOLAM)} className="flex aspect-[4/3] items-center justify-center p-8">
                   <div key={s.name} className="glass-panel w-full max-w-sm rounded-xl p-5 text-foreground animate-in fade-in zoom-in-95 duration-300">
                     <p className="text-xs text-muted-foreground">{s.company} · {s.metric}</p>
                     <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-end gap-3">
                       <div><p className="text-xs text-muted-foreground">Before</p><p className="mt-1 text-2xl tabular-nums text-muted-foreground line-through decoration-1">{s.before}</p></div>
                       <span aria-hidden className="pb-2 text-muted-foreground">→</span>
-                      <div><p className="text-xs text-muted-foreground">With agents</p><p className="mt-1 text-4xl font-semibold tracking-tight text-(--primary) tabular-nums">{s.after}</p></div>
+                      <div><p className="text-xs text-muted-foreground">With agents</p><p className="mt-1 text-4xl font-semibold tracking-tight tabular-nums">{s.after}</p></div>
                     </div>
                     <p className="mt-4 border-t border-border pt-3 text-xs text-muted-foreground">{s.note}</p>
                   </div>

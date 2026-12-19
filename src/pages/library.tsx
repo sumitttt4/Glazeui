@@ -9,10 +9,6 @@ import {
   dashboardIcons,
   type AnimatedIconProps,
   ArrowRightIcon,
-  BellIcon,
-  LockIcon,
-  MailIcon,
-  type AnimatedIconName,
 } from "@/components/ui/animated-icons"
 import { AudioWaveform, useSimulatedLevels } from "@/components/ui/audio-waveform"
 import { Button } from "@/components/ui/button"
@@ -70,43 +66,6 @@ function VoiceCard() {
   )
 }
 
-function SettingsCard() {
-  const [on, setOn] = React.useState({ mail: true, push: false, secure: true })
-  const rows: { key: keyof typeof on; label: string; Icon: (typeof animatedIcons)[AnimatedIconName] }[] = [
-    { key: "mail", label: "Email digest", Icon: MailIcon },
-    { key: "push", label: "Push alerts", Icon: BellIcon },
-    { key: "secure", label: "Two-step sign in", Icon: LockIcon },
-  ]
-  return (
-    <div className="bg-card flex flex-col gap-1 rounded-2xl p-2">
-      {rows.map(({ key, label, Icon }) => (
-        <label key={key} className="hover:bg-accent flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors">
-          <span className="bg-muted text-muted-foreground grid size-8 place-items-center rounded-lg">
-            <Icon size={17} />
-          </span>
-          <span className="flex-1">{label}</span>
-          <Switch checked={on[key]} onCheckedChange={(v) => setOn((s) => ({ ...s, [key]: v }))} />
-        </label>
-      ))}
-    </div>
-  )
-}
-
-function SignInCard() {
-  return (
-    <form className="bg-card flex flex-col gap-3 rounded-2xl p-5" onSubmit={(e) => e.preventDefault()}>
-      <div>
-        <p className="text-sm font-semibold">Create your workspace</p>
-        <p className="text-muted-foreground mt-1 text-xs">Free forever. No card needed.</p>
-      </div>
-      <Input placeholder="you@company.com" aria-label="Work email" />
-      <Button type="submit" className="w-full">
-        Continue
-      </Button>
-    </form>
-  )
-}
-
 function UsageCard() {
   const [model, setModel] = React.useState("aurora-pro")
   const bars = [38, 52, 44, 68, 57, 80, 72, 90, 64, 76, 85, 70]
@@ -116,13 +75,17 @@ function UsageCard() {
         <ModelPicker models={DEMO_MODELS} value={model} onValueChange={setModel} className="-ml-1" />
         <TokenCounter used={142_000} limit={200_000} costPerMillion={3} parts={[{ label: "Files", tokens: 60_000 }, { label: "Conversation", tokens: 82_000 }]} />
       </div>
-      <div className="flex h-24 items-end gap-1.5">
+      <div className="mt-auto">
+        <p className="font-display text-4xl tracking-[-0.03em] tabular-nums">12,480</p>
+        <p className="text-muted-foreground mt-1 text-xs">requests this week</p>
+      </div>
+      <div className="flex h-28 items-end gap-1.5">
         {bars.map((h, i) => (
           <span key={i} className="hero-bar bg-primary dark:bg-[var(--celadon)] flex-1 rounded-t-[4px]" style={{ height: `${h}%`, animationDelay: `${i * 40}ms`, opacity: 0.35 + (h / 100) * 0.65 }} />
         ))}
       </div>
       <div className="text-muted-foreground flex justify-between text-[11px]">
-        <span>Requests this week</span>
+        <span>Mon to Sun</span>
         <span className="text-foreground font-medium">+18.2%</span>
       </div>
     </div>
@@ -145,8 +108,9 @@ function StagePicker({ value, onValueChange }: { value: Stage; onValueChange: (v
       swatch: <span aria-hidden className="size-2.5 shrink-0 rounded-full ring-1 ring-black/10" style={{ background: s.swatch }} />,
     })),
   ]
-  const tab = (item: (typeof all)[number]) => {
+  const tab = (item: (typeof all)[number], compact = false) => {
     const checked = item.value === value
+    const dotOnly = compact && !checked
     return (
       <button
         key={item.value}
@@ -156,14 +120,16 @@ function StagePicker({ value, onValueChange }: { value: Stage; onValueChange: (v
         data-value={item.value}
         tabIndex={checked ? 0 : -1}
         title={item.note}
+        aria-label={item.label}
         onClick={() => onValueChange(item.value)}
         className={cn(
-          "text-muted-foreground hover:text-foreground flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs transition-[background-color,color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]",
+          "text-muted-foreground hover:text-foreground flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full text-xs transition-[background-color,color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]",
+          dotOnly ? "w-7 justify-center" : "px-3",
           checked && "bg-card text-foreground shadow-[0_1px_2px_oklch(0_0_0/12%),0_0_0_1px_var(--border)]"
         )}
       >
         {item.swatch}
-        {item.label}
+        {!dotOnly && <span aria-hidden>{item.label}</span>}
       </button>
     )
   }
@@ -182,9 +148,9 @@ function StagePicker({ value, onValueChange }: { value: Stage; onValueChange: (v
         event.currentTarget.querySelector<HTMLElement>(`[data-value="${next.value}"]`)?.focus()
       }}
     >
-      {all.slice(0, MATERIALS.length).map(tab)}
+      {all.slice(0, MATERIALS.length).map((item) => tab(item))}
       <span aria-hidden className="bg-border mx-1 h-4 w-px shrink-0" />
-      {all.slice(MATERIALS.length).map(tab)}
+      {all.slice(MATERIALS.length).map((item) => tab(item, true))}
     </div>
   )
 }
@@ -206,22 +172,20 @@ function HeroShowcase() {
   const [stage, setStage] = React.useState<Stage>(material === "solid" ? "glass" : material)
   const study = LIGHT_STAGES.find((s) => s.slug === stage)
   const content = (
-    <div className="grid gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)_minmax(0,1fr)]">
+    <div className="grid gap-4 sm:gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
       <ChatWindow
         respond={demoRespond}
-        className="h-[500px] max-w-none"
+        className="h-[460px] max-w-none"
         greeting="What are we building?"
         suggestions={[
           { title: "Explain glass materials", icon: MagicWand01Icon },
           { title: "Write a follow-up email", icon: AiChat02Icon },
         ]}
       />
-      <div className="flex flex-col gap-3 sm:gap-4">
+      <div className="flex flex-col max-md:hidden">
         <VoiceCard />
-        <SettingsCard />
       </div>
-      <div className="flex flex-col gap-3 sm:gap-4 max-lg:hidden">
-        <SignInCard />
+      <div className="flex flex-col max-lg:hidden">
         <UsageCard />
       </div>
     </div>
@@ -229,7 +193,7 @@ function HeroShowcase() {
   return (
     <div className="relative">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-muted-foreground text-sm">Live components. Try a finish, or a light study.</p>
+        <p className="text-muted-foreground text-sm">Live components. Pick a finish or a light.</p>
         <StagePicker value={stage} onValueChange={setStage} />
       </div>
       {study ? (
@@ -237,12 +201,12 @@ function HeroShowcase() {
           <div aria-hidden className="absolute inset-0 -z-10">
             <study.Art still className="size-full" />
           </div>
-          <div data-material="glass" style={stageAccent(study)} className="p-3 text-foreground sm:p-5">
+          <div data-material="glass" style={stageAccent(study)} className="p-4 text-foreground sm:p-8 lg:p-10">
             {content}
           </div>
         </div>
       ) : (
-        <ShaderStage material={stage as Material} palette="hero" animate className="hero-stage rounded-[28px] p-3 sm:p-5">
+        <ShaderStage material={stage as Material} palette="hero" animate className="hero-stage rounded-[28px] p-4 sm:p-8 lg:p-10">
           {content}
         </ShaderStage>
       )}

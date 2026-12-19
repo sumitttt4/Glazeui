@@ -256,23 +256,25 @@
    One product language for every Pro block (root carries `data-pro`): pure neutral greys,
    filled surfaces with larger radii, pill buttons in plain ink, 40px inputs. Colour is left to
    tones, status and data. */
+/* Every Pro colour is a hook: set any --pro-* on :root (or .dark) to recolour all Pro blocks.
+   Unset, they fall back to the neutral greys below. Brand colour comes from --primary and tones. */
 [data-pro] {
-  --background: #ffffff;
-  --card: oklch(0.985 0.002 248);
-  --muted: oklch(0.967 0.003 264);
-  --secondary: oklch(0.967 0.003 264);
-  --accent: oklch(0.945 0.004 264);
-  --border: oklch(0.928 0.006 264);
-  --input: oklch(0.885 0.008 262);
+  --background: var(--pro-background, #ffffff);
+  --card: var(--pro-card, oklch(0.985 0.002 248));
+  --muted: var(--pro-muted, oklch(0.967 0.003 264));
+  --secondary: var(--pro-muted, oklch(0.967 0.003 264));
+  --accent: var(--pro-hover, oklch(0.945 0.004 264));
+  --border: var(--pro-border, oklch(0.928 0.006 264));
+  --input: var(--pro-input, oklch(0.885 0.008 262));
 }
 .dark [data-pro], [data-pro].dark {
-  --background: #090909;
-  --card: #111111;
-  --muted: #181818;
-  --secondary: #181818;
-  --accent: #212121;
-  --border: #212121;
-  --input: #2b2b2b;
+  --background: var(--pro-background, #090909);
+  --card: var(--pro-card, #111111);
+  --muted: var(--pro-muted, #181818);
+  --secondary: var(--pro-muted, #181818);
+  --accent: var(--pro-hover, #212121);
+  --border: var(--pro-border, #212121);
+  --input: var(--pro-input, #2b2b2b);
 }
 [data-pro] .bg-card { box-shadow: none; }
 [data-pro] .rounded-2xl { border-radius: 1.5rem; }
@@ -280,8 +282,8 @@
 [data-pro] [data-slot="button"] { border-radius: 9999px; font-weight: 550; letter-spacing: 0.005em; }
 [data-pro] [data-slot="button"]:is([data-size="default"],:not([data-size])) { padding-inline: 1.1rem; }
 [data-pro] [data-slot="button"][data-variant="default"]:not([data-tone]) {
-  background: var(--foreground);
-  color: var(--background);
+  background: var(--pro-action, var(--foreground));
+  color: var(--pro-action-foreground, var(--background));
   border-color: transparent;
   box-shadow: none;
   -webkit-backdrop-filter: none;
@@ -290,7 +292,7 @@
 [data-pro] [data-slot="button"][data-variant="outline"] { background: transparent; border-color: var(--border); box-shadow: none; }
 [data-pro] [data-slot="button"][data-variant="secondary"]:not([data-tone]) { background: var(--muted); border-color: color-mix(in oklab, var(--foreground) 5%, transparent); }
 @media (hover: hover) and (pointer: fine) {
-  [data-pro] [data-slot="button"][data-variant="default"]:not([data-tone]):not(:disabled):hover { background: var(--foreground); opacity: 0.86; }
+  [data-pro] [data-slot="button"][data-variant="default"]:not([data-tone]):not(:disabled):hover { background: var(--pro-action, var(--foreground)); opacity: 0.86; }
   [data-pro] [data-slot="button"]:is([data-variant="secondary"],[data-variant="outline"],[data-variant="ghost"]):not([data-tone]):not(:disabled):hover { background: var(--accent); color: var(--foreground); }
 }
 [data-pro] [data-slot="input"] { height: 2.5rem; border-radius: 0.75rem; border-color: var(--border); background: var(--background); }

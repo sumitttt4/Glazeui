@@ -110,7 +110,8 @@ export function HowItWorks({ state = "ready" }: { state?: BlockState }) {
         </div>
 
         <div className={cn("relative isolate aspect-[5/4] overflow-hidden rounded-[24px]", stage.dark && "dark")}>
-          <div aria-hidden className="absolute inset-0 -z-10"><stage.Art still className="size-full" /></div>
+          <div aria-hidden className="absolute inset-0 -z-10 saturate-[.5]"><stage.Art still className="size-full" /></div>
+          <div aria-hidden className="absolute inset-0 -z-10 bg-background/45" />
           <div data-material="glass" style={stageAccent(stage)} className="flex size-full items-center justify-center p-6 md:p-10">
             <div className="glass-panel w-full max-w-md rounded-xl p-4 text-[13px] text-foreground shadow-2xl">
               {state === "loading" ? (

@@ -116,7 +116,7 @@ export function UsageMeters({ state = "ready" }: { state?: BlockState }) {
                 <span className="text-3xl font-semibold tracking-tight tabular-nums">{(hover !== null ? series[hover] : meter.total).toLocaleString()}</span>
                 <span className="text-[13px] text-muted-foreground">{hover !== null ? `${meter.unit} on day ${hover + 1}` : meter.unit}</span>
                 {hover === null && (
-                  <span className={cn("flex items-center gap-0.5 text-xs font-medium", meter.change >= 0 ? "text-emerald-700 dark:text-emerald-300" : "text-rose-700 dark:text-rose-300")}>
+                  <span className={cn("flex items-center gap-0.5 text-xs font-medium", meter.change >= 0 ? "text-muted-foreground" : "text-rose-700 dark:text-rose-300")}>
                     <UpIcon className={cn("size-3.5", meter.change < 0 && "rotate-90")} />{Math.abs(meter.change)}% vs previous {range}
                   </span>
                 )}
@@ -125,7 +125,7 @@ export function UsageMeters({ state = "ready" }: { state?: BlockState }) {
               <div className="mt-5 flex h-56 items-end gap-[2px] border-b border-border" role="img" aria-label={`${meter.name} per day over ${days} days`} onMouseLeave={() => setHover(null)}>
                 {series.map((v, i) => (
                   <span key={i} onMouseEnter={() => setHover(i)}
-                    className={cn("flex-1 rounded-t-[3px] bg-(--tone-solid) transition-opacity", hover !== null && hover !== i ? "opacity-35" : i === series.length - 1 ? "opacity-100" : "opacity-75")}
+                    className={cn("flex-1 rounded-t-[3px] transition-colors", (hover === null ? i === series.length - 1 : hover === i) ? "bg-(--tone-solid)" : "bg-foreground/15")}
                     style={{ height: `${(v / max) * 100}%` }} />
                 ))}
               </div>
@@ -136,7 +136,7 @@ export function UsageMeters({ state = "ready" }: { state?: BlockState }) {
                 {meter.top.map(([name, n]) => (
                   <li key={name} className="flex items-center gap-3 py-2">
                     <span className="w-28 truncate">{name}</span>
-                    <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted"><span className="block h-full rounded-full bg-(--tone-solid) opacity-75" style={{ width: `${(n / meter.top[0][1]) * 100}%` }} /></span>
+                    <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted"><span className="block h-full rounded-full bg-foreground/35" style={{ width: `${(n / meter.top[0][1]) * 100}%` }} /></span>
                     <span className="w-20 text-right tabular-nums text-muted-foreground">{n.toLocaleString()}</span>
                   </li>
                 ))}

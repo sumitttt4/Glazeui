@@ -40,7 +40,7 @@ const PEOPLE: Person[] = [
   { name: "", email: "lena@acme.example", role: "Member", seen: "Sent 2d ago", tone: "iris", pending: true },
 ]
 const SEATS = 6
-const ROLE_TONE: Record<Role, Tone | null> = { Owner: "iris", Admin: "ocean", Member: null, Viewer: null }
+const ROLE_TONE: Record<Role, Tone | null> = { Owner: null, Admin: null, Member: null, Viewer: null }
 
 function usePreviewState(): BlockState {
   const v = new URLSearchParams(window.location.search).get("state")
@@ -79,7 +79,7 @@ export function TeamMembers({ state = "ready" }: { state?: BlockState }) {
             <div className="w-44 text-xs">
               <div className="flex justify-between text-muted-foreground"><span>Seats</span><span className="tabular-nums">{used} of {SEATS}</span></div>
               <div className="mt-1.5 flex gap-0.5">
-                {Array.from({ length: SEATS }, (_, i) => <span key={i} data-tone={used >= SEATS ? "sun" : "iris"} className={cn("h-1.5 flex-1 rounded-full", i < used ? "bg-(--tone-solid)" : "bg-muted")} />)}
+                {Array.from({ length: SEATS }, (_, i) => <span key={i} data-tone="sun" className={cn("h-1.5 flex-1 rounded-full", i >= used ? "bg-muted" : used >= SEATS ? "bg-(--tone-solid)" : "bg-foreground/45")} />)}
               </div>
             </div>
           )}
@@ -141,13 +141,13 @@ function Row({ person: p, onRole }: { person: Person; onRole: (r: Role) => void 
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2 text-[13.5px] font-medium">
           {p.name || p.email}
-          {p.pending && <span data-tone="sun" className="cw-tone-soft rounded-full border px-1.5 py-px text-[10.5px] font-medium">Invited</span>}
+          {p.pending && <span className="rounded-full border border-dashed border-border px-1.5 py-px text-[10.5px] font-normal text-muted-foreground">Invited</span>}
         </span>
         <span className="block truncate text-xs text-muted-foreground">{p.name ? p.email : "Hasn't joined yet"}</span>
       </span>
       <span className="hidden w-24 text-right text-xs text-muted-foreground sm:block">{p.seen}</span>
       {p.role === "Owner" ? (
-        <span data-tone={tone ?? undefined} className="cw-tone-soft w-24 rounded-md border px-2 py-1 text-center text-xs font-medium">Owner</span>
+        <span className="w-24 rounded-md bg-muted px-2 py-1 text-center text-xs font-medium">Owner</span>
       ) : (
         <>
           <label htmlFor={`role-${p.email}`} className="sr-only">Role for {p.name || p.email}</label>

@@ -63,7 +63,7 @@ export function Checkout({ state = "ready" }: { state?: BlockState }) {
         <section
           aria-label="Order summary"
           data-tone="fern"
-          className="relative border-b border-border bg-(--tone-soft) p-6 md:border-r md:border-b-0 md:p-8"
+          className="relative border-b border-border bg-muted/40 p-6 md:border-r md:border-b-0 md:p-8"
         >
           <p className="text-[13px] text-muted-foreground">Upgrade Acme to</p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight">Glaze {PLAN.name}</h1>
@@ -89,7 +89,7 @@ export function Checkout({ state = "ready" }: { state?: BlockState }) {
                   <div role="radiogroup" aria-label="Credits" className="mt-2.5 flex gap-1.5">
                     {CREDITS.map((c) => (
                       <button key={c} type="button" role="radio" aria-checked={credits === c} onClick={() => setCredits(c)}
-                        className={cn("h-7 flex-1 rounded-md border text-xs tabular-nums transition-colors", credits === c ? "border-(--tone-solid) bg-(--tone-soft) font-medium text-(--tone-ink)" : "border-border hover:bg-muted")}>
+                        className={cn("h-7 flex-1 rounded-md border text-xs tabular-nums transition-colors", credits === c ? "border-foreground/40 bg-background font-medium" : "border-border hover:bg-muted")}>
                         {c ? `$${c}` : "None"}
                       </button>
                     ))}
@@ -101,7 +101,7 @@ export function Checkout({ state = "ready" }: { state?: BlockState }) {
                 <Line label={`${PLAN.name} × ${seats}`} value={money(PLAN.price * seats)} />
                 {credits > 0 && <Line label="Credits" value={money(credits)} />}
                 <Line label="GST 18%" value={money(tax)} muted />
-                <div className="flex items-baseline justify-between border-t border-(--tone-edge) pt-3">
+                <div className="flex items-baseline justify-between border-t border-border pt-3">
                   <dt className="font-medium">Due today</dt>
                   <dd className="text-2xl font-semibold tracking-tight tabular-nums">{money(total)}</dd>
                 </div>

@@ -127,13 +127,13 @@ export function EvalResults({ state = "ready" }: { state?: BlockState }) {
                       <span className="font-mono text-xs text-muted-foreground">{c.id}</span>
                       <span className="flex min-w-0 items-center gap-2"><span className="truncate">{c.name}</span>{DIFFS[c.id] && <span className="shrink-0 text-xs text-muted-foreground">{open === c.id ? "Hide answers" : "Compare answers"}</span>}</span>
                       <span className="hidden items-center gap-2 sm:flex">
-                        <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted"><span data-tone={VERDICT[c.verdict].tone} className="block h-full rounded-full bg-(--tone-solid)" style={{ width: `${c.score * 100}%` }} /></span>
+                        <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted"><span data-tone={VERDICT[c.verdict].tone} className={cn("block h-full rounded-full", c.verdict === "pass" ? "bg-foreground/30" : "bg-(--tone-solid)")} style={{ width: `${c.score * 100}%` }} /></span>
                         <span className="w-8 text-right tabular-nums">{c.score.toFixed(2)}</span>
                       </span>
-                      <span className={cn("hidden text-right text-xs tabular-nums sm:block", up > 0 ? "text-emerald-700 dark:text-emerald-300" : up < 0 ? "text-rose-700 dark:text-rose-300" : "text-muted-foreground")}>
+                      <span className={cn("hidden text-right text-xs tabular-nums sm:block", up < 0 ? "text-rose-700 dark:text-rose-300" : "text-muted-foreground")}>
                         {up === 0 ? "±0" : `${up > 0 ? "+" : "−"}${Math.abs(up).toFixed(2)}`}
                       </span>
-                      <span className="text-right"><span data-tone={VERDICT[c.verdict].tone} className="cw-tone-soft rounded-full border px-2 py-0.5 text-[11px] font-medium">{VERDICT[c.verdict].label}</span></span>
+                      <span className="text-right">{c.verdict === "pass" ? <span className="text-[11px] text-muted-foreground">Pass</span> : <span data-tone={VERDICT[c.verdict].tone} className="cw-tone-soft rounded-full border px-2 py-0.5 text-[11px] font-medium">{VERDICT[c.verdict].label}</span>}</span>
                     </button>
                     {DIFFS[c.id] && open === c.id && (
                       <div className="grid gap-px bg-border sm:grid-cols-2">
@@ -157,11 +157,10 @@ export function EvalResults({ state = "ready" }: { state?: BlockState }) {
 function Stat({ tone, label, value, delta }: { tone: string; label: string; value: string; delta: string }) {
   return (
     <div data-tone={tone} className="bg-card relative overflow-hidden rounded-xl border border-border p-4">
-      <span aria-hidden className="absolute inset-x-0 top-0 h-16 bg-[linear-gradient(180deg,var(--tone-soft),transparent)]" />
       <p className="relative text-xs text-muted-foreground">{label}</p>
       <p className="relative mt-2 flex items-baseline gap-2">
         <span className="text-2xl font-semibold tracking-tight tabular-nums">{value}</span>
-        <span className="text-xs font-medium text-(--tone-ink)">{delta}</span>
+        <span className="text-xs text-muted-foreground">{delta}</span>
       </p>
     </div>
   )

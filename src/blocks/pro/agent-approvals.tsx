@@ -39,10 +39,10 @@ const REQUESTS: Request[] = [
   { id: "r4", agent: "data-agent", tone: "fern", action: "Drop table events_2024_q1", reason: "Archived to cold storage yesterday; the table is 1.8 TB and unused.", call: "warehouse.sql\n  DROP TABLE events_2024_q1;", risk: "high", age: "23m" },
 ]
 
-const RISK: Record<Risk, { tone: Tone; label: string }> = {
+const RISK: Record<Risk, { tone: Tone | null; label: string }> = {
   high: { tone: "clay", label: "High risk" },
   medium: { tone: "sun", label: "Medium" },
-  low: { tone: "fern", label: "Low" },
+  low: { tone: null, label: "Low" },
 }
 
 function usePreviewState(): BlockState {
@@ -75,7 +75,7 @@ export function AgentApprovals({ state = "ready" }: { state?: BlockState }) {
         <header className="flex items-center gap-3 border-b border-border px-5 py-3.5">
           <h1 className="text-[15px] font-medium">Approvals</h1>
           {state !== "loading" && (
-            <span data-tone={queue.length ? "sun" : "fern"} className="cw-tone-soft rounded-full border px-2 py-0.5 text-xs font-medium tabular-nums">
+            <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">
               {queue.length ? `${queue.length} waiting` : "All clear"}
             </span>
           )}
@@ -121,7 +121,7 @@ export function AgentApprovals({ state = "ready" }: { state?: BlockState }) {
               <div className="flex items-center gap-2"><Avatar name={current.agent} tone={current.tone} /><span className="text-[13px] text-muted-foreground">{current.agent} asks to</span></div>
               <h2 className="text-xl font-semibold tracking-tight text-balance">{current.action}</h2>
               <p className="text-[13.5px] text-muted-foreground">{current.reason}</p>
-              <div data-tone={RISK[current.risk].tone} className="rounded-lg bg-[linear-gradient(160deg,var(--tone-soft),color-mix(in_oklab,var(--tone-edge)_45%,var(--tone-soft)))] p-3">
+              <div className="rounded-lg bg-muted/60 p-1.5">
                 <pre className="bg-card overflow-x-auto rounded-md border border-border px-3 py-2.5 font-mono text-[12px] leading-relaxed text-foreground/85">{current.call}</pre>
               </div>
               {failed && (
@@ -143,11 +143,14 @@ export function AgentApprovals({ state = "ready" }: { state?: BlockState }) {
 }
 
 function RiskPill({ risk }: { risk: Risk }) {
-  return <span data-tone={RISK[risk].tone} className="cw-tone-soft shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-medium">{RISK[risk].label}</span>
+  const tone = RISK[risk].tone
+  return tone
+    ? <span data-tone={tone} className="flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-(--tone-ink)"><span className="size-1.5 rounded-full bg-(--tone-solid)" />{RISK[risk].label}</span>
+    : <span className="shrink-0 text-[11px] text-muted-foreground">{RISK[risk].label}</span>
 }
 
 function Avatar({ name, tone }: { name: string; tone: Tone }) {
-  return <span data-tone={tone} className="cw-tone-soft grid size-7 shrink-0 place-items-center rounded-full border text-[11px] font-semibold uppercase" aria-hidden>{name[0]}</span>
+  return <span data-tone={tone} className="grid size-7 shrink-0 place-items-center rounded-full bg-muted text-[11px] font-semibold text-muted-foreground uppercase" aria-hidden>{name[0]}</span>
 }
 
 export default function AgentApprovalsBlock() {

@@ -52,7 +52,8 @@ export function WaitlistHero({ state = "ready" }: { state?: BlockState }) {
 
   return (
     <div className="dark relative isolate min-h-svh overflow-hidden bg-[#0a0e28] text-foreground">
-      <div aria-hidden className="absolute inset-0 -z-10"><DIYA.Art still className="size-full" /></div>
+      <div aria-hidden className="absolute inset-0 -z-10 saturate-[.6]"><DIYA.Art still className="size-full" /></div>
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[#0a0e28]/35" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#0a0e28_10%,transparent_65%)]" />
 
       <div data-material="glass" style={stageAccent(DIYA)} className="mx-auto grid min-h-svh max-w-6xl items-center gap-12 px-6 py-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">

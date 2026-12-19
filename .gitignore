@@ -10,3 +10,4 @@ src/docs/nav.generated.json
 video/*.mp4
 video/*.wav
 .wrangler/
+posts/*.png

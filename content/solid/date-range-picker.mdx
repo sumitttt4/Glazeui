@@ -1,0 +1,50 @@
+---
+title: Date Range Picker
+description: Two dates in one field: one click for the common periods, and a calendar for the rest.
+---
+
+<ComponentPreview name="date-range-picker-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/date-range-picker.json
+```
+
+```bash
+npm install react-day-picker lucide-react
+```
+
+<ComponentSource name="date-range-picker" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { DateRangePicker } from "@/components/ui/date-range-picker"
+```
+
+```tsx
+<DateRangePicker onValueChange={({ from, to }) => load(from, to)} />
+```
+
+## Choosing
+
+The first click on the calendar starts a new range and the second ends it, in either order. `onValueChange` is called once both days are known, so nothing reloads halfway.
+
+## Periods
+
+`presets` replaces the periods. Each has a label and a function, so "Last 7 days" is worked out when it is clicked.
+
+```tsx
+<DateRangePicker presets={[{ label: "This term", range: () => ({ from: termStart, to: new Date() }) }]} />
+```
+
+## A stay
+
+Pass an empty list for the calendar alone, and `disabledDays` for days that can't be chosen.
+
+<ComponentPreview name="date-range-picker-stay" />

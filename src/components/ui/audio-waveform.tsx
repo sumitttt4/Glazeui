@@ -80,11 +80,11 @@ export function useSimulatedLevels(active: boolean, bands = 24) {
     const tick = (now: number) => {
       const t = (now - begin) / 1000
       // A syllable envelope over a slowly moving spectrum.
-      const syllable = Math.max(0, Math.sin(t * 7.3) * 0.5 + Math.sin(t * 3.1 + 1) * 0.5)
+      const syllable = 0.55 + Math.sin(t * 7.3) * 0.27 + Math.sin(t * 3.1 + 1) * 0.18
       setLevels(
         Array.from({ length: bands }, (_, i) => {
-          const shape = Math.exp(-((i / bands - 0.32 - Math.sin(t) * 0.08) ** 2) / 0.05)
-          return Math.min(1, shape * syllable * (0.75 + Math.random() * 0.35))
+          const shape = Math.exp(-((i / bands - 0.32 - Math.sin(t) * 0.08) ** 2) / 0.08)
+          return Math.min(1, shape * syllable * (0.8 + 0.3 * Math.sin(t * 11 + i * 2.4)))
         })
       )
       frame = requestAnimationFrame(tick)
@@ -136,10 +136,11 @@ export function AudioWaveform({ levels, variant = "bars", height = 40, className
       style={{ height, ...style }}
       {...props}
     >
+      {/* No CSS transition: levels change every frame, and each change would start it over. */}
       {levels.map((v, i) => (
         <span
           key={i}
-          className="w-[3px] shrink-0 rounded-full bg-current transition-[height] duration-75 ease-out"
+          className="w-[3px] shrink-0 rounded-full bg-current"
           style={{ height: `${Math.max(8, v * 100)}%`, opacity: 0.45 + v * 0.55 }}
         />
       ))}

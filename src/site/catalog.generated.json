@@ -115,6 +115,17 @@
     "category": "AI & Voice"
   },
   {
+    "slug": "audio-player",
+    "title": "Audio Player",
+    "description": "Plays a recording and draws its shape from the sound. Drag along it to move through.",
+    "origin": "Glaze",
+    "examples": [
+      "audio-player-demo"
+    ],
+    "hasDocs": true,
+    "category": "AI & Voice"
+  },
+  {
     "slug": "audio-waveform",
     "title": "Audio Waveform",
     "description": "Bars or a line that move with a voice, fed live from the microphone or by simulated levels.",
@@ -463,6 +474,18 @@
     "category": "Components"
   },
   {
+    "slug": "date-range-picker",
+    "title": "Date Range Picker",
+    "description": "Two dates in one field: one click for the common periods, and a calendar for the rest.",
+    "origin": "Glaze",
+    "examples": [
+      "date-range-picker-demo",
+      "date-range-picker-stay"
+    ],
+    "hasDocs": true,
+    "category": "Components"
+  },
+  {
     "slug": "dialog",
     "title": "Dialog",
     "description": "A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.",
@@ -584,6 +607,18 @@
       "field-choice-card",
       "field-group",
       "field-responsive"
+    ],
+    "hasDocs": true,
+    "category": "Components"
+  },
+  {
+    "slug": "file-upload",
+    "title": "File Upload",
+    "description": "Drop files or choose them. Each one shows its progress, and can be stopped, tried again or removed.",
+    "origin": "Glaze",
+    "examples": [
+      "file-upload-demo",
+      "file-upload-avatar"
     ],
     "hasDocs": true,
     "category": "Components"
@@ -723,7 +758,8 @@
       "item-group",
       "item-header",
       "item-link",
-      "item-dropdown"
+      "item-dropdown",
+      "item-file-list"
     ],
     "hasDocs": true,
     "category": "Components"
@@ -885,6 +921,17 @@
     "origin": "shadcn/ui",
     "examples": [
       "navigation-menu-demo"
+    ],
+    "hasDocs": true,
+    "category": "Components"
+  },
+  {
+    "slug": "number-field",
+    "title": "Number Field",
+    "description": "A number to type, step or drag. Hold a button and it keeps going.",
+    "origin": "Glaze",
+    "examples": [
+      "number-field-demo"
     ],
     "hasDocs": true,
     "category": "Components"
@@ -1271,7 +1318,21 @@
     "description": "A file or reference attached to a message. While it uploads, the tag fills up as a progress bar.",
     "origin": "Solid Glass",
     "examples": [
-      "tag-demo"
+      "tag-demo",
+      "tag-input-demo",
+      "tag-input-emails"
+    ],
+    "hasDocs": true,
+    "category": "Components"
+  },
+  {
+    "slug": "tag-input",
+    "title": "Tag Input",
+    "description": "A field for several short values, such as labels or email addresses. Paste a list and it is split up.",
+    "origin": "Glaze",
+    "examples": [
+      "tag-input-demo",
+      "tag-input-emails"
     ],
     "hasDocs": true,
     "category": "Components"
@@ -1398,6 +1459,17 @@
       "tooltip-sides",
       "tooltip-keyboard",
       "tooltip-disabled"
+    ],
+    "hasDocs": true,
+    "category": "Components"
+  },
+  {
+    "slug": "tree-view",
+    "title": "Tree View",
+    "description": "Files in folders, or anything else that nests, with full keyboard control.",
+    "origin": "Glaze",
+    "examples": [
+      "tree-view-demo"
     ],
     "hasDocs": true,
     "category": "Components"

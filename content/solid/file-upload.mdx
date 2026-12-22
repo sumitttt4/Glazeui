@@ -1,0 +1,51 @@
+---
+title: File Upload
+description: Drop files or choose them. Each one shows its progress, and can be stopped, tried again or removed.
+---
+
+<ComponentPreview name="file-upload-demo" previewClassName="h-auto min-h-80" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/file-upload.json
+```
+
+```bash
+npm install lucide-react
+```
+
+<ComponentSource name="file-upload" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { FileUpload } from "@/components/ui/file-upload"
+```
+
+```tsx
+<FileUpload
+  accept="image/*,.pdf"
+  maxSize={10_000_000}
+  onUpload={async (file, { signal }) => {
+    const answer = await fetch("/api/files", { method: "POST", body: file, signal })
+    if (!answer.ok) throw new Error("The server didn't take it")
+  }}
+/>
+```
+
+## Sending the file
+
+`onUpload` is called once for each file. Report progress from 0 to 1 with `onProgress`, throw to fail, and pass `signal` on so that Stop really stops it. The message of the error you throw is shown in the row, next to a button to try again.
+
+## Files that can't be taken
+
+A file of the wrong type, over `maxSize` or past `maxFiles` stays in the list with the reason and is never sent. Check the same rules on your server: a browser's checks can be skipped.
+
+## One picture
+
+<ComponentPreview name="file-upload-avatar" previewClassName="h-auto min-h-80" />

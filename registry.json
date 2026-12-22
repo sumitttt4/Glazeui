@@ -174,6 +174,22 @@
       ]
     },
     {
+      "name": "audio-player",
+      "type": "registry:ui",
+      "title": "Audio Player",
+      "description": "Plays a recording and draws its shape from the sound. Drag along it to move through.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/audio-player.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "audio-waveform",
       "type": "registry:ui",
       "title": "audio waveform",
@@ -562,6 +578,27 @@
       ]
     },
     {
+      "name": "date-range-picker",
+      "type": "registry:ui",
+      "title": "Date Range Picker",
+      "description": "Two dates in one field: one click for the common periods, and a calendar for the rest.",
+      "dependencies": [
+        "lucide-react",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "sumitttt4/glazeui/button#main",
+        "sumitttt4/glazeui/calendar#main",
+        "sumitttt4/glazeui/popover#main"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/date-range-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -693,6 +730,22 @@
       "files": [
         {
           "path": "src/components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File Upload",
+      "description": "Drop files or choose them. Each one shows its progress, and can be stopped, tried again or removed.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/file-upload.tsx",
           "type": "registry:ui"
         }
       ]
@@ -994,6 +1047,23 @@
       "files": [
         {
           "path": "src/components/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "A number to type, step or drag. Hold a button and it keeps going.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/number-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1489,6 +1559,22 @@
       ]
     },
     {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag Input",
+      "description": "A field for several short values, such as labels or email addresses. Paste a list and it is split up.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/tag-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "task-notice",
       "type": "registry:ui",
       "title": "Task Notice",
@@ -1637,6 +1723,22 @@
       "files": [
         {
           "path": "src/components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree View",
+      "description": "Files in folders, or anything else that nests, with full keyboard control.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/tree-view.tsx",
           "type": "registry:ui"
         }
       ]

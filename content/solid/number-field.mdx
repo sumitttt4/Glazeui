@@ -1,0 +1,46 @@
+---
+title: Number Field
+description: A number to type, step or drag. Hold a button and it keeps going.
+---
+
+<ComponentPreview name="number-field-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/number-field.json
+```
+
+```bash
+npm install @base-ui/react lucide-react
+```
+
+<ComponentSource name="number-field" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { NumberField } from "@/components/ui/number-field"
+```
+
+```tsx
+<NumberField label="Guests" defaultValue={2} min={1} max={12} />
+```
+
+## Changing the number
+
+- Drag the label sideways to sweep through values.
+- Hold a button to keep going.
+- Up and Down step by `step`, with Shift by `largeStep` and with Alt by `smallStep`.
+
+## Format
+
+`format` takes the options of `Intl.NumberFormat`. The value you get back is always a plain number, or `null` when the field is empty.
+
+```tsx
+<NumberField label="Budget" defaultValue={1200} step={50} format={{ style: "currency", currency: "EUR" }} />
+```

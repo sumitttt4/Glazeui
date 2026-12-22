@@ -1,0 +1,40 @@
+---
+title: Audio Player
+description: Plays a recording and draws its shape from the sound. Drag along it to move through.
+---
+
+<ComponentPreview name="audio-player-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/audio-player.json
+```
+
+```bash
+npm install lucide-react
+```
+
+<ComponentSource name="audio-player" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { AudioPlayer } from "@/components/ui/audio-player"
+```
+
+```tsx
+<AudioPlayer src="/call.mp3" title="Call with Maya" note="Tue 14:20" />
+```
+
+## The shape
+
+The shape is read from the file, so the file has to be on the same address as your page or allow it with CORS. For long recordings, work out the loudness on your server and pass it as `peaks`, numbers from 0 to 1. Without either, the player works with a flat line.
+
+## Keyboard
+
+With the shape focused, Left and Right skip five seconds, Home and End go to the start and end, and Space plays or pauses. Starting one player pauses any other on the page.

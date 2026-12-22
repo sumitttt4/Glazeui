@@ -1,0 +1,49 @@
+---
+title: Tree View
+description: Files in folders, or anything else that nests, with full keyboard control.
+---
+
+<ComponentPreview name="tree-view-demo" previewClassName="h-auto min-h-[28rem]" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/tree-view.json
+```
+
+```bash
+npm install lucide-react
+```
+
+<ComponentSource name="tree-view" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { TreeView } from "@/components/ui/tree-view"
+```
+
+```tsx
+<TreeView
+  defaultOpen={["app"]}
+  onValueChange={(id) => open(id)}
+  items={[
+    { id: "app", name: "app", children: [{ id: "page", name: "page.tsx", hint: "+12" }] },
+    { id: "readme", name: "README.md" },
+  ]}
+/>
+```
+
+## Keyboard
+
+- Up and Down walk the rows. Home and End go to the first and last.
+- Right opens a folder, then steps into it. Left closes it, then steps out.
+- Enter or Space selects. Typing the start of a name jumps to it.
+
+## Rows
+
+`icon` replaces the file or folder icon, and `hint` puts something at the end of the row, such as a count or a status. Every `id` must be different across the whole tree.

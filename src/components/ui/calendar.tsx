@@ -12,6 +12,56 @@ import {
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon } from "lucide-react"
 
+/*
+ * The parts live outside Calendar, or are kept between renders. Made inside it, each render would be
+ * a new component, so React would swap every button: a day could be replaced while it is pressed, and
+ * the click lost.
+ */
+function CalendarRoot({
+  className,
+  rootRef,
+  ...props
+}: React.ComponentProps<"div"> & { rootRef?: React.Ref<HTMLDivElement> }) {
+  return (
+    <div data-slot="calendar" ref={rootRef} className={cn(className)} {...props} />
+  )
+}
+
+function CalendarChevron({
+  className,
+  orientation,
+  size: _size,
+  disabled: _disabled,
+  ...props
+}: {
+  className?: string
+  size?: number
+  disabled?: boolean
+  orientation?: "up" | "down" | "left" | "right"
+}) {
+  const Icon =
+    orientation === "left"
+      ? ChevronLeftIcon
+      : orientation === "right"
+        ? ChevronRightIcon
+        : ChevronDownIcon
+  return <Icon className={cn("size-4", className)} {...props} />
+}
+
+function CalendarWeekNumber({
+  children,
+  week: _week,
+  ...props
+}: React.ComponentProps<"th"> & { week: unknown }) {
+  return (
+    <td {...props}>
+      <div className="flex size-(--cell-size) items-center justify-center text-center">
+        {children}
+      </div>
+    </td>
+  )
+}
+
 function Calendar({
   className,
   classNames,
@@ -26,6 +76,18 @@ function Calendar({
   buttonVariant?: React.ComponentProps<typeof Button>["variant"]
 }) {
   const defaultClassNames = getDefaultClassNames()
+  const parts = React.useMemo(
+    () => ({
+      Root: CalendarRoot,
+      Chevron: CalendarChevron,
+      WeekNumber: CalendarWeekNumber,
+      DayButton: (props: React.ComponentProps<typeof DayButton>) => (
+        <CalendarDayButton locale={locale} {...props} />
+      ),
+      ...components,
+    }),
+    [locale, components]
+  )
 
   return (
     <DayPicker
@@ -133,48 +195,7 @@ function Calendar({
         hidden: cn("invisible", defaultClassNames.hidden),
         ...classNames,
       }}
-      components={{
-        Root: ({ className, rootRef, ...props }) => {
-          return (
-            <div
-              data-slot="calendar"
-              ref={rootRef}
-              className={cn(className)}
-              {...props}
-            />
-          )
-        },
-        Chevron: ({ className, orientation, ...props }) => {
-          if (orientation === "left") {
-            return (
-              <ChevronLeftIcon className={cn("size-4", className)} {...props} />
-            )
-          }
-
-          if (orientation === "right") {
-            return (
-              <ChevronRightIcon className={cn("size-4", className)} {...props} />
-            )
-          }
-
-          return (
-            <ChevronDownIcon className={cn("size-4", className)} {...props} />
-          )
-        },
-        DayButton: ({ ...props }) => (
-          <CalendarDayButton locale={locale} {...props} />
-        ),
-        WeekNumber: ({ children, ...props }) => {
-          return (
-            <td {...props}>
-              <div className="flex size-(--cell-size) items-center justify-center text-center">
-                {children}
-              </div>
-            </td>
-          )
-        },
-        ...components,
-      }}
+      components={parts}
       {...props}
     />
   )

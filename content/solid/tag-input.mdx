@@ -1,0 +1,44 @@
+---
+title: Tag Input
+description: A field for several short values, such as labels or email addresses. Paste a list and it is split up.
+---
+
+<ComponentPreview name="tag-input-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/tag-input.json
+```
+
+```bash
+npm install lucide-react
+```
+
+<ComponentSource name="tag-input" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { TagInput } from "@/components/ui/tag-input"
+```
+
+```tsx
+<TagInput defaultValue={["Ceramics"]} onValueChange={setTopics} placeholder="Add a topic" />
+```
+
+## Keyboard
+
+- Enter or a comma adds the tag. So does leaving the field.
+- Backspace in an empty field picks the last tag. A second press removes it.
+- Left and Right move over the tags, and Escape lets go.
+
+## Checking what is typed
+
+Return a reason from `validate` and the tag stays in the field with the reason under it. `max` limits how many there can be.
+
+<ComponentPreview name="tag-input-emails" />

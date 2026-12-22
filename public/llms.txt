@@ -34,6 +34,8 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/aspect-ratio.json
 - attachment: Displays a file or image attachment with media, metadata, upload state, and actions.
   npx shadcn@latest add https://glazeui.xyz/r/attachment.json
+- audio-player: Plays a recording and draws its shape from the sound. Drag along it to move through.
+  npx shadcn@latest add https://glazeui.xyz/r/audio-player.json
 - audio-waveform: Bars or a line that move with a voice, fed live from the microphone or by simulated levels.
   npx shadcn@latest add https://glazeui.xyz/r/audio-waveform.json
 - avatar: An image element with a fallback for representing the user.
@@ -76,6 +78,8 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/context-ring.json
 - copy-snippet: Code you can select or copy, with feedback that reports whether the copy actually worked.
   npx shadcn@latest add https://glazeui.xyz/r/copy-snippet.json
+- date-range-picker: Two dates in one field: one click for the common periods, and a calendar for the rest.
+  npx shadcn@latest add https://glazeui.xyz/r/date-range-picker.json
 - dialog: A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.
   npx shadcn@latest add https://glazeui.xyz/r/dialog.json
 - diff-view: A patch as a diff: added and removed lines colored, file headers dropped.
@@ -92,6 +96,8 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/empty.json
 - field: Combine labels, controls, and help text to compose accessible form fields and grouped inputs.
   npx shadcn@latest add https://glazeui.xyz/r/field.json
+- file-upload: Drop files or choose them. Each one shows its progress, and can be stopped, tried again or removed.
+  npx shadcn@latest add https://glazeui.xyz/r/file-upload.json
 - hover-card: For sighted users to preview content available behind a link.
   npx shadcn@latest add https://glazeui.xyz/r/hover-card.json
 - input: A text field for forms.
@@ -126,6 +132,8 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/native-select.json
 - navigation-menu: A collection of links for navigating websites.
   npx shadcn@latest add https://glazeui.xyz/r/navigation-menu.json
+- number-field: A number to type, step or drag. Hold a button and it keeps going.
+  npx shadcn@latest add https://glazeui.xyz/r/number-field.json
 - option-card: A selectable content card with native radio-group keyboard behavior.
   npx shadcn@latest add https://glazeui.xyz/r/option-card.json
 - pagination: Pagination with page navigation, next and previous links.
@@ -182,6 +190,8 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/tabs.json
 - tag: A file or reference attached to a message. While it uploads, the tag fills up as a progress bar.
   npx shadcn@latest add https://glazeui.xyz/r/tag.json
+- tag-input: A field for several short values, such as labels or email addresses. Paste a list and it is split up.
+  npx shadcn@latest add https://glazeui.xyz/r/tag-input.json
 - task-notice: A notice that a background task has finished: a status dot and a line saying what it was.
   npx shadcn@latest add https://glazeui.xyz/r/task-notice.json
 - textarea: Displays a form textarea or a component that looks like a textarea.
@@ -200,6 +210,8 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/tool-steps.json
 - tooltip: A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.
   npx shadcn@latest add https://glazeui.xyz/r/tooltip.json
+- tree-view: Files in folders, or anything else that nests, with full keyboard control.
+  npx shadcn@latest add https://glazeui.xyz/r/tree-view.json
 - turn-status: The status line under a running reply: what it is doing, for how long and how much it has written.
   npx shadcn@latest add https://glazeui.xyz/r/turn-status.json
 - voice-input: Press to talk: a microphone button with a live waveform, timer and transcript that hands back text.

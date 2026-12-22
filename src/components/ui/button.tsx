@@ -46,22 +46,40 @@ const buttonVariants = cva(
   }
 )
 
+/** With `loading` the label gives way to a spinner and the button keeps its width and its focus. */
 function Button({
   className,
   variant = "default",
   size = "default",
   tone,
+  loading,
+  disabled,
+  children,
   ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants> & { tone?: "iris" | "fern" | "clay" | "sun" | "ocean" }) {
+}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants> & { tone?: "iris" | "fern" | "clay" | "sun" | "ocean"; loading?: boolean }) {
   return (
     <ButtonPrimitive
       data-slot="button"
       data-tone={tone}
       // The theme gives each kind of button its own glass by this.
       data-variant={variant}
-      className={cn(buttonVariants({ variant, size, className }))}
+      aria-busy={loading || undefined}
+      disabled={disabled || loading}
+      focusableWhenDisabled={loading || undefined}
+      className={cn(buttonVariants({ variant, size, className }), loading && "relative")}
       {...props}
-    />
+    >
+      {loading ? (
+        <>
+          <span className="invisible contents">{children}</span>
+          <span aria-hidden className="absolute inset-0 grid place-items-center">
+            <span className="size-4 animate-spin rounded-full border-2 border-current border-r-transparent" />
+          </span>
+        </>
+      ) : (
+        children
+      )}
+    </ButtonPrimitive>
   )
 }
 

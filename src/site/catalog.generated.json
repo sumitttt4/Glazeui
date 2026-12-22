@@ -222,6 +222,7 @@
       "button-icon",
       "button-with-icon",
       "button-rounded",
+      "button-loading",
       "button-spinner",
       "button-group-demo",
       "button-render",
@@ -349,6 +350,7 @@
       "checkbox-demo",
       "checkbox-invalid",
       "checkbox-basic",
+      "checkbox-indeterminate",
       "checkbox-description",
       "checkbox-disabled",
       "checkbox-group",
@@ -773,6 +775,7 @@
       "kbd-demo",
       "kbd-group",
       "kbd-button",
+      "kbd-listen",
       "kbd-tooltip",
       "kbd-input-group"
     ],
@@ -1185,6 +1188,7 @@
     "origin": "shadcn/ui",
     "examples": [
       "slider-demo",
+      "slider-value",
       "slider-range",
       "slider-multiple",
       "slider-vertical",

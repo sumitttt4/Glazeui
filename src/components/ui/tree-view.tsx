@@ -15,19 +15,20 @@ type TreeItem = {
   children?: TreeItem[]
 }
 
-type Row = { item: TreeItem; level: number; parent?: string; index: number; count: number }
+type Row = { item: TreeItem; level: number; parent?: string; inside: string[]; index: number; count: number }
 
 /** The rows that can be seen, top to bottom, which is the order the arrow keys walk. */
-function visible(items: TreeItem[], open: Set<string>, level = 1, parent?: string): Row[] {
+function visible(items: TreeItem[], open: Set<string>, level = 1, inside: string[] = []): Row[] {
   return items.flatMap((item, index) => [
-    { item, level, parent, index, count: items.length },
-    ...(item.children && open.has(item.id) ? visible(item.children, open, level + 1, item.id) : []),
+    { item, level, parent: inside.at(-1), inside, index, count: items.length },
+    ...(item.children && open.has(item.id) ? visible(item.children, open, level + 1, [...inside, item.id]) : []),
   ])
 }
 
 /**
  * Files in folders, or anything else that nests. Up and Down walk the rows, Right opens a folder and
- * steps in, Left closes it and steps out, and typing the start of a name jumps to it.
+ * steps in, Left closes it and steps out, and typing the start of a name jumps to it. The line of the
+ * folder under the pointer is lit, so a deep row shows where it belongs.
  */
 function TreeView({
   items,
@@ -55,6 +56,8 @@ function TreeView({
   const [focused, setFocused] = React.useState<string>()
   // One row can be reached with Tab: where you were, else the selected one, else the first.
   const stop = [focused, selected].find((id) => id !== undefined && rows.some((row) => row.item.id === id)) ?? rows[0]?.item.id
+  // The folder that the row under the pointer sits in, or the row itself when it is an open folder.
+  const [near, setNear] = React.useState<string>()
   const root = React.useRef<HTMLDivElement>(null)
   const typed = React.useRef({ text: "", at: 0 })
 
@@ -105,8 +108,8 @@ function TreeView({
   }
 
   return (
-    <div ref={root} role="tree" aria-label={label} data-slot="tree-view" onKeyDown={onKeyDown} className={cn("w-full text-sm select-none", className)} {...props}>
-      {rows.map(({ item, level, index, count }) => {
+    <div ref={root} role="tree" aria-label={label} data-slot="tree-view" onKeyDown={onKeyDown} onPointerLeave={() => setNear(undefined)} className={cn("w-full text-sm select-none", className)} {...props}>
+      {rows.map(({ item, level, parent, inside, index, count }) => {
         const isOpen = open.has(item.id)
         const isSelected = selected === item.id
         return (
@@ -121,19 +124,20 @@ function TreeView({
             aria-expanded={item.children ? isOpen : undefined}
             tabIndex={item.id === stop ? 0 : -1}
             onFocus={() => setFocused(item.id)}
+            onPointerEnter={() => setNear(item.children && isOpen ? item.id : parent)}
             onClick={() => {
               if (item.children) toggle(item.id)
               choose(item)
             }}
             className={cn(
-              "relative flex h-8 animate-in cursor-pointer items-center gap-1.5 rounded-md pr-2.5 outline-none duration-150 fade-in-0 hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset motion-reduce:animate-none",
+              "relative flex h-8 animate-in cursor-pointer items-center gap-1.5 rounded-md pr-2.5 outline-none duration-150 fade-in-0 slide-in-from-top-1 hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset motion-reduce:animate-none",
               isSelected && "bg-foreground/8 font-medium hover:bg-foreground/10"
             )}
             style={{ paddingLeft: 6 + (level - 1) * 18 }}
           >
             {/* A line down from each folder this row is inside. */}
-            {Array.from({ length: level - 1 }, (_, i) => (
-              <span key={i} aria-hidden className="absolute inset-y-0 w-px bg-border" style={{ left: 14 + i * 18 }} />
+            {inside.map((folder, i) => (
+              <span key={folder} aria-hidden className={cn("absolute inset-y-0 w-px bg-border transition-colors duration-150", folder === near && "bg-foreground/45")} style={{ left: 14 + i * 18 }} />
             ))}
             <ChevronRightIcon aria-hidden className={cn("size-4 shrink-0 text-muted-foreground transition-transform duration-150", isOpen && "rotate-90", !item.children && "invisible")} />
             <span aria-hidden className="shrink-0 text-muted-foreground [&_svg]:size-4">{item.icon ?? (item.children ? isOpen ? <FolderOpenIcon /> : <FolderIcon /> : <FileIcon />)}</span>

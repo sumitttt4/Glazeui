@@ -24,9 +24,9 @@ function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
     >
       <RadioPrimitive.Indicator
         data-slot="radio-group-indicator"
-        className="flex size-4 items-center justify-center"
+        className="group/dot flex size-4 items-center justify-center transition-opacity duration-100 data-ending-style:opacity-0"
       >
-        <span className="absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-foreground" />
+        <span className="absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-foreground transition-[scale] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-data-starting-style/dot:scale-0 group-active/radio-group-item:scale-75" />
       </RadioPrimitive.Indicator>
     </RadioPrimitive.Root>
   )

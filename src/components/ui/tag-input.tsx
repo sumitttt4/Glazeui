@@ -40,6 +40,8 @@ function TagInput({
   const [picked, setPicked] = React.useState(-1)
   const [error, setError] = React.useState("")
   const [nudge, setNudge] = React.useState({ tag: "", times: 0 })
+  // Tags put in by hand grow into place; the ones it started with are just there.
+  const fresh = React.useRef(new Set<string>())
   const input = React.useRef<HTMLInputElement>(null)
   const errorId = React.useId()
 
@@ -63,7 +65,10 @@ function TagInput({
       if (reason) {
         problem ||= reason
         left.push(part)
-      } else next.push(part)
+      } else {
+        fresh.current.add(part)
+        next.push(part)
+      }
     }
     setError(problem)
     setText(left.join(", "))
@@ -71,6 +76,7 @@ function TagInput({
   }
 
   function remove(index: number) {
+    fresh.current.delete(tags[index])
     change(tags.filter((_, i) => i !== index))
     setPicked(-1)
     setError("")
@@ -119,6 +125,7 @@ function TagInput({
             data-nudge={nudge.tag === tag || undefined}
             className={cn(
               "inline-flex h-7 max-w-full items-center rounded-[min(var(--radius-md),8px)] bg-foreground/8 pl-2.5 transition-colors",
+              fresh.current.has(tag) && nudge.tag !== tag && "animate-in duration-150 zoom-in-75 fade-in-0 motion-reduce:animate-none",
               picked === i && "bg-foreground text-background"
             )}
           >

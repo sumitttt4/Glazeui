@@ -38,7 +38,7 @@ function fit(shape: number[], bars: number) {
 
 /**
  * A recording you can see: the shape is read from the sound itself, and dragging along it moves
- * through. Arrow keys skip five seconds. Starting one player pauses the others on the page.
+ * through. Point at it first and it says what time you would land on. Arrow keys skip five seconds. Starting one player pauses the others on the page.
  *
  * The shape needs the file to be readable from your page (same address, or CORS). Pass `peaks` to
  * draw it without reading the file; without either, it plays with a flat line.
@@ -66,6 +66,8 @@ function AudioPlayer({
   const [length, setLength] = React.useState(0)
   const [speed, setSpeed] = React.useState(1)
   const [room, setRoom] = React.useState(BARS)
+  // Where the pointer is along the sound, from 0 to 1.
+  const [aim, setAim] = React.useState<number>()
   const shape = fit(peaks ?? read ?? Array<number>(BARS).fill(0), room)
   const at = length > 0 ? time / length : 0
 
@@ -135,7 +137,9 @@ function AudioPlayer({
         aria-label={playing ? "Pause" : "Play"}
         className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-foreground text-background transition-transform duration-150 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4 [&_svg]:fill-current"
       >
-        {playing ? <PauseIcon /> : <PlayIcon className="translate-x-px" />}
+        {/* Both are always there; one turns into the other. */}
+        <PlayIcon className={cn("col-start-1 row-start-1 translate-x-px transition-[opacity,scale] duration-200 ease-out", playing && "scale-50 opacity-0")} />
+        <PauseIcon className={cn("col-start-1 row-start-1 transition-[opacity,scale] duration-200 ease-out", !playing && "scale-50 opacity-0")} />
       </button>
       <div className="min-w-0 flex-1">
         {(title || note) && (
@@ -157,7 +161,13 @@ function AudioPlayer({
             event.currentTarget.setPointerCapture(event.pointerId)
             seekTo(event.clientX)
           }}
-          onPointerMove={(event) => event.currentTarget.hasPointerCapture(event.pointerId) && seekTo(event.clientX)}
+          onPointerMove={(event) => {
+            if (event.currentTarget.hasPointerCapture(event.pointerId)) seekTo(event.clientX)
+            const box = event.currentTarget.getBoundingClientRect()
+            setAim(Math.min(1, Math.max(0, (event.clientX - box.left) / box.width)))
+          }}
+          onPointerLeave={() => setAim(undefined)}
+          onPointerUp={(event) => event.pointerType !== "mouse" && setAim(undefined)}
           onKeyDown={(event) => {
             const to = { ArrowLeft: time - 5, ArrowDown: time - 5, ArrowRight: time + 5, ArrowUp: time + 5, Home: 0, End: length }[event.key]
             if (to === undefined && event.key !== " ") return
@@ -165,13 +175,20 @@ function AudioPlayer({
             if (to === undefined) toggle()
             else seek(to)
           }}
-          className="flex h-9 cursor-pointer touch-none items-center gap-[2px] rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="relative flex h-9 cursor-pointer touch-none items-center gap-[2px] rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
+          {aim !== undefined && length > 0 && (
+            <span aria-hidden className="pointer-events-none absolute inset-y-0 z-10 w-px bg-foreground" style={{ left: `${aim * 100}%` }}>
+              <span className="absolute bottom-full left-1/2 -translate-x-1/2 rounded-md bg-foreground px-1.5 py-0.5 text-xs font-medium text-background tabular-nums">{clock(aim * length)}</span>
+            </span>
+          )}
           {shape.map((v, i) => {
             // How much of this bar has been played, so the edge moves smoothly through it.
             const done = Math.min(1, Math.max(0, at * shape.length - i))
+            // Between here and there: what a click would skip.
+            const between = aim !== undefined && i >= Math.min(at, aim) * shape.length - 1 && i < Math.max(at, aim) * shape.length
             return (
-              <span key={i} aria-hidden className="relative min-w-0 flex-1 overflow-hidden rounded-full bg-foreground/20 transition-[height] duration-500 ease-out" style={{ height: `${Math.max(8, v * 100)}%` }}>
+              <span key={i} aria-hidden className={cn("relative min-w-0 flex-1 overflow-hidden rounded-full bg-foreground/20 transition-[height] duration-500 ease-out", between && "bg-foreground/45")} style={{ height: `${Math.max(8, v * 100)}%` }}>
                 <span className="absolute inset-0 origin-left bg-primary" style={{ transform: `scaleX(${done})` }} />
               </span>
             )
@@ -193,7 +210,7 @@ function AudioPlayer({
             }}
             className="-mr-2 h-7 min-w-11 cursor-pointer rounded-md px-2 text-right font-medium transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            {speed}×
+            <span key={speed} className="inline-block animate-in duration-150 fade-in-0 slide-in-from-bottom-1 motion-reduce:animate-none">{speed}×</span>
           </button>
         </div>
       </div>

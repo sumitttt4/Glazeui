@@ -802,7 +802,10 @@
     inset 0 1px 2px var(--well-shade),
     inset 0 -1px 0 var(--well-rim);
 }
-[data-slot="tabs-list"][data-variant="default"] [data-slot="tabs-trigger"][data-active]:not([data-active="false"]) {
+.dark [data-slot="tabs-list"][data-variant="default"] [data-slot="tabs-indicator"] {
+  --glass-control: color-mix(in oklab, var(--foreground) 15%, transparent);
+}
+[data-slot="tabs-list"][data-variant="default"] [data-slot="tabs-indicator"] {
   border-color: var(--glass-edge);
   background-color: var(--glass-control);
   background-clip: padding-box;

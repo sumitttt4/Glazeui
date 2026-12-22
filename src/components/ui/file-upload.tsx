@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CheckIcon, FileIcon, RotateCwIcon, UploadIcon, XIcon } from "lucide-react"
+import { FileIcon, RotateCwIcon, UploadIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -13,6 +13,8 @@ type UploadItem = {
   progress: number
   state: "uploading" | "done" | "failed" | "refused"
   error?: string
+  /** On its way out: the row folds up before it goes. */
+  leaving?: boolean
 }
 
 type UploadOptions = { signal: AbortSignal; onProgress: (fraction: number) => void }
@@ -87,7 +89,7 @@ function FileUpload({
     }
   }, [])
 
-  const finished = items.filter((item) => item.state === "done")
+  const finished = items.filter((item) => item.state === "done" && !item.leaving)
   const report = React.useRef(onFilesChange)
   React.useEffect(() => {
     report.current = onFilesChange
@@ -124,7 +126,7 @@ function FileUpload({
   function add(list: FileList | File[]) {
     if (disabled) return
     const files = multiple ? [...list] : [...list].slice(0, 1)
-    let room = maxFiles === undefined ? Infinity : maxFiles - items.filter((item) => item.state !== "refused").length
+    let room = maxFiles === undefined ? Infinity : maxFiles - items.filter((item) => item.state !== "refused" && !item.leaving).length
     const added = files.map((file): UploadItem => {
       const error = !accepts(file, accept)
         ? "This type of file can't be used here"
@@ -148,11 +150,13 @@ function FileUpload({
   function remove(item: UploadItem) {
     running.current.get(item.id)?.abort()
     running.current.delete(item.id)
-    if (item.preview) {
+    patch(item.id, { leaving: true })
+    setTimeout(() => {
+      setItems((all) => all.filter((other) => other.id !== item.id))
+      if (!item.preview) return
       URL.revokeObjectURL(item.preview)
       previews.current.delete(item.preview)
-    }
-    setItems((all) => all.filter((other) => other.id !== item.id))
+    }, 180)
   }
 
   return (
@@ -195,16 +199,23 @@ function FileUpload({
         }}
       />
       {items.length > 0 && (
-        <ul aria-label="Files" className="mt-3 flex flex-col gap-1.5">
+        <ul aria-label="Files" className="mt-1.5 flex flex-col">
           {items.map((item) => {
             const bad = item.state === "failed" || item.state === "refused"
             return (
               <li
                 key={item.id}
-                className="relative isolate flex animate-in items-center gap-3 overflow-hidden rounded-lg border bg-card p-2 pr-1.5 text-sm duration-200 fade-in-0 slide-in-from-top-1 motion-reduce:animate-none"
+                inert={item.leaving}
+                className={cn("grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-180 ease-out", item.leaving && "grid-rows-[0fr] opacity-0")}
               >
-                {item.state === "uploading" && (
-                  <span aria-hidden className="absolute inset-y-0 left-0 -z-10 w-full origin-left bg-primary/10 transition-transform duration-300 ease-out" style={{ transform: `scaleX(${item.progress})` }} />
+               <div className="min-h-0 overflow-hidden">
+                <div className="relative isolate mt-1.5 flex animate-in items-center gap-3 overflow-hidden rounded-lg border bg-card p-2 pr-1.5 text-sm duration-200 fade-in-0 slide-in-from-top-1 motion-reduce:animate-none">
+                {!bad && (
+                  <span
+                    aria-hidden
+                    className={cn("absolute inset-y-0 left-0 -z-10 w-full origin-left bg-primary/10 transition-[scale,opacity] duration-300 ease-out", item.state === "done" && "opacity-0 delay-150")}
+                    style={{ scale: `${item.progress} 1` }}
+                  />
                 )}
                 <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-md bg-muted text-muted-foreground">
                   {item.preview ? <img src={item.preview} alt="" className="size-full object-cover" /> : <FileIcon aria-hidden className="size-4" />}
@@ -215,7 +226,7 @@ function FileUpload({
                     {bad ? item.error : item.state === "done" ? fileSize(item.file.size) : `${Math.round(item.progress * 100)}% of ${fileSize(item.file.size)}`}
                   </span>
                 </span>
-                {item.state === "done" && <CheckIcon aria-label="Uploaded" className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />}
+                {item.state === "done" && <Tick />}
                 <span className="flex shrink-0">
                   {item.state === "failed" && (
                     <RowButton label={`Try ${item.file.name} again`} onClick={() => void send(item.id, item.file)}>
@@ -226,12 +237,28 @@ function FileUpload({
                     <XIcon />
                   </RowButton>
                 </span>
+                </div>
+               </div>
               </li>
             )
           })}
         </ul>
       )}
     </div>
+  )
+}
+
+/** Draws itself once, when the file has arrived. */
+function Tick() {
+  const [drawn, setDrawn] = React.useState(false)
+  React.useEffect(() => {
+    const frame = requestAnimationFrame(() => setDrawn(true))
+    return () => cancelAnimationFrame(frame)
+  }, [])
+  return (
+    <svg role="img" aria-label="Uploaded" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400">
+      <path d="M4.5 12.5l5 5L19.5 7" pathLength={1} className={cn("transition-[stroke-dashoffset] duration-300 ease-out [stroke-dasharray:1_2]", drawn ? "[stroke-dashoffset:0]" : "[stroke-dashoffset:1.1]")} />
+    </svg>
   )
 }
 

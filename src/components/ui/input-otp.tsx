@@ -11,6 +11,8 @@ function InputOTP({
   containerClassName?: string
 }) {
   return (
+    <>
+    <style>{css}</style>
     <OTPInput
       data-slot="input-otp"
       containerClassName={cn(
@@ -21,9 +23,17 @@ function InputOTP({
       className={cn("disabled:cursor-not-allowed", className)}
       {...props}
     />
+    </>
   )
 }
 
+const css = `
+@keyframes otp-shake{0%,100%{translate:0}20%,60%{translate:-4px}40%,80%{translate:4px}}
+[data-slot=input-otp-group]:has([aria-invalid=true]){animation:otp-shake .32s ease-in-out}
+@media (prefers-reduced-motion:reduce){[data-slot=input-otp-group]{animation:none!important}}
+`
+
+/** The boxes shake once when `aria-invalid` is set on them: the code was wrong. */
 function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -57,7 +67,11 @@ function InputOTPSlot({
       )}
       {...props}
     >
-      {char}
+      {char && (
+        <span key={char} className="animate-in duration-150 zoom-in-50 fade-in-0 motion-reduce:animate-none">
+          {char}
+        </span>
+      )}
       {hasFakeCaret && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
           <div className="h-4 w-px animate-caret-blink bg-foreground duration-1000" />

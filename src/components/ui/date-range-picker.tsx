@@ -69,6 +69,8 @@ function DateRangePicker({
   // The first of the two days, while the second is still to come.
   const [start, setStart] = React.useState<Date>()
   const [over, setOver] = React.useState<Date>()
+  // A period under the pointer is shown on the calendar before it is chosen.
+  const [peek, setPeek] = React.useState<{ from: Date; to: Date }>()
   const [month, setMonth] = React.useState<Date>()
   const [fit, setFit] = React.useState(months)
 
@@ -79,13 +81,14 @@ function DateRangePicker({
   })
 
   const ordered = (a: Date, b: Date) => (a <= b ? { from: a, to: b } : { from: b, to: a })
-  const shown: DateRange | undefined = start ? ordered(start, over ?? start) : range
+  const shown: DateRange | undefined = start ? ordered(start, over ?? start) : (peek ?? range)
 
   function commit(next: { from: Date; to: Date }) {
     if (value === undefined) setOwn(next)
     onValueChange?.(next)
     setStart(undefined)
     setOver(undefined)
+    setPeek(undefined)
   }
 
   return (
@@ -95,6 +98,7 @@ function DateRangePicker({
         setOpen(next)
         setStart(undefined)
         setOver(undefined)
+        setPeek(undefined)
         if (!next) return
         // One month on a phone, and the end of the range in the last one shown.
         const room = window.matchMedia("(min-width: 768px)").matches ? months : 1
@@ -115,6 +119,10 @@ function DateRangePicker({
                 key={preset.label}
                 type="button"
                 aria-pressed={current === preset && !start}
+                onPointerEnter={(event) => event.pointerType === "mouse" && setPeek(preset.range())}
+                onPointerLeave={() => setPeek(undefined)}
+                onFocus={() => setPeek(preset.range())}
+                onBlur={() => setPeek(undefined)}
                 onClick={() => {
                   commit(preset.range())
                   setOpen(false)

@@ -24,6 +24,8 @@ type Recognition = {
   onend: (() => void) | null
 }
 
+const never = () => () => {}
+
 function recognitionClass(): (new () => Recognition) | undefined {
   if (typeof window === "undefined") return undefined
   const w = window as unknown as { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition }
@@ -36,7 +38,8 @@ function recognitionClass(): (new () => Recognition) | undefined {
  * false: plug in your own service (Whisper, Deepgram…) and feed `LiveTranscript` the same way.
  */
 export function useSpeechRecognition({ lang = "en-US", speaker }: { lang?: string; speaker?: string } = {}) {
-  const [supported] = React.useState(() => !!recognitionClass())
+  // "No" on the server and for the first draw, so the page matches the HTML it came with.
+  const supported = React.useSyncExternalStore(never, () => !!recognitionClass(), () => false)
   const [listening, setListening] = React.useState(false)
   const [segments, setSegments] = React.useState<TranscriptSegment[]>([])
   const [interim, setInterim] = React.useState("")

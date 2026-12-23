@@ -17,6 +17,7 @@ export function SliderControlled() {
         </span>
       </div>
       <Slider
+      aria-label="Amount"
         id="slider-demo-temperature"
         value={value}
         onValueChange={(value) => setValue(value as number[])}

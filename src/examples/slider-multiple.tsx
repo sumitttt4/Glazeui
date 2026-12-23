@@ -3,6 +3,7 @@ import { Slider } from "@/components/ui/slider"
 export function SliderMultiple() {
   return (
     <Slider
+      aria-label="Amount"
       defaultValue={[10, 20, 70]}
       max={100}
       step={10}

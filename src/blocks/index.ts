@@ -119,6 +119,16 @@ export const blocks: Block[] = [
     own: true,
   }),
   block({
+    name: "agent-approvals",
+    title: "Agent approvals",
+    description: "The queue of calls agents won't make on their own: who asked, how risky it is, the exact call, approve or deny",
+    category: "Agents",
+    own: true,
+    featured: true,
+    states: ["ready", "loading", "empty", "error"],
+    height: 640,
+  }),
+  block({
     name: "dashboard-01",
     title: "Dashboard",
     description: "A dashboard with sidebar, charts and data table",

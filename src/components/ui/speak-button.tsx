@@ -3,12 +3,15 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
+const never = () => () => {}
+
 /**
  * Text to speech with the browser's own voices (Web Speech API). Returns what is needed to build
  * any control around it; `SpeakButton` is the ready-made one.
  */
 export function useSpeech({ rate = 1, pitch = 1, lang }: { rate?: number; pitch?: number; lang?: string } = {}) {
-  const supported = typeof window !== "undefined" && "speechSynthesis" in window
+  // "No" on the server and for the first draw, so the page matches the HTML it came with.
+  const supported = React.useSyncExternalStore(never, () => "speechSynthesis" in window, () => false)
   const [speaking, setSpeaking] = React.useState(false)
   const [voices, setVoices] = React.useState<SpeechSynthesisVoice[]>([])
 

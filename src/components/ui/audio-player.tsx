@@ -135,7 +135,7 @@ function AudioPlayer({
         onClick={toggle}
         disabled={failed}
         aria-label={playing ? "Pause" : "Play"}
-        className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-foreground text-background transition-transform duration-150 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4 [&_svg]:fill-current"
+        className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-foreground text-background transition-[scale] duration-150 outline-none hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4 [&_svg]:fill-current"
       >
         {/* Both are always there; one turns into the other. */}
         <PlayIcon className={cn("col-start-1 row-start-1 translate-x-px transition-[opacity,scale] duration-200 ease-out", playing && "scale-50 opacity-0")} />

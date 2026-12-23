@@ -12,6 +12,7 @@ function Slider({
   min = 0,
   max = 100,
   showValue = false,
+  "aria-label": label,
   ...props
 }: SliderPrimitive.Root.Props & { showValue?: boolean }) {
   const _values = Array.isArray(value)
@@ -43,6 +44,8 @@ function Slider({
         </SliderPrimitive.Track>
         {Array.from({ length: _values.length }, (_, index) => (
           <SliderPrimitive.Thumb
+            // The name belongs on what takes focus; with two thumbs, each says which it is.
+            getAriaLabel={label ? () => (_values.length > 1 ? `${label}, ${index + 1} of ${_values.length}` : label) : undefined}
             data-slot="slider-thumb"
             key={index}
             className="group/thumb relative block size-3 shrink-0 rounded-full border border-ring bg-white ring-ring/50 transition-[color,box-shadow,scale] duration-150 ease-out select-none data-dragging:scale-125 after:absolute after:-inset-2 hover:ring-3 focus-visible:ring-3 focus-visible:outline-hidden active:ring-3 disabled:pointer-events-none disabled:opacity-50"

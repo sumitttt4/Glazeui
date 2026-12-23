@@ -23,7 +23,7 @@
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* ---- Normal, light: porcelain, ink and cobalt ----------------------------------------- */
+/* ---- Normal, light: plain grey, ink and cobalt ----------------------------------------- */
 :root, [data-material="solid"] {
   /* The hue materials tint their glass with: cobalt. */
   --study-hue: 264;
@@ -32,23 +32,23 @@
   --radius: 0.875rem;
   --radius-control: 0.625rem;
 
-  --background: #f3f5f7;
-  --foreground: #15171c;
-  --panel: #eef1f4;
+  --background: #f5f5f5;
+  --foreground: #171717;
+  --panel: #f0f0f0;
   --card: #ffffff;
   --card-foreground: var(--foreground);
   --popover: #ffffff;
   --popover-foreground: var(--foreground);
   --primary: #2445e6;
   --primary-foreground: #ffffff;
-  --secondary: #e9edf2;
-  --secondary-foreground: #15171c;
-  --muted: #eceff3;
-  --muted-foreground: #5b6270;
-  --accent: #eceff4;
-  --accent-foreground: #15171c;
-  --border: #dfe3e9;
-  --input: #cfd5de;
+  --secondary: #e3e3e3;
+  --secondary-foreground: #171717;
+  --muted: #eeeeee;
+  --muted-foreground: #5e5e5e;
+  --accent: #ededed;
+  --accent-foreground: #171717;
+  --border: #e2e2e2;
+  --input: #d1d1d1;
   --ring: #2445e6;
   --destructive: #b42318;
   --study-error: #fdf0ee;
@@ -68,7 +68,7 @@
   --chart-4: #e3a93b;
   --chart-5: #c2410c;
 
-  --sidebar: #eef1f4;
+  --sidebar: #f0f0f0;
   --sidebar-foreground: var(--foreground);
   --sidebar-accent: var(--accent);
   --sidebar-accent-foreground: var(--accent-foreground);
@@ -89,13 +89,13 @@
   --glass-control-rim: transparent;
   --glass-state-rim: transparent;
   --glass-edge: var(--border);
-  --glass-shade: #15171c1f;
-  --glass-contact: #15171c0d;
-  --glass-lift: #15171c14;
+  --glass-shade: #1717171f;
+  --glass-contact: #1717170d;
+  --glass-lift: #17171714;
   --popover-edge: var(--border);
   --popover-under: transparent;
   --primary-solid: 100%;
-  --primary-rim: #ffffff2e;
+  --primary-rim: transparent;
   --primary-under: transparent;
   --primary-inner: transparent;
   --primary-edge: transparent;
@@ -113,8 +113,8 @@
   /* Material switches (see materials.css). */
   --surface-solid: 100%;
   --mat-outline-bg: var(--card);
-  --mat-pane: 0 0 0 1px var(--border), 0 1px 2px #15171c0a;
-  --mat-popover: 0 0 0 1px #15171c14, 0 16px 36px -12px #15171c2e, 0 4px 10px -4px #15171c12;
+  --mat-pane: 0 0 0 1px var(--border), 0 1px 2px #1717170a;
+  --mat-popover: 0 0 0 1px #17171714, 0 16px 36px -12px #1717172e, 0 4px 10px -4px #17171712;
   color-scheme: light;
   background: var(--background);
 }
@@ -210,7 +210,7 @@
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 
 /* ---- Buttons --------------------------------------------------------------------------
-   Primary is cobalt with a soft inner highlight. Secondary and outline stay neutral unless the
+   Primary is flat cobalt; only the glass finishes give it a line of light. Secondary and outline stay neutral unless the
    button itself carries a tone. Press feedback is a 0.97 scale on a strong ease-out; colour
    changes on hover only where there is a real pointer. */
 :root [data-slot="button"] {
@@ -225,7 +225,7 @@
   backdrop-filter: var(--glass-blur-control);
   color: var(--primary-foreground);
   border: 1px solid color-mix(in oklab, var(--primary), black 14%);
-  box-shadow: inset 0 1px 0 var(--primary-rim), 0 1px 2px #0000001f, 0 3px 8px -3px color-mix(in oklab, var(--primary) 50%, transparent);
+  box-shadow: inset 0 1px 0 var(--primary-rim);
 }
 :root [data-slot="button"][data-variant="secondary"] {
   -webkit-backdrop-filter: var(--glass-blur-control);
@@ -260,12 +260,13 @@
    Unset, they fall back to the neutral greys below. Brand colour comes from --primary and tones. */
 [data-pro] {
   --background: var(--pro-background, #ffffff);
-  --card: var(--pro-card, oklch(0.985 0.002 248));
-  --muted: var(--pro-muted, oklch(0.967 0.003 264));
-  --secondary: var(--pro-muted, oklch(0.967 0.003 264));
-  --accent: var(--pro-hover, oklch(0.945 0.004 264));
-  --border: var(--pro-border, oklch(0.928 0.006 264));
-  --input: var(--pro-input, oklch(0.885 0.008 262));
+  --card: var(--pro-card, #f7f7f7);
+  --muted: var(--pro-muted, #f1f1f1);
+  --secondary: var(--pro-muted, #f1f1f1);
+  --accent: var(--pro-hover, #ececec);
+  --border: var(--pro-border, #e5e5e5);
+  --input: var(--pro-input, #d6d6d6);
+  --ring: var(--pro-ring, var(--foreground));
 }
 .dark [data-pro], [data-pro].dark {
   --background: var(--pro-background, #090909);
@@ -276,7 +277,7 @@
   --border: var(--pro-border, #212121);
   --input: var(--pro-input, #2b2b2b);
 }
-[data-pro] .bg-card { box-shadow: none; }
+[data-pro] .bg-card { box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 [data-pro] .rounded-2xl { border-radius: 1.5rem; }
 [data-pro] .rounded-xl { border-radius: 1rem; }
 [data-pro] [data-slot="button"] { border-radius: 9999px; font-weight: 550; letter-spacing: 0.005em; }
@@ -400,6 +401,29 @@ html.dark[data-accent], html.dark[data-accent] [data-tone]:not([data-semantic]) 
 
 /* Dense list rows (file trees): focus shows as the row's own fill, never a ring drawn outside it. */
 :root button.tree-row:focus-visible { outline: none; }
+
+/* ---- Before the press ------------------------------------------------------
+
+   Everything that can be pressed or typed into says so when the pointer reaches it: a field's edge
+   darkens, a choice lifts a step. Only for a real pointer, as a finger leaves its hover behind. */
+@media (hover: hover) {
+  :root :is([data-slot="input"],[data-slot="textarea"],[data-slot="select-trigger"],[data-slot="native-select"],[data-slot="questionnaire-input"],[data-slot="sidebar-input"]):hover:not(:focus-visible,:disabled,[data-disabled],[aria-invalid="true"]),
+  :root :is([data-slot="input-group"],[data-slot="combobox-chips"]):hover:not(:focus-within,:has(:disabled,[aria-invalid="true"])),
+  :root .cn-input-otp:hover:not(:focus-within,:has(:disabled)) [data-slot="input-otp-slot"]:not([aria-invalid="true"]),
+  :root :is([data-slot="checkbox"],[data-slot="radio-group-item"]):hover:not([data-checked],[data-indeterminate],[data-disabled],[aria-invalid="true"]),
+  :root label:hover :is([data-slot="checkbox"],[data-slot="radio-group-item"]):not([data-checked],[data-indeterminate],[data-disabled],[aria-invalid="true"]),
+  :root [data-slot="option-card"]:hover:not([data-checked],[data-disabled]) {
+    border-color: color-mix(in oklab, var(--foreground) 38%, var(--input));
+  }
+  :root :is([data-slot="toggle"].border-input,[data-slot="toggle-group-item"][data-variant="outline"]):hover:not([data-pressed],[aria-pressed="true"]),
+  :root button.glass-chosen:hover,
+  :root :is(a,button)[data-slot="item"]:hover {
+    background-color: color-mix(in oklab, var(--foreground) 9%, var(--card));
+  }
+  :root [data-slot="composer"]:hover:not(:focus-within) { border-color: color-mix(in oklab, var(--foreground) 30%, var(--border)); }
+  :root [data-slot="palette-picker"] button:not(.palette-reset):hover { z-index: 1; position: relative; scale: 1.12; }
+}
+:root [data-slot="palette-picker"] input[type="color"]:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
 
 /* ---- Square corners -------------------------------------------------------------------
    data-corners="square" on <html>, on a section, or on one button. What is a circle stays one: dots,

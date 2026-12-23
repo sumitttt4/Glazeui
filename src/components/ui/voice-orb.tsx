@@ -21,6 +21,7 @@ const css = `
 [data-slot=voice-orb] .vo-shine{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,#ffffffd0,#ffffff00 38%),radial-gradient(circle at 70% 85%,#ffffff40,#fff0 40%)}
 [data-slot=voice-orb][data-state=idle] .vo-body{animation:vo-breathe 4s ease-in-out infinite}
 [data-slot=voice-orb][data-state=idle] .vo-swirl{animation-duration:16s}
+[data-slot=voice-orb][data-state=idle][data-small] *{animation:none}
 [data-slot=voice-orb][data-state=thinking] .vo-swirl{animation-duration:1.6s}
 [data-slot=voice-orb][data-state=thinking] .vo-body{animation:vo-think 1.4s ease-in-out infinite}
 [data-slot=voice-orb][data-state=speaking] .vo-glow{opacity:.85}
@@ -39,6 +40,8 @@ export function VoiceOrb({ state = "idle", level = 0, size = 120, className, sty
     <div
       data-slot="voice-orb"
       data-state={state}
+      // Beside a message nobody sees an idle orb breathe, and a long chat has one for every answer.
+      data-small={size < 40 ? "" : undefined}
       role="img"
       aria-label={`Voice assistant ${state}`}
       className={cn("shrink-0", className)}

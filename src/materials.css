@@ -410,3 +410,6 @@ html[data-material="aurora"] body::before,
     opacity: 0.25;
   }
 }
+
+/* Only glass catches light on the edge of something destructive. */
+:is([data-material="glass"], [data-material="frost"], [data-material="aurora"]) { --danger-rim: 30%; }

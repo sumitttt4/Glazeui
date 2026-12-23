@@ -116,7 +116,7 @@ function TagInput({
           event.preventDefault()
           input.current?.focus()
         }}
-        className="flex min-h-9 w-full cursor-text flex-wrap items-center gap-1 rounded-md border border-input bg-transparent p-1 text-sm transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 dark:bg-input/30"
+        className="flex min-h-9 w-full cursor-text flex-wrap items-center gap-1 rounded-md border border-input bg-transparent p-1 text-sm transition-colors not-focus-within:hover:border-foreground/35 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 dark:bg-input/30"
       >
         {tags.map((tag, i) => (
           <span

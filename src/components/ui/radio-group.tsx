@@ -12,6 +12,7 @@ function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
   )
 }
 
+/** Under the pointer an empty one shows a faint dot: where the choice would go. */
 function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
   return (
     <RadioPrimitive.Root
@@ -22,6 +23,7 @@ function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
       )}
       {...props}
     >
+      <span aria-hidden className="absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 scale-50 rounded-full bg-foreground opacity-0 transition-[opacity,scale] duration-150 group-data-checked/radio-group-item:hidden group-data-disabled/radio-group-item:hidden group-hover/radio-group-item:scale-100 group-hover/radio-group-item:opacity-30 [@media(hover:hover)]:in-[label:hover]:scale-100 [@media(hover:hover)]:in-[label:hover]:opacity-30" />
       <RadioPrimitive.Indicator
         data-slot="radio-group-indicator"
         className="group/dot flex size-4 items-center justify-center transition-opacity duration-100 data-ending-style:opacity-0"

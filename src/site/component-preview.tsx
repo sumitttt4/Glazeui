@@ -75,7 +75,7 @@ export function ComponentPreview({
         <div
           data-align={align}
           className={cn(
-            "preview relative flex h-72 w-full justify-center p-10 data-[align=center]:items-center data-[align=end]:items-end data-[align=start]:items-start",
+            "preview relative flex min-h-72 w-full justify-center p-10 max-sm:px-5 data-[align=center]:items-center data-[align=end]:items-end data-[align=start]:items-start",
             className
           )}
         >

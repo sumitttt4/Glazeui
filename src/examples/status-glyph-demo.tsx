@@ -12,7 +12,7 @@ export default function StatusGlyphDemo() {
   return (
     <div className="flex flex-col items-center gap-10">
       <StatusGlyph activity={activity} className="size-20 text-foreground/90" />
-      <div className="flex gap-0.5">
+      <div className="flex flex-wrap justify-center gap-0.5">
         {ACTIVITIES.map((value) => (
           <button
             key={value}

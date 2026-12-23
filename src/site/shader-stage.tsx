@@ -19,7 +19,7 @@ type Palette = "hero" | Material
 const PALETTES: Record<"light" | "dark", Record<Palette, string[]>> = {
   light: {
     hero: ["#2445e6", "#8fd3bf", "#eef1f6", "#a9b8ff"],
-    solid: ["#dfe5ee", "#eef1f6", "#c9d3e6", "#f3f5f7"],
+    solid: ["#e4e4e4", "#efefef", "#d2d2d2", "#f5f5f5"],
     glass: ["#24348f", "#7c88a6", "#d5dbe7", "#6f84ff"],
     frost: ["#2445e6", "#9fd8c6", "#f3f5f7", "#b8c4ff"],
     aurora: ["#2445e6", "#76cfb4", "#c4b8ff", "#eef1f6"],

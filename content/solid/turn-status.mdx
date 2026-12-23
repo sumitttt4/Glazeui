@@ -49,6 +49,12 @@ Until the model has sent anything there is no step to name and nothing to count,
 
 <ComponentPreview name="turn-status-waiting" />
 
+## When it fails
+
+Pass an `error` and the clock stops, the line says what went wrong, and `onRetry` offers another go.
+
+<ComponentPreview name="turn-status-error" />
+
 ## API Reference
 
 | Prop | Type | Default |
@@ -58,4 +64,6 @@ Until the model has sent anything there is no step to name and nothing to count,
 | `since` | `number` | - |
 | `tokens` | `number` | `0` |
 | `trailing` | `ReactNode` | - |
+| `error` | `string` | - |
+| `onRetry` | `() => void` | - |
 | `children` | `ReactNode` | - |

@@ -3,7 +3,7 @@
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 import { cn } from "cn"
 
-/** The knob widens under the press, so you feel it before it moves. */
+/** The knob leans the way it would go under the pointer, and widens under the press. */
 function Switch({
   className,
   size = "default",
@@ -23,7 +23,7 @@ function Switch({
     >
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
-        className="pointer-events-none block rounded-full bg-background ring-0 transition-[translate,width,background-color] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-[size=default]/switch:h-4 group-data-[size=default]/switch:w-4 group-data-[size=sm]/switch:h-3 group-data-[size=sm]/switch:w-3 group-data-[size=default]/switch:group-active/switch:not-data-disabled:w-5 group-data-[size=sm]/switch:group-active/switch:not-data-disabled:w-[15px] group-data-[size=default]/switch:group-active/switch:data-checked:not-data-disabled:translate-x-[10px] group-data-[size=sm]/switch:group-active/switch:data-checked:not-data-disabled:translate-x-[7px] group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] dark:data-checked:bg-primary-foreground group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground"
+        className="pointer-events-none block rounded-full bg-background ring-0 transition-[translate,transform,width,background-color] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-[size=default]/switch:h-4 group-data-[size=default]/switch:w-4 group-data-[size=sm]/switch:h-3 group-data-[size=sm]/switch:w-3 group-data-[size=default]/switch:group-active/switch:not-data-disabled:w-5 group-data-[size=sm]/switch:group-active/switch:not-data-disabled:w-[15px] group-data-[size=default]/switch:group-active/switch:data-checked:not-data-disabled:translate-x-[10px] group-data-[size=sm]/switch:group-active/switch:data-checked:not-data-disabled:translate-x-[7px] group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] dark:data-checked:bg-primary-foreground group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground data-checked:not-data-disabled:group-hover/switch:[transform:translateX(-2px)] data-unchecked:not-data-disabled:group-hover/switch:[transform:translateX(2px)] data-checked:not-data-disabled:[@media(hover:hover)]:in-[label:hover]:[transform:translateX(-2px)] data-unchecked:not-data-disabled:[@media(hover:hover)]:in-[label:hover]:[transform:translateX(2px)] group-active/switch:[transform:none]!"
       />
     </SwitchPrimitive.Root>
   )

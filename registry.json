@@ -767,6 +767,22 @@
       ]
     },
     {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline Edit",
+      "description": "Text you edit where it stands. Click the words, type, press Enter.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/inline-edit.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
@@ -1134,6 +1150,24 @@
       "files": [
         {
           "path": "src/components/ui/panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Password Field",
+      "description": "A password with one line under it that always says the next thing it needs.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sumitttt4/glazeui/input-group#main"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/password-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1791,6 +1825,24 @@
       ]
     },
     {
+      "name": "undo-button",
+      "type": "registry:ui",
+      "title": "Undo Button",
+      "description": "Acts at once, then gives a few seconds to take it back in the same place. No \"Are you sure?\".",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sumitttt4/glazeui/button#main"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/undo-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "voice-input",
       "type": "registry:ui",
       "title": "voice input",
@@ -1819,6 +1871,28 @@
         {
           "path": "src/components/ui/voice-orb.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-approvals",
+      "type": "registry:block",
+      "title": "Agent approvals",
+      "description": "The queue of calls agents won't make on their own: who asked, how risky it is, the exact call, approve or deny",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "sumitttt4/glazeui/button#main",
+        "sumitttt4/glazeui/empty#main",
+        "sumitttt4/glazeui/skeleton#main",
+        "sumitttt4/glazeui/status-callout#main"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/agent-approvals.tsx",
+          "type": "registry:component"
         }
       ]
     },

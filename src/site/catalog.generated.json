@@ -70,7 +70,9 @@
     "title": "Animated Number",
     "description": "A number that rolls digit by digit to its new value, for prices, totals and counters.",
     "origin": "Glaze",
-    "examples": [],
+    "examples": [
+      "animated-number-demo"
+    ],
     "hasDocs": false,
     "category": "Components"
   },
@@ -639,6 +641,18 @@
     "category": "Components"
   },
   {
+    "slug": "inline-edit",
+    "title": "Inline Edit",
+    "description": "Text you edit where it stands. Click the words, type, press Enter.",
+    "origin": "Glaze",
+    "examples": [
+      "inline-edit-demo",
+      "inline-edit-saving"
+    ],
+    "hasDocs": true,
+    "category": "Components"
+  },
+  {
     "slug": "input",
     "title": "Input",
     "description": "A text field for forms.",
@@ -982,6 +996,19 @@
     "origin": "Solid Glass",
     "examples": [
       "panel-demo"
+    ],
+    "hasDocs": true,
+    "category": "Components"
+  },
+  {
+    "slug": "password-field",
+    "title": "Password Field",
+    "description": "A password with one line under it that always says the next thing it needs.",
+    "origin": "Glaze",
+    "examples": [
+      "password-field-demo",
+      "password-field-rules",
+      "password-field-sign-in"
     ],
     "hasDocs": true,
     "category": "Components"
@@ -1512,10 +1539,23 @@
     "examples": [
       "turn-status-demo",
       "turn-status-steps",
-      "turn-status-waiting"
+      "turn-status-waiting",
+      "turn-status-error"
     ],
     "hasDocs": true,
     "category": "AI & Voice"
+  },
+  {
+    "slug": "undo-button",
+    "title": "Undo Button",
+    "description": "Acts at once, then gives a few seconds to take it back in the same place. No \"Are you sure?\".",
+    "origin": "Glaze",
+    "examples": [
+      "undo-button-demo",
+      "undo-button-delete"
+    ],
+    "hasDocs": true,
+    "category": "Components"
   },
   {
     "slug": "voice-input",

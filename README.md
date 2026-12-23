@@ -1,6 +1,6 @@
 # Glaze
 
-**The optical material system for React.** · [glazeui.xyz](https://glazeui.xyz) · [Glaze Pro](https://glazeui.xyz/pro)
+**React components with a real finish.** · [glazeui.xyz](https://glazeui.xyz) · [Glaze Pro](https://glazeui.xyz/pro)
 
 Glaze UI is a free React component library: interface components, AI and voice components, and animated icons, designed together and each available in four finishes. Copy a component, install it with one command, or hand it to your coding agent over MCP. The core is free and Apache 2.0 licensed, forever; [Glaze Pro](https://glazeui.xyz/pro) adds production blocks and starter apps on top. **Alpha.**
 

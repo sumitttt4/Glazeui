@@ -77,7 +77,12 @@ export function useSimulatedLevels(active: boolean, bands = 24) {
     }
     let frame = 0
     const begin = performance.now()
+    let last = -Infinity
     const tick = (now: number) => {
+      frame = requestAnimationFrame(tick)
+      // Thirty times a second looks the same, and leaves a slow phone time for the rest of the page.
+      if (now - last < 32) return
+      last = now
       const t = (now - begin) / 1000
       // A syllable envelope over a slowly moving spectrum.
       const syllable = 0.55 + Math.sin(t * 7.3) * 0.27 + Math.sin(t * 3.1 + 1) * 0.18
@@ -87,7 +92,6 @@ export function useSimulatedLevels(active: boolean, bands = 24) {
           return Math.min(1, shape * syllable * (0.8 + 0.3 * Math.sin(t * 11 + i * 2.4)))
         })
       )
-      frame = requestAnimationFrame(tick)
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)

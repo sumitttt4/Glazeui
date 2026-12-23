@@ -533,7 +533,7 @@
 }
 [data-slot="badge"][data-variant="destructive"] {
   box-shadow:
-    inset 0 1px 0 color-mix(in oklch, var(--destructive) 28%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--destructive) var(--danger-rim, 0%), transparent),
     inset 0 0 0 1px color-mix(in oklch, var(--destructive) 16%, transparent);
 }
 
@@ -673,7 +673,7 @@
 :is([data-slot="button"], .group\/button):is([data-variant="destructive"], .bg-destructive\/10) {
   background-clip: padding-box;
   box-shadow:
-    inset 0 1px 0 color-mix(in oklch, var(--destructive) 30%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--destructive) var(--danger-rim, 0%), transparent),
     var(--tw-ring-shadow, 0 0 #0000);
 }
 :is([data-slot="button"], .group\/button):is([data-variant="destructive"], .bg-destructive\/10):not(:focus-visible) {
@@ -681,7 +681,7 @@
 }
 [data-slot="bubble"][data-variant="destructive"] > [data-slot="bubble-content"] {
   box-shadow:
-    inset 0 1px 0 color-mix(in oklch, var(--destructive) 30%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--destructive) var(--danger-rim, 0%), transparent),
     inset 0 0 0 1px color-mix(in oklch, var(--destructive) 16%, transparent),
     var(--tw-ring-shadow, 0 0 #0000);
 }

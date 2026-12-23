@@ -1,0 +1,47 @@
+---
+title: Undo Button
+description: Acts at once, then gives a few seconds to take it back in the same place. No "Are you sure?".
+---
+
+<ComponentPreview name="undo-button-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/undo-button.json
+```
+
+```bash
+npm install lucide-react
+```
+
+<ComponentSource name="undo-button" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { UndoButton } from "@/components/ui/undo-button"
+```
+
+```tsx
+<UndoButton
+  done="Archived"
+  onAct={() => hide(item)}
+  onUndo={() => show(item)}
+  onCommit={() => api.archive(item)}
+>
+  Archive
+</UndoButton>
+```
+
+Change the screen in `onAct` and put it back in `onUndo`. Do what can't be reversed in `onCommit`, which runs once the time is up, or when the button leaves the page before that.
+
+## More time
+
+Give a bigger decision longer with `seconds`. The clock waits while the tab is out of sight.
+
+<ComponentPreview name="undo-button-delete" />

@@ -100,6 +100,8 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/file-upload.json
 - hover-card: For sighted users to preview content available behind a link.
   npx shadcn@latest add https://glazeui.xyz/r/hover-card.json
+- inline-edit: Text you edit where it stands. Click the words, type, press Enter.
+  npx shadcn@latest add https://glazeui.xyz/r/inline-edit.json
 - input: A text field for forms.
   npx shadcn@latest add https://glazeui.xyz/r/input.json
 - input-group: Add addons, buttons, and helper content to inputs.
@@ -142,6 +144,8 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/palette-picker.json
 - panel: A titled container for laying out the sections of a page.
   npx shadcn@latest add https://glazeui.xyz/r/panel.json
+- password-field: A password with one line under it that always says the next thing it needs.
+  npx shadcn@latest add https://glazeui.xyz/r/password-field.json
 - popover: Displays rich content in a portal, triggered by a button.
   npx shadcn@latest add https://glazeui.xyz/r/popover.json
 - progress: Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.
@@ -218,6 +222,8 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/tree-view.json
 - turn-status: The status line under a running reply: what it is doing, for how long and how much it has written.
   npx shadcn@latest add https://glazeui.xyz/r/turn-status.json
+- undo-button: Acts at once, then gives a few seconds to take it back in the same place. No "Are you sure?".
+  npx shadcn@latest add https://glazeui.xyz/r/undo-button.json
 - voice-input: Press to talk: a microphone button with a live waveform, timer and transcript that hands back text.
   npx shadcn@latest add https://glazeui.xyz/r/voice-input.json
 - voice-orb: A living orb for a voice assistant: it breathes when idle, swells with a voice and swirls while thinking.
@@ -225,5 +231,7 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
 
 ## Blocks
 
+- agent-approvals: The queue of calls agents won't make on their own: who asked, how risky it is, the exact call, approve or deny
+  npx shadcn@latest add https://glazeui.xyz/r/agent-approvals.json
 - agent-workspace: A workspace where an agent works: sessions, the thread, files and background tasks
   npx shadcn@latest add https://glazeui.xyz/r/agent-workspace.json

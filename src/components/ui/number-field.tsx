@@ -47,7 +47,7 @@ function NumberField({
         ref={box}
         onKeyDownCapture={lean}
         data-slot="input-group"
-        className="flex h-9 w-full items-center overflow-hidden rounded-md border border-input bg-transparent transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 data-disabled:opacity-50 dark:bg-input/30"
+        className="flex h-9 w-full items-center overflow-hidden rounded-md border border-input bg-transparent transition-colors not-focus-within:hover:border-foreground/35 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 data-disabled:opacity-50 dark:bg-input/30"
       >
         <Primitive.Decrement data-step="down" aria-label="Decrease" className={button}>
           <MinusIcon />

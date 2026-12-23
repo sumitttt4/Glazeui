@@ -135,7 +135,7 @@ function Calendar({
           defaultClassNames.dropdowns
         ),
         dropdown_root: cn(
-          "relative rounded-(--cell-radius)",
+          "relative rounded-(--cell-radius) hover:[&_svg]:text-foreground!",
           defaultClassNames.dropdown_root
         ),
         dropdown: cn(

@@ -1,0 +1,43 @@
+---
+title: Inline Edit
+description: Text you edit where it stands. Click the words, type, press Enter.
+---
+
+<ComponentPreview name="inline-edit-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/inline-edit.json
+```
+
+```bash
+npm install lucide-react
+```
+
+<ComponentSource name="inline-edit" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { InlineEdit } from "@/components/ui/inline-edit"
+```
+
+```tsx
+<InlineEdit label="Title" value={name} onSave={setName} className="text-xl font-semibold" />
+```
+
+## Keyboard
+
+- Enter saves, and so does leaving the field.
+- Escape puts back what was there.
+
+## Saving to a server
+
+Give back a promise from `onSave` and it waits. If the promise fails, what was typed stays, with the reason under it. Rename this folder to "studio" to see it.
+
+<ComponentPreview name="inline-edit-saving" />

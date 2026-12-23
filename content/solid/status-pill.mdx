@@ -1,0 +1,56 @@
+---
+title: Status Pill
+description: How one thing is going, in one pill that changes in place. Grey while all is well, and coloured when you are needed.
+---
+
+<ComponentPreview name="status-pill-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/status-pill.json
+```
+
+<ComponentSource name="status-pill" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { StatusPill } from "@/components/ui/status-pill"
+```
+
+```tsx
+<StatusPill status={checking ? "working" : "done"}>
+  {checking ? "Checking plan" : "Plan is safe"}
+</StatusPill>
+```
+
+Keep a word from one text to the next and it stays in view while the rest changes around it. That is what tells people it is still about the same thing.
+
+## States
+
+<ComponentPreview name="status-pill-states" />
+
+- `waiting`: its turn has not come.
+- `working`: the ring turns.
+- `done`: the ring closes and fills.
+- `attention`: someone should look.
+- `failed`: it ended and did not work.
+
+Only the last two colour the whole pill, so in a long list the ones that need you stand out.
+
+## In a list
+
+<ComponentPreview name="status-pill-run" />
+
+## Very short work
+
+A check that takes a moment would only flicker. `working` therefore stays for at least half a second. Change that with `hold`, or set it to `0`.
+
+## Accessibility
+
+The pill has `role="status"`, so a change is read out without moving the focus. The words say everything that the icon and the colour say. With reduced motion the text changes at once and the ring turns slowly.

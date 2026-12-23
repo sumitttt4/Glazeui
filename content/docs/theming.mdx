@@ -15,6 +15,18 @@ Import both after Tailwind, and keep `solid-glass.css` beside them.
 
 Glaze keeps shadcn/ui's variable names: `--background`, `--foreground`, `--card`, `--popover`, `--primary`, `--secondary`, `--muted`, `--accent`, `--border`, `--input` and `--ring`. Change a surface and its text together, in both `:root` and `.dark`.
 
+## Corners
+
+Rounded by default. For square ones, set `data-corners` on `<html>`, or on one part of the page:
+
+```html
+<html data-corners="square">
+```
+
+It works on a single piece too: `<Button data-corners="square">`. Dots, avatars, switches and radio buttons stay round. Menus and dialogs open outside the part they belong to, so they follow `<html>`.
+
+For something in between, set `--radius`. It is `0.875rem`, and the other sizes are worked out from it.
+
 ## Type
 
 Manrope throughout: regular for reading, medium for controls, semibold for headings. Swap `--font-sans` and `--font-heading` to change it.

@@ -21,6 +21,7 @@ import { GitHubButton, REPO_URL } from "@/site/github"
 import { agents, components, docs, urlOf } from "@/site/pages"
 import { useTheme } from "@/site/theme"
 import { useMaterial } from "@/site/material"
+import { useCorners, type Corners } from "@/site/corners"
 import { MATERIALS, type Material } from "@/components/ui/material-picker"
 import {
   DropdownMenu,
@@ -327,9 +328,10 @@ function Swatch({ material }: { material: Material }) {
   return <span aria-hidden className={cn("size-2.5 shrink-0 rounded-full ring-1 ring-black/10", SWATCH[material])} />
 }
 
-/** The site's finish, as a compact dropdown: the current one shown, all four a click away. */
+/** The site's finish and corners, as a compact dropdown: the current finish shown, the rest a click away. */
 function HeaderMaterial() {
   const { material, setMaterial } = useMaterial()
+  const { corners, setCorners } = useCorners()
   const current = MATERIALS.find((m) => m.value === material) ?? MATERIALS[0]
   return (
     <DropdownMenu>
@@ -344,6 +346,19 @@ function HeaderMaterial() {
         </svg>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="text-xs text-muted-foreground">Corners</DropdownMenuLabel>
+          <DropdownMenuRadioGroup value={corners} onValueChange={(value) => setCorners(value as Corners)}>
+            {(["round", "square"] as const).map((value) => (
+              <DropdownMenuRadioItem key={value} value={value} className="gap-2.5">
+                {/* One corner, drawn: the choice is easier to see than to read. */}
+                <svg aria-hidden viewBox="0 0 10 10" className="size-2.5 shrink-0 overflow-visible" fill="none" stroke="currentColor" strokeWidth="1.5"><path d={value === "round" ? "M0 10V6a6 6 0 0 1 6-6h4" : "M0 10V0h10"} /></svg>
+                {value === "round" ? "Rounded" : "Square"}
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
         <DropdownMenuGroup>
         <DropdownMenuLabel className="text-xs text-muted-foreground">Finish</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={material} onValueChange={(value) => setMaterial(value as Material)}>

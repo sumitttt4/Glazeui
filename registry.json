@@ -1477,6 +1477,22 @@
       ]
     },
     {
+      "name": "status-pill",
+      "type": "registry:ui",
+      "title": "Status Pill",
+      "description": "How one thing is going, in one pill that changes in place. Grey while all is well, and coloured when you are needed.",
+      "dependencies": [],
+      "registryDependencies": [
+        "sumitttt4/glazeui/text-morph#main"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/status-pill.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "streaming-text",
       "type": "registry:ui",
       "title": "streaming text",
@@ -1583,6 +1599,20 @@
       "files": [
         {
           "path": "src/components/ui/task-notice.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "text-morph",
+      "type": "registry:ui",
+      "title": "Text Morph",
+      "description": "Text that turns into the next text. The letters both share stay, and only the rest changes.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/text-morph.tsx",
           "type": "registry:ui"
         }
       ]

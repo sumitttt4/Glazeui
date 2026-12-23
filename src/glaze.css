@@ -400,3 +400,13 @@ html.dark[data-accent], html.dark[data-accent] [data-tone]:not([data-semantic]) 
 
 /* Dense list rows (file trees): focus shows as the row's own fill, never a ring drawn outside it. */
 :root button.tree-row:focus-visible { outline: none; }
+
+/* ---- Square corners -------------------------------------------------------------------
+   data-corners="square" on <html>, on a section, or on one button. What is a circle stays one: dots,
+   faces, switches, radios, spinners. Those have one size for both sides (size-* or aspect-square); a fully round shape
+   with room for words, or longer than it is high, is a button, a tag or a bar, and goes square with
+   the rest. Last here, so nothing above undoes it. */
+[data-corners="square"], [data-corners="square"] [data-material] { --radius: 0px; --radius-control: 0px; }
+[data-corners="square"][data-corners],
+[data-corners="square"] :not(.rounded-full,[data-slot="voice-orb"],[data-slot="voice-orb"] *),
+[data-corners="square"] .rounded-full:is(button:not([role="radio"]),a,[class*="px-"],[class*="pl-"],[class^="p-"],[class*=" p-"],:not([class*="size-"],[class*="inset-"],.aspect-square)):not([role="switch"],[role="switch"] *,[data-slot="switch-thumb"],[data-slot="slider-thumb"],[data-slot="avatar"],[data-slot="avatar"] *) { border-radius: 0; }

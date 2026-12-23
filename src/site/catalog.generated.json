@@ -222,6 +222,7 @@
       "button-icon",
       "button-with-icon",
       "button-rounded",
+      "button-square",
       "button-loading",
       "button-spinner",
       "button-group-demo",
@@ -1262,6 +1263,19 @@
     "category": "AI & Voice"
   },
   {
+    "slug": "status-pill",
+    "title": "Status Pill",
+    "description": "How one thing is going, in one pill that changes in place. Grey while all is well, and coloured when you are needed.",
+    "origin": "shadcn/ui",
+    "examples": [
+      "status-pill-demo",
+      "status-pill-states",
+      "status-pill-run"
+    ],
+    "hasDocs": true,
+    "category": "Components"
+  },
+  {
     "slug": "streaming-text",
     "title": "Streaming Text",
     "description": "An AI answer that arrives word by word, plus shimmering text for while the model is working.",
@@ -1351,6 +1365,18 @@
     ],
     "hasDocs": true,
     "category": "AI & Voice"
+  },
+  {
+    "slug": "text-morph",
+    "title": "Text Morph",
+    "description": "Text that turns into the next text. The letters both share stay, and only the rest changes.",
+    "origin": "shadcn/ui",
+    "examples": [
+      "text-morph-demo",
+      "text-morph-count"
+    ],
+    "hasDocs": true,
+    "category": "Components"
   },
   {
     "slug": "textarea",

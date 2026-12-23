@@ -62,6 +62,8 @@ Set `data-material` on `<html>` for the whole app, or on any element for one par
 
 Glass, Frost and Aurora need something behind them to read as glass: add the `mat-stage` class to a parent to give it a soft lit backdrop. Keep long reading text on Normal or Glass, not Frost.
 
+Corners are rounded. For square ones, set `data-corners="square"` on `<html>`, on a section, or on one component. Do not add `rounded-none` everywhere.
+
 ## Rules
 
 - Do not edit `glaze.css`, `materials.css` or `solid-glass.css` to restyle one component. Pass `className`, or change the CSS variables (`--primary`, `--background` and so on) in `:root` and `.dark`.

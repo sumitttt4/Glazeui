@@ -180,6 +180,8 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/status-callout.json
 - status-glyph: Three animated dots that show an agent is working, and what it is doing.
   npx shadcn@latest add https://glazeui.xyz/r/status-glyph.json
+- status-pill: How one thing is going, in one pill that changes in place. Grey while all is well, and coloured when you are needed.
+  npx shadcn@latest add https://glazeui.xyz/r/status-pill.json
 - streaming-text: An AI answer that arrives word by word, plus shimmering text for while the model is working.
   npx shadcn@latest add https://glazeui.xyz/r/streaming-text.json
 - switch: A control that allows the user to toggle between checked and not checked.
@@ -194,6 +196,8 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/tag-input.json
 - task-notice: A notice that a background task has finished: a status dot and a line saying what it was.
   npx shadcn@latest add https://glazeui.xyz/r/task-notice.json
+- text-morph: Text that turns into the next text. The letters both share stay, and only the rest changes.
+  npx shadcn@latest add https://glazeui.xyz/r/text-morph.json
 - textarea: Displays a form textarea or a component that looks like a textarea.
   npx shadcn@latest add https://glazeui.xyz/r/textarea.json
 - toast: A succinct message that is displayed temporarily.

@@ -12,6 +12,7 @@ Glaze UI is a free React component library: interface components, AI and voice c
 - **AI and voice:** Chat Window, Model Picker, Prompt Suggestions, Token Counter, Voice Orb, Live Transcript (in-browser speech to text), Voice Input, Audio Waveform, Streaming Text and Speak Button (text to speech), plus agent UI such as Composer, Reasoning and Tool Steps.
 - **Animated icons:** 65 icons built on [Hugeicons](https://github.com/hugeicons): a dashboard set of 26 (charts grow, filters slide, tiles pop in) and an everyday set of 39 (bells ring, bins open, two-state copy, menu, theme, mic and play). `AnimatedIcon` animates any Hugeicon with 18 presets.
 - **Blocks:** whole screens, such as dashboards, sign-in pages and an agent workspace.
+- **Rounded or square:** `data-corners="square"` on `<html>`, on a section, or on one button.
 - **Four finishes:** `data-material="solid" | "glass" | "frost" | "aurora"` on `<html>` or on any element.
 
 ## Install

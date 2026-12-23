@@ -1,0 +1,42 @@
+---
+title: Text Morph
+description: Text that turns into the next text. The letters both share stay, and only the rest changes.
+---
+
+<ComponentPreview name="text-morph-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/text-morph.json
+```
+
+<ComponentSource name="text-morph" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { TextMorph } from "@/components/ui/text-morph"
+```
+
+```tsx
+<Button onClick={next}>
+  <TextMorph>{last ? "Confirm" : "Continue"}</TextMorph>
+</Button>
+```
+
+Change the text and it moves. A word that is in both slides to its new place. Other words keep how they start or how they end. The width follows, so a button around it grows and shrinks smoothly.
+
+Use it where one thing becomes the next: a button's label, a status, a title. For numbers that go up and down, use [Animated Number](/docs/components/animated-number).
+
+## Counting
+
+<ComponentPreview name="text-morph-count" />
+
+## Accessibility
+
+At rest it is one ordinary piece of text, which can be selected and is read out as it is. If a change should be announced by itself, put it inside an element with `role="status"`. With reduced motion the text changes at once.

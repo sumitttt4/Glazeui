@@ -26,6 +26,10 @@
         var material = new URLSearchParams(location.search).get("material")
         try { material = material || localStorage.getItem("glaze:material") || localStorage.getItem("colorwork:material") } catch (e) {}
         document.documentElement.dataset.material = /^(solid|glass|frost|aurora)$/.test(material || "") ? material : "solid"
+        // ?corners=square, else the saved choice, else rounded.
+        var corners = new URLSearchParams(location.search).get("corners")
+        try { corners = corners || localStorage.getItem("glaze:corners") } catch (e) {}
+        if (corners === "square") document.documentElement.dataset.corners = corners
       })()
     </script>
   </head>

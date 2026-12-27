@@ -27,16 +27,17 @@ if (typeof window !== "undefined")
   }, true)
 
 /**
- * A file of the site, for when it does not arrive. A dropped connection gets two more tries. After that
+ * A file of the site, for when it does not arrive. A dropped connection gets two more tries, and a part of
+ * a page goes on trying for a while: in the first minute of a release some servers do not have its files yet. After that
  * a part of the page is simply missing: it never loads the page again under someone who is reading it.
  * `page` is for a page that was just asked for, where loading it afresh is what a link does anyway.
  */
 export async function arrive<T>(load: () => Promise<T>, page = false): Promise<T> {
-  for (const pause of [400, 1500]) {
+  for (const pause of page ? [400, 1500] : [400, 1500, 4000, 8000, 15_000]) {
     try {
       return await load()
     } catch (error) {
-      if (typeof window === "undefined") throw error
+      if (typeof window === "undefined" || (pause > 1500 && !navigator.onLine)) throw error
       await wait(pause)
     }
   }

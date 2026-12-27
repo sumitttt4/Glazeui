@@ -56,7 +56,7 @@ export function BlockTile({ block, className }: { block: Block; className?: stri
       <div className="border-border border-t px-4 py-3">
         <p className="flex items-center gap-2">
           <Link to={`/blocks/${block.name}`} className="min-w-0 flex-1 truncate text-sm font-medium outline-none after:absolute after:inset-0 after:rounded-[18px] focus-visible:after:ring-2 focus-visible:after:ring-ring">{block.title}</Link>
-          {NEW_BLOCKS.has(block.name) && <span className="bg-primary/10 text-primary shrink-0 rounded px-1.5 py-px text-[11px] font-medium">New</span>}
+          {NEW_BLOCKS.has(block.name) && <span className="bg-primary/10 text-primary dark:text-[color-mix(in_oklab,var(--primary)_72%,white)] shrink-0 rounded px-1.5 py-px text-[11px] font-medium">New</span>}
         </p>
         <p className="text-muted-foreground mt-0.5 line-clamp-1 text-[13px]">{block.description}</p>
       </div>

@@ -20,7 +20,7 @@ const frameworks = [
 export function ComboboxDisabled() {
   return (
     <Combobox items={frameworks}>
-      <ComboboxInput placeholder="Select a framework" disabled />
+      <ComboboxInput aria-label="Framework" placeholder="Select a framework" disabled />
       <ComboboxContent>
         <ComboboxEmpty>No items found.</ComboboxEmpty>
         <ComboboxList>

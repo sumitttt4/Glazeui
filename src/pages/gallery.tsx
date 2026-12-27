@@ -90,7 +90,7 @@ function Tile({ entry, docs }: { entry: Entry; docs?: boolean }) {
       >
         {entry.title}
       </Link>
-      {NEW_COMPONENTS.has(entry.slug) && <span className="bg-background text-primary ring-border pointer-events-none absolute top-3 right-3 rounded-full px-2 py-0.5 text-[11px] font-medium ring-1">New</span>}
+      {NEW_COMPONENTS.has(entry.slug) && <span className="bg-background text-primary dark:text-[color-mix(in_oklab,var(--primary)_72%,white)] ring-border pointer-events-none absolute top-3 right-3 rounded-full px-2 py-0.5 text-[11px] font-medium ring-1">New</span>}
     </li>
   )
 }

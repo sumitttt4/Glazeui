@@ -52,7 +52,7 @@ const timezones = [
 export function ComboboxWithGroupsAndSeparator() {
   return (
     <Combobox items={timezones}>
-      <ComboboxInput placeholder="Select a timezone" />
+      <ComboboxInput aria-label="Timezone" placeholder="Select a timezone" />
       <ComboboxContent>
         <ComboboxEmpty>No timezones found.</ComboboxEmpty>
         <ComboboxList>

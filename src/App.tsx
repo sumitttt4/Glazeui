@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/sonner"
 import { Toaster as ToastToaster } from "@/components/ui/toast"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import Library from "@/pages/library"
+import { NotFound } from "@/pages/not-found"
 import { SiteFooter } from "@/site/site-footer"
 import { ACCENT_KEY, applyAccent } from "@/site/accent"
 import { later, Recover } from "@/site/later"
@@ -177,7 +178,7 @@ export function App() {
             </Route>
             {import.meta.env.DEV && <Route path="dev/examples" element={<React.Suspense fallback={<PageFallback />}><DevExamples /></React.Suspense>} />}
             {import.meta.env.DEV && <Route path="dev/worst" element={<React.Suspense fallback={<PageFallback />}><DevWorst /></React.Suspense>} />}
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFound />} />
           </Routes></Recover>
         </main>
         <SiteFooter />

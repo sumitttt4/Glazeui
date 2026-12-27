@@ -36,33 +36,33 @@ export function CollapsibleSettings() {
         >
           <FieldGroup className="grid w-full grid-cols-2 gap-2">
             <Field>
-              <FieldLabel htmlFor="radius-x" className="sr-only">
-                Radius X
+              <FieldLabel htmlFor="radius-top-left" className="sr-only">
+                Top left
               </FieldLabel>
-              <Input id="radius" placeholder="0" defaultValue={0} />
+              <Input id="radius-top-left" placeholder="0" defaultValue={0} />
             </Field>
             <Field>
-              <FieldLabel htmlFor="radius-y" className="sr-only">
-                Radius Y
+              <FieldLabel htmlFor="radius-top-right" className="sr-only">
+                Top right
               </FieldLabel>
-              <Input id="radius" placeholder="0" defaultValue={0} />
+              <Input id="radius-top-right" placeholder="0" defaultValue={0} />
             </Field>
             <CollapsibleContent className="col-span-full grid grid-cols-subgrid gap-2">
               <Field>
-                <FieldLabel htmlFor="radius-x" className="sr-only">
-                  Radius X
+                <FieldLabel htmlFor="radius-bottom-left" className="sr-only">
+                  Bottom left
                 </FieldLabel>
-                <Input id="radius" placeholder="0" defaultValue={0} />
+                <Input id="radius-bottom-left" placeholder="0" defaultValue={0} />
               </Field>
               <Field>
-                <FieldLabel htmlFor="radius-y" className="sr-only">
-                  Radius Y
+                <FieldLabel htmlFor="radius-bottom-right" className="sr-only">
+                  Bottom right
                 </FieldLabel>
-                <Input id="radius" placeholder="0" defaultValue={0} />
+                <Input id="radius-bottom-right" placeholder="0" defaultValue={0} />
               </Field>
             </CollapsibleContent>
           </FieldGroup>
-          <CollapsibleTrigger render={<Button variant="outline" size="icon" />}>
+          <CollapsibleTrigger aria-label="Set each corner" render={<Button variant="outline" size="icon" />}>
             {isOpen ? <MinimizeIcon /> : <MaximizeIcon />}
           </CollapsibleTrigger>
         </Collapsible>

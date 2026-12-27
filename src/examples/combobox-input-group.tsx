@@ -54,7 +54,7 @@ const timezones = [
 export function ComboxboxInputGroup() {
   return (
     <Combobox items={timezones}>
-      <ComboboxInput placeholder="Select a timezone">
+      <ComboboxInput aria-label="Timezone" placeholder="Select a timezone">
         <InputGroupAddon>
           <GlobeIcon />
         </InputGroupAddon>

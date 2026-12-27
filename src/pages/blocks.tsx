@@ -1,8 +1,9 @@
 import * as React from "react"
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, ExternalLinkIcon, MonitorIcon, RotateCwIcon, SmartphoneIcon, TabletIcon, TerminalIcon } from "lucide-react"
-import { Link, Navigate, useParams, useSearchParams } from "react-router-dom"
+import { Link, useParams, useSearchParams } from "react-router-dom"
 
 import { cn } from "@/lib/utils"
+import { NotFound } from "@/pages/not-found"
 import { blocks, type Block } from "@/blocks"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Toaster } from "@/components/ui/sonner"
@@ -243,7 +244,7 @@ export function BlockPage() {
     document.title = `${block.title}: Glaze blocks`
     return () => { document.title = before }
   }, [block])
-  if (!block) return <Navigate to="/blocks" replace />
+  if (!block) return <NotFound />
   const group = GROUPS.find((g) => g.category === block.category)!
   const near = inGroup(block.category)
   const i = near.indexOf(block)

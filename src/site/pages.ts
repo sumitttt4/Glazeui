@@ -1,4 +1,5 @@
 import nav from "@/docs/nav.generated.json"
+import catalog from "@/site/catalog.generated.json"
 
 export type Block =
   | { type: "md"; text: string }
@@ -57,6 +58,8 @@ export function resolveHref(href: string): { to?: string; href?: string } {
   const component = path.match(/^\/docs\/components\/(?:base\/|radix\/)?([a-z0-9-]+)\/?$/)?.[1]
   const tail = hash ? `#${hash}` : ""
   if (component && pages.some((page) => page.section !== "docs" && page.slug === component)) return { to: `/docs/components/${component}${tail}` }
+  // A component without a docs page has its page under Components.
+  if (component && catalog.some((entry) => entry.slug === component)) return { to: `/components?component=${component}` }
   if (ordered.some((entry) => entry.url === path)) return { to: path + tail }
   // this site's own routes, and the files it serves next to them (llms.txt, the registry)
   if (/^\/(components|blocks|view)(\/|$)/.test(path)) return { to: path + tail }

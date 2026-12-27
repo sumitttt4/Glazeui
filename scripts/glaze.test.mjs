@@ -155,3 +155,18 @@ test("the site leads to a block's page, never to the bare window its frame shows
     }
   }
 })
+
+test("examples load no picture that is not there, and name every icon-only button", () => {
+  for (const file of readdirSync(join(root, "src/examples")).filter((f) => f.endsWith(".tsx"))) {
+    const text = readFileSync(join(root, "src/examples", file), "utf8")
+    for (const [, path] of text.matchAll(/["'](\/[\w/-]+\.(?:png|jpe?g|svg|webp))["']/g)) assert.ok(existsSync(join(root, "public", path)), `${file} shows ${path}, which is not in public/`)
+    for (const [, name, props, inside] of text.matchAll(/<(Button|InputGroupButton)\b([^<>]*size="icon[^<>]*)>([\s\S]*?)<\/\1>/g)) {
+      const words = inside.replace(/<[^>]*>/g, "").trim()
+      assert.ok(words || /aria-label/.test(props), `${file}: a ${name} with only an icon needs an aria-label`)
+    }
+  }
+})
+
+test("a badge given its own colour keeps it", () => {
+  assert.doesNotMatch(readFileSync(join(root, "src/solid-glass.css"), "utf8"), /\[data-slot="badge"\]\[data-variant="default"\]/)
+})

@@ -97,13 +97,12 @@ function TurnStatus({
         {opens ? (
           <button
             type="button"
-            role="status"
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
             className="flex w-fit max-w-full items-center gap-2 text-[12.5px] text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground"
           >
-            {line}
-            <ChevronRight className={cn("size-3.5 shrink-0 transition-transform", open && "rotate-90")} />
+            <span role="status" className="flex min-w-0 items-center gap-2">{line}</span>
+            <ChevronRight aria-hidden className={cn("size-3.5 shrink-0 transition-transform", open && "rotate-90")} />
           </button>
         ) : (
           <div role="status" className="flex w-fit max-w-full items-center gap-2 text-[12.5px] text-muted-foreground">

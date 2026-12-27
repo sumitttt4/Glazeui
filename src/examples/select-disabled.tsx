@@ -18,7 +18,7 @@ export function SelectDisabled() {
   ]
   return (
     <Select items={items} disabled>
-      <SelectTrigger className="w-full max-w-48">
+      <SelectTrigger aria-label="Fruit" className="w-full max-w-48">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

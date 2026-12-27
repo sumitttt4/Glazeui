@@ -20,7 +20,7 @@ export function SelectInvalid() {
     <Field data-invalid className="w-full max-w-48">
       <FieldLabel>Fruit</FieldLabel>
       <Select items={items}>
-        <SelectTrigger aria-invalid>
+        <SelectTrigger aria-label="Fruit" aria-invalid>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

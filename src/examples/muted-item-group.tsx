@@ -11,7 +11,7 @@ import {
 export function MutedItemGroup() {
   return (
     <ItemGroup>
-      <Item variant="muted">
+      <Item role="listitem" variant="muted">
         <ItemContent>
           <ItemTitle>Item 1</ItemTitle>
           <ItemDescription>First item in muted group.</ItemDescription>
@@ -22,7 +22,7 @@ export function MutedItemGroup() {
           </Button>
         </ItemActions>
       </Item>
-      <Item variant="muted">
+      <Item role="listitem" variant="muted">
         <ItemContent>
           <ItemTitle>Item 2</ItemTitle>
           <ItemDescription>Second item in muted group.</ItemDescription>
@@ -33,7 +33,7 @@ export function MutedItemGroup() {
           </Button>
         </ItemActions>
       </Item>
-      <Item variant="muted">
+      <Item role="listitem" variant="muted">
         <ItemContent>
           <ItemTitle>Item 3</ItemTitle>
           <ItemDescription>Third item in muted group.</ItemDescription>

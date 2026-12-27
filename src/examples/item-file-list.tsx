@@ -47,7 +47,7 @@ export function FileUploadList() {
   return (
     <ItemGroup>
       {files.map((file) => (
-        <Item key={file.id} size="xs" className="px-0">
+        <Item role="listitem" key={file.id} size="xs" className="px-0">
           <ItemMedia variant="icon">
             <FileIcon className="size-5" />
           </ItemMedia>
@@ -55,7 +55,7 @@ export function FileUploadList() {
             <ItemTitle className="inline">{file.name}</ItemTitle>
           </ItemContent>
           <ItemContent>
-            <Progress value={file.progress} className="w-32" />
+            <Progress aria-label={`${file.name}, uploaded`} value={file.progress} className="w-32" />
           </ItemContent>
           <ItemActions className="w-16 justify-end">
             <span className="text-sm text-muted-foreground">

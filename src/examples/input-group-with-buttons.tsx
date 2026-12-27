@@ -42,7 +42,7 @@ export function InputGroupWithButtons() {
         <InputGroup>
           <InputGroupInput id="input-button-17" />
           <InputGroupAddon align="inline-end">
-            <InputGroupButton size="icon-xs">
+            <InputGroupButton size="icon-xs" aria-label="Copy">
               <CopyIcon />
             </InputGroupButton>
           </InputGroupAddon>
@@ -50,7 +50,7 @@ export function InputGroupWithButtons() {
         <InputGroup>
           <InputGroupInput id="input-button-18" />
           <InputGroupAddon align="inline-end">
-            <InputGroupButton variant="secondary" size="icon-xs">
+            <InputGroupButton variant="secondary" size="icon-xs" aria-label="Delete">
               <TrashIcon />
             </InputGroupButton>
           </InputGroupAddon>

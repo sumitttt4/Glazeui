@@ -6,7 +6,7 @@ export default function ButtonRounded() {
   return (
     <div className="flex gap-2">
       <Button className="rounded-full">Get started</Button>
-      <Button variant="outline" size="icon" className="rounded-full">
+      <Button variant="outline" size="icon" aria-label="Send" className="rounded-full">
         <ArrowUpIcon />
       </Button>
     </div>

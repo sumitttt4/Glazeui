@@ -111,7 +111,7 @@ export function InputGroupWithTooltip({
           <InputGroup>
             <Popover>
               <PopoverTrigger render={<InputGroupAddon />} nativeButton={false}>
-                <InputGroupButton variant="secondary" size="icon-xs">
+                <InputGroupButton variant="secondary" size="icon-xs" aria-label="About this connection">
                   <InfoIcon />
                 </InputGroupButton>
               </PopoverTrigger>

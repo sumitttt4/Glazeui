@@ -13,7 +13,7 @@ export default function InputOTPControlled() {
 
   return (
     <div className="space-y-2">
-      <InputOTP
+      <InputOTP aria-label="Code"
         maxLength={6}
         value={value}
         onChange={(value) => setValue(value)}

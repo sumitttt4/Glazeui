@@ -8,7 +8,7 @@ import {
 
 export function InputOTPDisabled() {
   return (
-    <InputOTP id="disabled" maxLength={6} disabled value="123456">
+    <InputOTP id="disabled" aria-label="Code" maxLength={6} disabled value="123456">
       <InputOTPGroup>
         <InputOTPSlot index={0} />
         <InputOTPSlot index={1} />

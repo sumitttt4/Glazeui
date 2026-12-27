@@ -20,7 +20,7 @@ const frameworks = [
 export function ComboboxAutoHighlight() {
   return (
     <Combobox items={frameworks} autoHighlight>
-      <ComboboxInput placeholder="Select a framework" />
+      <ComboboxInput aria-label="Framework" placeholder="Select a framework" />
       <ComboboxContent>
         <ComboboxEmpty>No items found.</ComboboxEmpty>
         <ComboboxList>

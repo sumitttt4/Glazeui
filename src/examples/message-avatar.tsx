@@ -20,7 +20,7 @@ export function MessageAvatarDemo() {
       <Message>
         <MessageAvatar>
           <Avatar>
-            <AvatarImage src="/avatars/03.png" alt="@avatar" />
+            <AvatarImage src="https://github.com/maxleiter.png" alt="@avatar" />
             <AvatarFallback>R</AvatarFallback>
           </Avatar>
         </MessageAvatar>
@@ -35,7 +35,7 @@ export function MessageAvatarDemo() {
       <Message align="end">
         <MessageAvatar>
           <Avatar>
-            <AvatarImage src="/avatars/10.png" alt="@avatar" />
+            <AvatarImage src="https://github.com/shadcn.png" alt="@avatar" />
             <AvatarFallback>R</AvatarFallback>
           </Avatar>
         </MessageAvatar>
@@ -48,7 +48,7 @@ export function MessageAvatarDemo() {
       <Message>
         <MessageAvatar>
           <Avatar>
-            <AvatarImage src="/avatars/03.png" alt="@avatar" />
+            <AvatarImage src="https://github.com/maxleiter.png" alt="@avatar" />
             <AvatarFallback>R</AvatarFallback>
           </Avatar>
         </MessageAvatar>

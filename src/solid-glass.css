@@ -481,7 +481,7 @@
    A badge loses the border it reserves. The lines of light and shade are drawn
    inside the border, and with one in the way they sit a pixel in from the
    edge, which shows as a second edge. */
-[data-slot="badge"][data-variant="default"],
+[data-slot="badge"].bg-primary,
 [data-slot="progress-indicator"],
 [data-slot="slider-range"] {
   border-width: 0;

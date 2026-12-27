@@ -23,7 +23,7 @@ export function MessageDemo() {
       <Message align="end">
         <MessageAvatar>
           <Avatar>
-            <AvatarImage src="/avatars/10.png" alt="@me" />
+            <AvatarImage src="https://github.com/shadcn.png" alt="@me" />
             <AvatarFallback>ME</AvatarFallback>
           </Avatar>
         </MessageAvatar>
@@ -36,7 +36,7 @@ export function MessageDemo() {
       <Message>
         <MessageAvatar>
           <Avatar>
-            <AvatarImage src="/avatars/02.png" alt="@rabbit" />
+            <AvatarImage src="https://github.com/evilrabbit.png" alt="@rabbit" />
             <AvatarFallback>R</AvatarFallback>
           </Avatar>
         </MessageAvatar>
@@ -49,7 +49,7 @@ export function MessageDemo() {
       <Message align="end">
         <MessageAvatar>
           <Avatar>
-            <AvatarImage src="/avatars/10.png" alt="@me" />
+            <AvatarImage src="https://github.com/shadcn.png" alt="@me" />
             <AvatarFallback>ME</AvatarFallback>
           </Avatar>
         </MessageAvatar>
@@ -63,7 +63,7 @@ export function MessageDemo() {
       <Message>
         <MessageAvatar>
           <Avatar>
-            <AvatarImage src="/avatars/02.png" alt="@rabbit" />
+            <AvatarImage src="https://github.com/evilrabbit.png" alt="@rabbit" />
             <AvatarFallback>R</AvatarFallback>
           </Avatar>
         </MessageAvatar>

@@ -74,7 +74,7 @@ export function ComboboxWithCustomItems() {
       items={countries.filter((country) => country.code !== "")}
       itemToStringValue={(country: (typeof countries)[number]) => country.label}
     >
-      <ComboboxInput placeholder="Search countries..." />
+      <ComboboxInput aria-label="Country" placeholder="Search countries..." />
       <ComboboxContent>
         <ComboboxEmpty>No countries found.</ComboboxEmpty>
         <ComboboxList>

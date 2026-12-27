@@ -70,6 +70,7 @@ export function ComboboxPopup() {
     <>
       <Combobox items={countries} defaultValue={countries[0]}>
         <ComboboxTrigger
+          aria-label="Country"
           render={
             <Button
               variant="outline"
@@ -80,7 +81,7 @@ export function ComboboxPopup() {
           <ComboboxValue />
         </ComboboxTrigger>
         <ComboboxContent>
-          <ComboboxInput showTrigger={false} placeholder="Search" />
+          <ComboboxInput aria-label="Search countries" showTrigger={false} placeholder="Search" />
           <ComboboxEmpty>No items found.</ComboboxEmpty>
           <ComboboxList>
             {(item) => (

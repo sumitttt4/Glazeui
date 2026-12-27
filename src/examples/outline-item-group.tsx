@@ -12,7 +12,7 @@ import {
 export function OutlineItemGroup() {
   return (
     <ItemGroup>
-      <Item variant="outline">
+      <Item role="listitem" variant="outline">
         <ItemMedia variant="icon">
           <InboxIcon />
         </ItemMedia>
@@ -21,7 +21,7 @@ export function OutlineItemGroup() {
           <ItemDescription>First item with icon.</ItemDescription>
         </ItemContent>
       </Item>
-      <Item variant="outline">
+      <Item role="listitem" variant="outline">
         <ItemMedia variant="icon">
           <InboxIcon />
         </ItemMedia>
@@ -30,7 +30,7 @@ export function OutlineItemGroup() {
           <ItemDescription>Second item with icon.</ItemDescription>
         </ItemContent>
       </Item>
-      <Item variant="outline">
+      <Item role="listitem" variant="outline">
         <ItemMedia variant="icon">
           <InboxIcon />
         </ItemMedia>

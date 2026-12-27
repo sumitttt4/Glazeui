@@ -5,6 +5,8 @@ import { Link, NavLink, Navigate, Outlet, useLocation, useParams } from "react-r
 import remarkGfm from "remark-gfm"
 
 import { cn } from "@/lib/utils"
+import { NotFound } from "@/pages/not-found"
+import catalog from "@/site/catalog.generated.json"
 import { buttonVariants } from "@/components/ui/button"
 import { CodeBlock, CopyButton, highlight } from "@/site/code"
 import { arrive, later } from "@/site/later"
@@ -129,7 +131,7 @@ function Prose({ children }: { children: string }) {
         li: (props) => <li className="mt-2" {...props} />,
         strong: (props) => <strong className="font-medium" {...props} />,
         table: (props) => (
-          <div className="no-scrollbar my-6 w-full overflow-y-auto rounded-xl border">
+          <div tabIndex={0} role="region" aria-label="Table" className="no-scrollbar my-6 w-full overflow-y-auto rounded-xl border outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <table className="relative w-full overflow-hidden border-none text-sm [&_tbody_tr:last-child]:border-b-0" {...props} />
           </div>
         ),
@@ -391,7 +393,8 @@ export function DocPage({ section }: { section: "docs" | "components" }) {
     document.getElementById(id)?.scrollIntoView()
   }, [hash, key, page])
 
-  if (!page) return <Navigate to="/docs/components" replace />
+  // Some components have their page under Components only.
+  if (!page) return section === "components" && catalog.some((e) => e.slug === slug) ? <Navigate to={`/components?component=${slug}`} replace /> : <NotFound />
   return (
     // Keyed by the page, so one page's open code and running demos do not carry into the next.
     <ManagerContext.Provider value={manager}>

@@ -55,7 +55,7 @@
   --success: #17795e;
   --status-done: var(--success);
   --status-running: #2445e6;
-  --status-interrupted: #b45309;
+  --status-interrupted: #a34a07;
   --brand: #2445e6;
   --brand-foreground: #ffffff;
   --brand-muted: #2445e61a;

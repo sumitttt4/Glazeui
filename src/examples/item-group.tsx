@@ -40,7 +40,7 @@ export function ItemGroupExample() {
   return (
     <ItemGroup className="max-w-sm">
       {people.map((person, index) => (
-        <Item key={person.username} variant="outline">
+        <Item role="listitem" key={person.username} variant="outline">
           <ItemMedia>
             <Avatar>
               <AvatarImage src={person.avatar} className="grayscale" />
@@ -52,7 +52,7 @@ export function ItemGroupExample() {
             <ItemDescription>{person.email}</ItemDescription>
           </ItemContent>
           <ItemActions>
-            <Button variant="ghost" size="icon" className="rounded-full">
+            <Button variant="ghost" size="icon" aria-label={`Add ${person.username}`} className="rounded-full">
               <PlusIcon />
             </Button>
           </ItemActions>

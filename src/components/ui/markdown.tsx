@@ -40,10 +40,9 @@ export function MarkdownText({
   return (
     <div className={cn("space-y-3 text-[14px] leading-[1.7] text-foreground/90", className)}>
       <Markdown
-        // CommonMark only closes ** when what follows looks like the end of
-        // a word, which Chinese punctuation followed by a character does not:
-        // "**有没有期限？**例如" would show its asterisks. This plugin applies
-        // the rule the way CJK text needs it.
+        // CommonMark only closes ** when what follows looks like the end of a word. Chinese and
+        // Japanese put no space after a sentence, so there the asterisks would show. This plugin
+        // applies the rule the way that text needs it.
         remarkPlugins={[remarkGfm, remarkCjkFriendly]}
         // Colours a fenced block that names its language; one that does not is
         // left alone rather than guessed at.

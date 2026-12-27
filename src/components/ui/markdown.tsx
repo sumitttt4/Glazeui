@@ -49,22 +49,22 @@ export function MarkdownText({
         // left alone rather than guessed at.
         rehypePlugins={[rehypeHighlight]}
         components={{
-          h1: (p) => <h3 className="mt-6 text-[16px] font-semibold text-foreground first:mt-0" {...p} />,
-          h2: (p) => <h3 className="mt-6 text-[15px] font-semibold text-foreground first:mt-0" {...p} />,
-          h3: (p) => <h4 className="mt-5 text-[14px] font-semibold text-foreground first:mt-0" {...p} />,
-          h4: (p) => <h5 className="mt-4 text-[14px] font-medium text-foreground first:mt-0" {...p} />,
-          p: (p) => <p className="whitespace-pre-wrap" {...p} />,
+          h1: ({ node: _node, ...p }) => <h3 className="mt-6 text-[16px] font-semibold text-foreground first:mt-0" {...p} />,
+          h2: ({ node: _node, ...p }) => <h3 className="mt-6 text-[15px] font-semibold text-foreground first:mt-0" {...p} />,
+          h3: ({ node: _node, ...p }) => <h4 className="mt-5 text-[14px] font-semibold text-foreground first:mt-0" {...p} />,
+          h4: ({ node: _node, ...p }) => <h5 className="mt-4 text-[14px] font-medium text-foreground first:mt-0" {...p} />,
+          p: ({ node: _node, ...p }) => <p className="whitespace-pre-wrap" {...p} />,
           // A hard break arrives as <br> followed by a newline. The paragraph
           // keeps newlines, so that newline already breaks the line; drawing
           // the <br> as well would leave an empty line under it.
           br: () => null,
-          ul: (p) => <ul className="list-disc space-y-0.5 pl-5 marker:text-muted-foreground" {...p} />,
-          ol: (p) => <ol className="list-decimal space-y-0.5 pl-5 marker:text-muted-foreground" {...p} />,
+          ul: ({ node: _node, ...p }) => <ul className="list-disc space-y-0.5 pl-5 marker:text-muted-foreground" {...p} />,
+          ol: ({ node: _node, ...p }) => <ol className="list-decimal space-y-0.5 pl-5 marker:text-muted-foreground" {...p} />,
           // An item that holds more than a line (a second paragraph, a
           // nested list) gives each part a little room of its own.
-          li: (p) => <li className="pl-0.5 [&>ol]:mt-0.5 [&>p+p]:mt-1.5 [&>ul]:mt-0.5" {...p} />,
-          strong: (p) => <strong className="font-semibold text-foreground" {...p} />,
-          a: ({ href, ...p }) => {
+          li: ({ node: _node, ...p }) => <li className="pl-0.5 [&>ol]:mt-0.5 [&>p+p]:mt-1.5 [&>ul]:mt-0.5" {...p} />,
+          strong: ({ node: _node, ...p }) => <strong className="font-semibold text-foreground" {...p} />,
+          a: ({ node: _node, href, ...p }) => {
             // A file in the project opens here, in the files panel; only a
             // link out to the web leaves the page.
             const file = onOpenFile && projectPath(href)
@@ -88,7 +88,7 @@ export function MarkdownText({
               />
             )
           },
-          blockquote: (p) => (
+          blockquote: ({ node: _node, ...p }) => (
             <blockquote className="border-l-2 border-border pl-3 text-muted-foreground" {...p} />
           ),
           hr: () => <hr className="border-border" />,
@@ -96,7 +96,7 @@ export function MarkdownText({
           // the code face in a warm colour, in a faint box with a hairline
           // round it, so it reads as a thing to type or look up and not as a
           // word. Inside a block the same element is just the block's text.
-          code: ({ className: lang, children: code, ...rest }) => (
+          code: ({ node: _node, className: lang, children: code, ...rest }) => (
             <code
               className={cn(
                 "rounded-[5px] bg-(--glass-control) px-[0.38em] py-[0.1em] font-mono text-[0.86em] text-(--code-inline) [a_&]:text-(--link)",
@@ -108,19 +108,21 @@ export function MarkdownText({
               {code}
             </code>
           ),
-          pre: (p) => (
+          pre: ({ node: _node, ...p }) => (
+            // It may scroll sideways, so the keyboard has to reach it.
             <pre
+              tabIndex={0}
               className="md-code scrollbar-thin glass-panel overflow-x-auto rounded-md px-4 py-3 leading-relaxed"
               {...p}
             />
           ),
-          table: (p) => (
+          table: ({ node: _node, ...p }) => (
             <div className="scrollbar-thin overflow-x-auto">
               <table className="w-full border-collapse text-[13px]" {...p} />
             </div>
           ),
-          th: (p) => <th className="border-b border-border px-2 py-1.5 text-left font-medium" {...p} />,
-          td: (p) => <td className="border-b border-border/60 px-2 py-1.5 align-top" {...p} />,
+          th: ({ node: _node, ...p }) => <th className="border-b border-border px-2 py-1.5 text-left font-medium" {...p} />,
+          td: ({ node: _node, ...p }) => <td className="border-b border-border/60 px-2 py-1.5 align-top" {...p} />,
         }}
       >
         {children}

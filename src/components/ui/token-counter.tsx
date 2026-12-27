@@ -44,7 +44,7 @@ export function TokenCounter({
     <Popover>
       <PopoverTrigger
         data-slot="token-counter"
-        aria-label={hasLimit ? `${fmt(safeUsed)} of ${fmt(limit)} tokens used` : `${fmt(safeUsed)} tokens used`}
+        aria-label={hasLimit ? `${label}, ${fmt(safeUsed)} of ${fmt(limit)} tokens used` : `${fmt(safeUsed)} tokens used`}
         className={cn(
           "text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-ring/40 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2 font-mono text-xs tabular-nums outline-none focus-visible:ring-3",
           className

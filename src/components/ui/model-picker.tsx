@@ -54,6 +54,7 @@ export function ModelPicker({
   const [query, setQuery] = React.useState("")
   const [active, setActive] = React.useState(0)
   const list = React.useRef<HTMLDivElement>(null)
+  const id = React.useId()
   const current = models.find((m) => m.id === value)
   const q = query.trim().toLowerCase()
   const shown = models.filter((m) => !q || `${m.name} ${m.provider} ${m.tags?.join(" ")} ${m.description}`.toLowerCase().includes(q))
@@ -61,12 +62,12 @@ export function ModelPicker({
   const flat = groups.flatMap((g) => shown.filter((m) => m.provider === g))
 
   React.useEffect(() => {
-    if (open) {
-      setQuery("")
-      setActive(Math.max(0, models.findIndex((m) => m.id === value)))
-    }
+    if (!open) return
+    // The list is in groups, so the place of the current model is its place in them.
+    const grouped = [...new Set(models.map((m) => m.provider))].flatMap((g) => models.filter((m) => m.provider === g))
+    setQuery("")
+    setActive(Math.max(0, grouped.findIndex((m) => m.id === value)))
   }, [open, models, value])
-  React.useEffect(() => setActive(0), [q])
   React.useEffect(() => {
     list.current?.querySelector(`[data-index="${active}"]`)?.scrollIntoView({ block: "nearest" })
   }, [active])
@@ -96,7 +97,7 @@ export function ModelPicker({
           <input
             autoFocus
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => (setQuery(e.target.value), setActive(0))}
             onKeyDown={(e) => {
               if (e.key === "ArrowDown") (e.preventDefault(), setActive((i) => Math.min(flat.length - 1, i + 1)))
               if (e.key === "ArrowUp") (e.preventDefault(), setActive((i) => Math.max(0, i - 1)))
@@ -106,11 +107,12 @@ export function ModelPicker({
             aria-label="Search models"
             role="combobox"
             aria-expanded
-            aria-controls="model-picker-list"
+            aria-controls={`${id}-list`}
+            aria-activedescendant={flat[active] ? `${id}-${active}` : undefined}
             className="placeholder:text-muted-foreground h-10 w-full bg-transparent text-sm outline-none"
           />
         </div>
-        <div ref={list} id="model-picker-list" role="listbox" aria-label="Models" className="max-h-80 overflow-y-auto p-1.5">
+        <div ref={list} id={`${id}-list`} role="listbox" aria-label="Models" className="max-h-80 overflow-y-auto p-1.5">
           {!flat.length && <p className="text-muted-foreground px-3 py-6 text-center text-sm">{models.length ? `No models match “${query}”.` : "No models available."}</p>}
           {groups.map((group) => (
             <div key={group} role="group" aria-label={group}>
@@ -123,6 +125,7 @@ export function ModelPicker({
                   return (
                     <div
                       key={model.id}
+                      id={`${id}-${index}`}
                       role="option"
                       aria-selected={selected}
                       aria-disabled={model.disabled}

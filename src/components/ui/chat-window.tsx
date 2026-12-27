@@ -65,7 +65,8 @@ export function ChatWindow({
   const [files, setFiles] = React.useState<string[]>([])
   const [status, setStatus] = React.useState<"idle" | "thinking" | "streaming">("idle")
   const [recording, setRecording] = React.useState(false)
-  const stopped = React.useRef(false)
+  // Which answer is wanted. A stopped one may still be on its way: it no longer matches, and is dropped.
+  const turn = React.useRef(0)
   const scroller = React.useRef<HTMLDivElement>(null)
   const fileInput = React.useRef<HTMLInputElement>(null)
   const textarea = React.useRef<HTMLTextAreaElement>(null)
@@ -88,7 +89,7 @@ export function ChatWindow({
   }, [draft])
 
   async function run(history: ChatMessage[]) {
-    stopped.current = false
+    const mine = ++turn.current
     setStatus("thinking")
     const id = uid()
     try {
@@ -96,7 +97,7 @@ export function ChatWindow({
       const stream = typeof (result as AsyncIterable<string>)[Symbol.asyncIterator] === "function" ? (result as AsyncIterable<string>) : wordsOf(await (result as Promise<string>))
       let started = false
       for await (const chunk of stream) {
-        if (stopped.current) break
+        if (turn.current !== mine) break
         if (!started) {
           started = true
           setStatus("streaming")
@@ -104,9 +105,9 @@ export function ChatWindow({
         } else setMessages((all) => all.map((m) => (m.id === id ? { ...m, content: m.content + chunk } : m)))
       }
     } catch {
-      setMessages((all) => [...all, { id, role: "assistant", content: "Something went wrong. Try again." }])
+      if (turn.current === mine) setMessages((all) => [...all, { id: uid(), role: "assistant", content: "Something went wrong. Try again." }])
     }
-    setStatus("idle")
+    if (turn.current === mine) setStatus("idle")
   }
 
   function send(text = draft) {
@@ -164,7 +165,7 @@ export function ChatWindow({
             <button
               type="button"
               onClick={() => {
-                stopped.current = true
+                turn.current++
                 setMessages([])
                 setStatus("idle")
               }}
@@ -282,7 +283,7 @@ export function ChatWindow({
                 type="button"
                 aria-label="Stop"
                 onClick={() => {
-                  stopped.current = true
+                  turn.current++
                   setStatus("idle")
                 }}
                 className="bg-foreground text-background grid size-8 cursor-pointer place-items-center rounded-full"

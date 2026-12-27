@@ -11,7 +11,7 @@ import {
 
 export function MenubarCheckbox() {
   return (
-    <Menubar className="w-72">
+    <Menubar className="w-fit">
       <MenubarMenu>
         <MenubarTrigger>View</MenubarTrigger>
         <MenubarContent className="w-64">

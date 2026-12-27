@@ -64,7 +64,7 @@ export function ItemAvatar() {
           </div>
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>No team members</ItemTitle>
+          <ItemTitle>Work with your team</ItemTitle>
           <ItemDescription>
             Invite your team to collaborate on this project.
           </ItemDescription>

@@ -136,7 +136,13 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       ref={carouselRef}
-      className="overflow-hidden"
+      // Cut only where the slides move, so their shadows and focus rings are whole.
+      className={cn(
+        "overflow-hidden",
+        orientation === "horizontal"
+          ? "supports-[overflow:clip]:overflow-x-clip supports-[overflow:clip]:overflow-y-visible"
+          : "supports-[overflow:clip]:overflow-x-visible supports-[overflow:clip]:overflow-y-clip"
+      )}
       data-slot="carousel-content"
     >
       <div

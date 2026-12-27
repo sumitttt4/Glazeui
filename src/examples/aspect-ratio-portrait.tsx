@@ -9,10 +9,10 @@ export function AspectRatioPortrait() {
       className="w-full max-w-[10rem] rounded-lg bg-muted"
     >
       <Image
-        src="https://avatar.vercel.sh/shadcn1"
-        alt="Photo"
+        src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=900&auto=format&fit=crop&q=80"
+        alt="A desk by the window"
         fill
-        className="rounded-lg object-cover grayscale dark:brightness-20"
+        className="rounded-lg object-cover"
       />
     </AspectRatio>
   )

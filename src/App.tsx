@@ -11,21 +11,21 @@ import { ACCENT_KEY, applyAccent } from "@/site/accent"
 import { later, Recover } from "@/site/later"
 import { SiteHeader } from "@/site/site-header"
 
-const Collection = later(() => import("@/pages/collection"))
-const Pro = later(() => import("@/pages/pro"))
-const DocsLayout = later(() => import("@/site/docs").then((m) => ({ default: m.DocsLayout })))
-const DocPage = later(() => import("@/site/docs").then((m) => ({ default: m.DocPage })))
-const ComponentsIndex = later(() => import("@/site/docs").then((m) => ({ default: m.ComponentsIndex })))
-const DevBanner = later(() => import("@/pages/dev-banner").then((m) => ({ default: m.DevBanner })))
-const DevExamples = later(() => import("@/pages/dev-examples").then((m) => ({ default: m.DevExamples })))
-const DevWorst = later(() => import("@/pages/dev-worst"))
-const DevLaunch = later(() => import("@/pages/dev-launch"))
+const Collection = later(() => import("@/pages/collection"), true)
+const Pro = later(() => import("@/pages/pro"), true)
+const DocsLayout = later(() => import("@/site/docs").then((m) => ({ default: m.DocsLayout })), true)
+const DocPage = later(() => import("@/site/docs").then((m) => ({ default: m.DocPage })), true)
+const ComponentsIndex = later(() => import("@/site/docs").then((m) => ({ default: m.ComponentsIndex })), true)
+const DevBanner = later(() => import("@/pages/dev-banner").then((m) => ({ default: m.DevBanner })), true)
+const DevExamples = later(() => import("@/pages/dev-examples").then((m) => ({ default: m.DevExamples })), true)
+const DevWorst = later(() => import("@/pages/dev-worst"), true)
+const DevLaunch = later(() => import("@/pages/dev-launch"), true)
 // Concept studies for a future finish: a page of its own, fetched only when visited.
-const LightStudies = later(() => import("@/studies/light/page"))
+const LightStudies = later(() => import("@/studies/light/page"), true)
 // The blocks carry their own source to show it: fetched with the Blocks page, not with every page.
-const Blocks = later(() => import("@/pages/blocks").then((page) => ({ default: page.Blocks })))
-const BlockPage = later(() => import("@/pages/blocks").then((page) => ({ default: page.BlockPage })))
-const BlockView = later(() => import("@/pages/blocks").then((page) => ({ default: page.BlockView })))
+const Blocks = later(() => import("@/pages/blocks").then((page) => ({ default: page.Blocks })), true)
+const BlockPage = later(() => import("@/pages/blocks").then((page) => ({ default: page.BlockPage })), true)
+const BlockView = later(() => import("@/pages/blocks").then((page) => ({ default: page.BlockView })), true)
 
 function PageFallback() {
   return <div className="min-h-svh flex-1" aria-hidden="true" />

@@ -153,7 +153,11 @@ function AttachmentAction({
       data-slot="attachment-action"
       variant={variant ?? "ghost"}
       size={size}
-      className={cn(className)}
+      className={cn(
+        // Over a picture the mark needs a ground of its own, or it is lost on a dark one.
+        "group-data-[orientation=vertical]/attachment:rounded-full group-data-[orientation=vertical]/attachment:bg-background group-data-[orientation=vertical]/attachment:text-foreground group-data-[orientation=vertical]/attachment:shadow-sm group-data-[orientation=vertical]/attachment:hover:bg-muted",
+        className
+      )}
       {...props}
     />
   )

@@ -844,8 +844,12 @@
     inset 0 -1px 0 color-mix(in oklch, var(--primary-under) 45%, transparent),
     var(--tw-ring-shadow, 0 0 #0000);
 }
-/* The days between the two ends of a range, and today, are clear glass. */
-[data-slot="calendar"] [data-range-middle="true"],
+/* The days between the two ends of a range are one band, not a row of boxes. */
+[data-slot="calendar"] [data-range-middle="true"] {
+  background-color: color-mix(in oklab, var(--foreground) 9%, transparent);
+  box-shadow: var(--tw-ring-shadow, 0 0 #0000);
+}
+/* Today is clear glass. */
 [data-slot="calendar"] [data-today="true"] > :is(button, [data-slot="button"]):not([data-selected-single="true"]):not([data-range-start="true"]):not([data-range-end="true"]) {
   box-shadow:
     inset 0 1px 0 var(--glass-control-rim),

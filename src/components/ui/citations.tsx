@@ -91,7 +91,7 @@ function Cite({ of, className }: { of: number | number[]; className?: string }) 
         aria-label={`${numbers.length > 1 ? "Sources" : "Source"} ${numbers.join(", ")}: ${numbers.map((i) => sources[i - 1].title).join("; ")}`}
         className={cn(
           // Larger to press than to look at, so that a finger finds it and the line stays as high as it was.
-          "relative mx-[.15em] inline-flex h-[1.45em] min-w-[1.45em] cursor-pointer items-center justify-center rounded-[.45em] bg-secondary px-[.4em] align-[.12em] text-[.72em] leading-none font-medium text-muted-foreground tabular-nums outline-none transition-colors duration-150 after:absolute after:-inset-x-1 after:-inset-y-2",
+          "relative ms-[.2em] me-[.05em] inline-flex h-[1.45em] min-w-[1.45em] cursor-pointer items-center justify-center rounded-[.45em] bg-secondary px-[.4em] align-[.12em] text-[.72em] leading-none font-medium text-muted-foreground tabular-nums outline-none transition-colors duration-150 after:absolute after:-inset-x-1 after:-inset-y-2",
           "hover:bg-foreground hover:text-background focus-visible:ring-2 focus-visible:ring-ring data-lit:bg-foreground data-lit:text-background data-popup-open:bg-foreground data-popup-open:text-background",
           className
         )}

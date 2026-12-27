@@ -20,7 +20,7 @@ import {
 
 export function MenubarIcons() {
   return (
-    <Menubar className="w-72">
+    <Menubar className="w-fit">
       <MenubarMenu>
         <MenubarTrigger>File</MenubarTrigger>
         <MenubarContent>

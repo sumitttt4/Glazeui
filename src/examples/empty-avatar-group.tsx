@@ -41,7 +41,7 @@ export default function EmptyAvatarGroup() {
             </Avatar>
           </div>
         </EmptyMedia>
-        <EmptyTitle>No team members</EmptyTitle>
+        <EmptyTitle>Work with your team</EmptyTitle>
         <EmptyDescription>
           Invite your team to collaborate on this project.
         </EmptyDescription>

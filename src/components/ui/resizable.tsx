@@ -40,7 +40,7 @@ function ResizableHandle({
       {...props}
     >
       {withHandle && (
-        <div className="z-10 flex h-6 w-1 shrink-0 rounded-lg bg-border" />
+        <div className="z-10 flex h-6 w-[5px] shrink-0 rounded-full bg-[color-mix(in_oklab,var(--foreground)_30%,var(--background))]" />
       )}
     </ResizablePrimitive.Separator>
   )

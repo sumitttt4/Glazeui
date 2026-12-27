@@ -18,7 +18,7 @@ export function MenubarRadio() {
   const [theme, setTheme] = React.useState("system")
 
   return (
-    <Menubar className="w-72">
+    <Menubar className="w-fit">
       <MenubarMenu>
         <MenubarTrigger>Profiles</MenubarTrigger>
         <MenubarContent>

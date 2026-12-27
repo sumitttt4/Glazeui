@@ -9,6 +9,7 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { Toaster } from "@/components/ui/sonner"
 import { StatusGlyph } from "@/components/ui/status-glyph"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
+import { Recover } from "@/site/later"
 import { BlockTile } from "@/site/block-tile"
 import { BrowseBar } from "@/site/browse-bar"
 import { CodeBlock } from "@/site/code"
@@ -302,9 +303,9 @@ export function BlockView() {
         image.src = `${base}/placeholder.svg`
       }}
     >
-      <React.Suspense fallback={null}>
+      <Recover><React.Suspense fallback={null}>
         <block.component />
-      </React.Suspense>
+      </React.Suspense></Recover>
       <Toaster />
     </div>
   )

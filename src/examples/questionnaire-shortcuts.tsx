@@ -43,10 +43,10 @@ export function QuestionnaireShortcuts() {
   }
 
   return (
-    <div className="relative mx-auto flex h-full w-full max-w-md flex-col">
+    <div className="mx-auto flex h-full w-full max-w-md flex-col">
       <NativeSelect
         aria-label="Shortcut style"
-        className="absolute end-0 top-0"
+        className="mb-6 self-end"
         value={shortcuts ?? "none"}
         onChange={(event) => {
           const value = event.target.value

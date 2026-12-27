@@ -9,7 +9,7 @@ import { NotFound } from "@/pages/not-found"
 import catalog from "@/site/catalog.generated.json"
 import { buttonVariants } from "@/components/ui/button"
 import { CodeBlock, CopyButton, highlight } from "@/site/code"
-import { arrive, later } from "@/site/later"
+import { arrive, later, Recover } from "@/site/later"
 import { ComponentPreview, ComponentSource } from "@/site/component-preview"
 import { agents, components, docs, ordered, resolveHref, urlOf, type Block, type Page } from "@/site/pages"
 
@@ -20,7 +20,7 @@ function pageOf(section: "docs" | "components", slug: string) {
   const name = `/src/docs/pages/${section}.${slug}.json`
   const load = files[name]
   if (!load) return null
-  if (!read.has(name)) read.set(name, arrive(load))
+  if (!read.has(name)) read.set(name, arrive(load, true))
   return read.get(name)!
 }
 import { addCommand, REPO } from "@/site/github"
@@ -420,7 +420,7 @@ const DocsGallery = later(() => import("@/pages/gallery").then((m) => ({ default
 export function ComponentsIndex() {
   return (
     <DocShell title="Components" description="Each one running. Pick one for its docs; the rest of the library is under Components." url="/docs/components">
-      <React.Suspense fallback={<div className="min-h-svh" />}><DocsGallery /></React.Suspense>
+      <Recover><React.Suspense fallback={<div className="min-h-svh" />}><DocsGallery /></React.Suspense></Recover>
     </DocShell>
   )
 }

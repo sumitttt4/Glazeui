@@ -166,6 +166,16 @@
 /* ---- Panes, popovers, states -------------------------------------------------------- */
 :root :is(.glass-panel,.glass-control,.bg-card) { box-shadow: var(--mat-pane); }
 :root .bg-popover { box-shadow: var(--mat-popover); }
+/* An attachment is a card in colour only: a hairline, and no shadow to be cut off. In a row that
+   scrolls, the line is inside the edge, because a row that scrolls hides whatever sticks out. */
+:root [data-slot="attachment"] { --line: var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-rim), 0 0 0 1px var(--line); }
+:root [data-slot="attachment-group"] > [data-slot="attachment"] { box-shadow: inset 0 0 0 1px var(--line); }
+:root [data-slot="attachment"][data-state="error"] { --line: color-mix(in oklab, var(--destructive) 45%, transparent); }
+:root [data-slot="attachment"][data-state="idle"] { border-width: 1px; border-color: color-mix(in oklab, var(--foreground) 28%, transparent); box-shadow: none; }
+/* A dashed line needs more ink than a whole one to be seen at all. */
+:root :is([data-slot="context-menu-trigger"], [data-slot="empty"]).border-dashed { border-color: color-mix(in oklab, var(--foreground) 24%, transparent); }
+/* The same for a card on a slide: a carousel hides what is beside the slide in view. */
+:root [data-slot="carousel-item"] .bg-card { box-shadow: inset 0 1px 0 var(--glass-rim), inset 0 0 0 1px var(--glass-edge), 0 1px 2px var(--glass-contact); }
 :root .glass-chosen { background: var(--accent); color: var(--accent-foreground); box-shadow: none; }
 :root [data-slot="panel-row"][aria-current] { font-weight: 500; }
 :root :is(button,a,[tabindex]):not(input,textarea):focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
@@ -381,9 +391,11 @@ html.dark[data-accent], html.dark[data-accent] [data-tone]:not([data-semantic]) 
 :root [data-slot="select-item"] { min-height: 36px; font-weight: 500; padding: 9px 28px 9px 12px; }
 :root [data-slot="select-item"][data-highlighted] { background: var(--accent); color: var(--accent-foreground); }
 :root [data-slot="palette-picker"] { width: 100%; min-width: 0; max-width: 720px; padding: 16px; background: var(--card); color: var(--card-foreground); }
-:root [data-slot="palette-picker"] .palette-picker-intro { display: flex; justify-content: space-between; align-items: start; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; font-size: 12px; }
+/* The name sits inside the card, not across its edge. */
+:root [data-slot="palette-picker"] legend { float: left; width: 100%; margin: 0 0 10px; padding: 0; }
+:root [data-slot="palette-picker"] .palette-picker-intro { clear: both; display: flex; justify-content: space-between; align-items: start; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; font-size: 12px; }
 :root [data-slot="palette-picker"] output { display: inline; margin: 0; font-size: 11px; color: var(--muted-foreground); text-transform: capitalize; }
-:root [data-slot="palette-picker"] .palette-scroll { display: block; overflow: auto; max-height: 390px; overscroll-behavior: contain; padding: 4px; border: 1px solid var(--border); border-radius: 7px; }
+:root [data-slot="palette-picker"] .palette-scroll { display: block; overflow: auto; max-height: 407px; overscroll-behavior: contain; padding: 4px; border: 1px solid var(--border); border-radius: 7px; }
 .palette-family,.palette-shade-labels { display: grid; grid-template-columns: 65px repeat(11,minmax(24px,1fr)); gap: 4px; align-items: center; min-width: 370px; }
 .palette-shade-labels { position: sticky; top: -4px; z-index: 1; background: var(--card); padding: 4px 0 8px; font-size: 9px; color: var(--muted-foreground); text-align: center; }
 .palette-family { margin-bottom: 5px; }.palette-family > span,.palette-shade-labels > span:first-child { font-size: 10px; text-transform: capitalize; text-align: left; }

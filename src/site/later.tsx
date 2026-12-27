@@ -17,10 +17,21 @@ function mayReload() {
 }
 
 /**
- * A file of the site, for when it does not arrive. A dropped connection gets two more tries. A page
- * opened before the last release asks for files that are no longer there: it is loaded again.
+ * This page is from an earlier release and can't get all of its files. It is left as it is, because
+ * someone is reading it; the next link they follow is loaded from the site instead of by the app.
  */
-export async function arrive<T>(load: () => Promise<T>): Promise<T> {
+let behind = false
+if (typeof window !== "undefined")
+  window.addEventListener("click", (event) => {
+    if (behind && event.target instanceof Element && event.target.closest("a[href]")) event.stopPropagation()
+  }, true)
+
+/**
+ * A file of the site, for when it does not arrive. A dropped connection gets two more tries. After that
+ * a part of the page is simply missing: it never loads the page again under someone who is reading it.
+ * `page` is for a page that was just asked for, where loading it afresh is what a link does anyway.
+ */
+export async function arrive<T>(load: () => Promise<T>, page = false): Promise<T> {
   for (const pause of [400, 1500]) {
     try {
       return await load()
@@ -32,15 +43,8 @@ export async function arrive<T>(load: () => Promise<T>): Promise<T> {
   try {
     return await load()
   } catch (error) {
-    if (!mayReload()) throw error
-    // During a release the file may be moments away, and the browser may have kept a wrong answer
-    // for it: ask afresh until it is there, or until it clearly isn't coming.
-    const file = /https?:\/\/\S+/.exec(String(error))?.[0]
-    for (const pause of file ? [0, 1500, 3000, 6000] : []) {
-      await wait(pause)
-      const answer = await fetch(file!, { cache: "reload" }).catch(() => null)
-      if (answer?.ok && !answer.headers.get("content-type")?.startsWith("text/html")) break
-    }
+    behind = navigator.onLine
+    if (!page || !mayReload()) throw error
     window.location.reload()
     return new Promise<never>(() => {})
   }
@@ -48,7 +52,7 @@ export async function arrive<T>(load: () => Promise<T>): Promise<T> {
 
 /** React.lazy for a part of the site, which waits for its file as `arrive` does. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const later = <T extends React.ComponentType<any>>(load: () => Promise<{ default: T }>) => React.lazy(() => arrive(load))
+export const later = <T extends React.ComponentType<any>>(load: () => Promise<{ default: T }>, page = false) => React.lazy(() => arrive(load, page))
 
 /** Says so where a part could not be shown, in place of an empty page. A new address (`at`) is a
  * fresh start; `quiet` leaves a small part out without a word. */

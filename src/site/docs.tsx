@@ -106,13 +106,23 @@ export function DocsLayout() {
 const inlineCode = "relative rounded-md bg-muted px-[0.3rem] py-[0.2rem] font-mono text-[0.8rem] break-words outline-none"
 const linkClass = "font-medium underline underline-offset-4"
 
+/** A table's column headings, to tell the tables of one page apart. */
+type Piece = { tagName?: string; value?: string; children?: unknown[] }
+function headings(piece: Piece | undefined): string {
+  const all: string[] = []
+  const read = (at: Piece): string => at.value ?? (at.children as Piece[] | undefined)?.map(read).join("") ?? ""
+  const find = (at: Piece) => (at.tagName === "th" ? all.push(read(at).trim()) : (at.children as Piece[] | undefined)?.forEach(find))
+  if (piece) find(piece)
+  return all.filter(Boolean).join(", ")
+}
+
 function Prose({ children }: { children: string }) {
   const { search } = useLocation()
   return (
     <Markdown
       remarkPlugins={[remarkGfm]}
       components={{
-        p: (props) => <p className="leading-relaxed [&:not(:first-child)]:mt-6" {...props} />,
+        p: ({ node: _node, ...props }) => <p className="leading-relaxed [&:not(:first-child)]:mt-6" {...props} />,
         a: ({ href = "", children: label }) => {
           const target = resolveHref(href)
           return target.to ? (
@@ -125,19 +135,19 @@ function Prose({ children }: { children: string }) {
             </a>
           )
         },
-        code: (props) => <code className={inlineCode} {...props} />,
-        ul: (props) => <ul className="my-6 ml-6 list-disc" {...props} />,
-        ol: (props) => <ol className="my-6 ml-6 list-decimal" {...props} />,
-        li: (props) => <li className="mt-2" {...props} />,
-        strong: (props) => <strong className="font-medium" {...props} />,
-        table: (props) => (
-          <div tabIndex={0} role="region" aria-label="Table" className="no-scrollbar my-6 w-full overflow-y-auto rounded-xl border outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        code: ({ node: _node, ...props }) => <code className={inlineCode} {...props} />,
+        ul: ({ node: _node, ...props }) => <ul className="my-6 ml-6 list-disc" {...props} />,
+        ol: ({ node: _node, ...props }) => <ol className="my-6 ml-6 list-decimal" {...props} />,
+        li: ({ node: _node, ...props }) => <li className="mt-2" {...props} />,
+        strong: ({ node: _node, ...props }) => <strong className="font-medium" {...props} />,
+        table: ({ node, ...props }) => (
+          <div tabIndex={0} role="region" aria-label={`Table: ${headings(node)}`} className="no-scrollbar my-6 w-full overflow-y-auto rounded-xl border outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <table className="relative w-full overflow-hidden border-none text-sm [&_tbody_tr:last-child]:border-b-0" {...props} />
           </div>
         ),
-        tr: (props) => <tr className="m-0 border-b" {...props} />,
-        th: (props) => <th className="px-4 py-2 text-left font-bold [&[align=center]]:text-center [&[align=right]]:text-right" {...props} />,
-        td: (props) => <td className="px-4 py-2 text-left whitespace-nowrap [&[align=center]]:text-center [&[align=right]]:text-right" {...props} />,
+        tr: ({ node: _node, ...props }) => <tr className="m-0 border-b" {...props} />,
+        th: ({ node: _node, ...props }) => <th className="px-4 py-2 text-left font-bold [&[align=center]]:text-center [&[align=right]]:text-right" {...props} />,
+        td: ({ node: _node, ...props }) => <td className="px-4 py-2 text-left whitespace-nowrap [&[align=center]]:text-center [&[align=right]]:text-right" {...props} />,
       }}
     >
       {children}

@@ -1,0 +1,86 @@
+---
+title: Animated Icons
+description: 65 icons that move like what they stand for. The bell swings, the bin opens its lid.
+---
+
+<ComponentPreview name="animated-icons-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/animated-icons.json
+```
+
+```bash
+npm install @hugeicons/core-free-icons
+```
+
+<ComponentSource name="animated-icons" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { BellIcon, CopyIcon } from "@/components/ui/animated-icons"
+```
+
+```tsx
+<Button>
+  <BellIcon />
+  Notify me
+</Button>
+```
+
+An icon plays when the button, link or label around it is hovered or focused, not only when the icon itself is.
+
+<ComponentPreview name="animated-icons-buttons" />
+
+## When it plays
+
+| `trigger` | It plays |
+| --- | --- |
+| `"hover"` | On hover and focus. The default. |
+| `"loop"` | All the time. `animate` is short for it. |
+| `"mount"` | Once, when it appears. |
+| `"none"` | Never. |
+
+Save `loop` for something that is really going on, such as a recording.
+
+## Two states
+
+Copy, Heart, Menu, Mic, PlayPause and Theme change into something else with `active`. Copy becomes a tick, and Menu becomes a cross.
+
+```tsx
+<CopyIcon active={copied} />
+```
+
+## Any other icon
+
+`AnimatedIcon` moves any icon from Hugeicons. Pick a motion and hover the icons.
+
+<ComponentPreview name="animated-icons-any" />
+
+```tsx
+import { Camera01Icon } from "@hugeicons/core-free-icons"
+
+<AnimatedIcon icon={Camera01Icon} animation="shake" />
+```
+
+`parts` moves single pieces instead of the whole icon, by their place in its data: `parts={{ 1: "lift" }}`.
+
+## Accessibility
+
+Icons are hidden from screen readers unless you give them an `aria-label`. A button with only an icon needs a label of its own. With reduced motion nothing plays, and two-state icons switch at once.
+
+## API Reference
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `number` | `24` |
+| `strokeWidth` | `number` | the icon's own |
+| `trigger` | `"hover" \| "loop" \| "mount" \| "none"` | `"hover"` |
+| `animate` | `boolean` | `false` |
+| `active` | `boolean` | `false` |

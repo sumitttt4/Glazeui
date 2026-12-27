@@ -1,0 +1,53 @@
+---
+title: Voice Input
+description: Press to talk. Shows your voice as it hears it, the time, and the words so far, then hands you the text.
+group: agents
+---
+
+<ComponentPreview name="voice-input-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/voice-input.json
+```
+
+<ComponentSource name="voice-input" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { VoiceInput } from "@/components/ui/voice-input"
+```
+
+```tsx
+<VoiceInput onTranscript={(text) => text && send(text)} />
+```
+
+`onTranscript` is called once, when recording stops. The text is empty if nothing was heard, so check before you send it.
+
+## Browsers
+
+The words come from the browser's own speech recognition. Chrome, Edge and Safari have it. Firefox does not, and there the waveform still moves but no text comes back.
+
+Some browsers, Chrome among them, send the sound to their maker's servers to turn it into text. Say so if your product promises that audio stays on the device.
+
+The microphone works only on `https` pages and on `localhost`, and the browser asks first.
+
+## Without a microphone
+
+If there is no microphone, or the person says no, made-up levels are shown with a line that says so. Set `simulateWithoutMic={false}` to keep the waveform still instead.
+
+## API Reference
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `onTranscript` | `(text: string) => void` | - |
+| `lang` | `string` | `"en-US"` |
+| `simulateWithoutMic` | `boolean` | `true` |
+
+`lang` is the language to listen for, such as `"hi-IN"` or `"es-ES"`.

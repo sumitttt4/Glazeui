@@ -31,7 +31,8 @@ export function CopyButton({ value, className }: { value: string; className?: st
       size="icon"
       variant="ghost"
       aria-label={copied ? "Copied" : "Copy"}
-      className={cn("absolute top-3 right-2 z-10 size-7 opacity-70 hover:opacity-100 focus-visible:opacity-100", className)}
+      // The block's own ground, made solid, so a long line passes under it.
+      className={cn("text-muted-foreground hover:text-foreground absolute top-3 right-2 z-10 size-7 [background:linear-gradient(var(--code),var(--code)),var(--background)] after:absolute after:inset-y-0 after:left-full after:w-2 after:[background:inherit]", className)}
       onClick={() => {
         void navigator.clipboard?.writeText(value).then(() => {
           setCopied(true)

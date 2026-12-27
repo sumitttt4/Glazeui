@@ -96,8 +96,8 @@
     {
       "name": "animated-icons",
       "type": "registry:ui",
-      "title": "animated icons",
-      "description": "Editable animated-icons source with the Glaze theme.",
+      "title": "Animated Icons",
+      "description": "65 icons that move like what they stand for. The bell swings, the bin opens its lid.",
       "dependencies": [
         "@hugeicons/core-free-icons"
       ],
@@ -112,8 +112,8 @@
     {
       "name": "animated-number",
       "type": "registry:ui",
-      "title": "animated number",
-      "description": "Editable animated-number source with the Glaze theme.",
+      "title": "Animated Number",
+      "description": "A number that rolls to its new value, one digit at a time.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -192,8 +192,8 @@
     {
       "name": "audio-waveform",
       "type": "registry:ui",
-      "title": "audio waveform",
-      "description": "Editable audio-waveform source with the Glaze theme.",
+      "title": "Audio Waveform",
+      "description": "Bars, or a line, that move with a voice.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -388,8 +388,8 @@
     {
       "name": "chat-window",
       "type": "registry:ui",
-      "title": "chat window",
-      "description": "Editable chat-window source with the Glaze theme.",
+      "title": "Chat Window",
+      "description": "A complete chat. You give it one function that answers, and it does the rest: streaming, stop, retry, suggestions, files and voice.",
       "dependencies": [
         "@hugeicons/core-free-icons",
         "@hugeicons/react"
@@ -634,8 +634,8 @@
     {
       "name": "direction",
       "type": "registry:ui",
-      "title": "direction",
-      "description": "Editable direction source with the Glaze theme.",
+      "title": "Direction",
+      "description": "Tells the components inside it that the page reads from right to left, as in Arabic, Hebrew or Urdu.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -893,8 +893,8 @@
     {
       "name": "live-transcript",
       "type": "registry:ui",
-      "title": "live transcript",
-      "description": "Editable live-transcript source with the Glaze theme.",
+      "title": "Live Transcript",
+      "description": "Speech as text while it is being said, with times and speakers, and the newest line always in view.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -907,8 +907,8 @@
     {
       "name": "markdown",
       "type": "registry:ui",
-      "title": "markdown",
-      "description": "Editable markdown source with the Glaze theme.",
+      "title": "Markdown",
+      "description": "Shows the Markdown a model or a person writes: headings, lists, tables, links and colored code.",
       "dependencies": [
         "react-markdown",
         "rehype-highlight",
@@ -944,8 +944,8 @@
     {
       "name": "material-picker",
       "type": "registry:ui",
-      "title": "material picker",
-      "description": "Editable material-picker source with the Glaze theme.",
+      "title": "Material Picker",
+      "description": "Switch a page, or one part of it, between the four finishes: Normal, Glass, Frost and Aurora.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -1014,8 +1014,8 @@
     {
       "name": "model-picker",
       "type": "registry:ui",
-      "title": "model picker",
-      "description": "Editable model-picker source with the Glaze theme.",
+      "title": "Model Picker",
+      "description": "Choose a model from a list you can search, grouped by provider, with what each one is good at.",
       "dependencies": [
         "@hugeicons/core-free-icons",
         "@hugeicons/react"
@@ -1209,8 +1209,8 @@
     {
       "name": "prompt-suggestions",
       "type": "registry:ui",
-      "title": "prompt suggestions",
-      "description": "Editable prompt-suggestions source with the Glaze theme.",
+      "title": "Prompt Suggestions",
+      "description": "Somewhere to start in an empty chat, as cards or as pills.",
       "dependencies": [
         "@hugeicons/react"
       ],
@@ -1430,8 +1430,8 @@
     {
       "name": "sonner",
       "type": "registry:ui",
-      "title": "sonner",
-      "description": "Editable sonner source with the Glaze theme.",
+      "title": "Sonner",
+      "description": "Short messages in the corner, built on Sonner and styled to match.",
       "dependencies": [
         "lucide-react",
         "next-themes",
@@ -1448,8 +1448,8 @@
     {
       "name": "speak-button",
       "type": "registry:ui",
-      "title": "speak button",
-      "description": "Editable speak-button source with the Glaze theme.",
+      "title": "Speak Button",
+      "description": "Reads a text aloud, and stops when pressed again.",
       "dependencies": [],
       "registryDependencies": [
         "sumitttt4/glazeui/button#main"
@@ -1529,8 +1529,8 @@
     {
       "name": "streaming-text",
       "type": "registry:ui",
-      "title": "streaming text",
-      "description": "Editable streaming-text source with the Glaze theme.",
+      "title": "Streaming Text",
+      "description": "An answer that arrives word by word, and a line that shimmers while you wait for it.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -1728,8 +1728,8 @@
     {
       "name": "token-counter",
       "type": "registry:ui",
-      "title": "token counter",
-      "description": "Editable token-counter source with the Glaze theme.",
+      "title": "Token Counter",
+      "description": "How full the context window is, as a small ring. Opened, what is filling it and what it costs.",
       "dependencies": [],
       "registryDependencies": [
         "sumitttt4/glazeui/popover#main"
@@ -1845,8 +1845,8 @@
     {
       "name": "voice-input",
       "type": "registry:ui",
-      "title": "voice input",
-      "description": "Editable voice-input source with the Glaze theme.",
+      "title": "Voice Input",
+      "description": "Press to talk. Shows your voice as it hears it, the time, and the words so far, then hands you the text.",
       "dependencies": [],
       "registryDependencies": [
         "sumitttt4/glazeui/animated-icons#main",
@@ -1863,8 +1863,8 @@
     {
       "name": "voice-orb",
       "type": "registry:ui",
-      "title": "voice orb",
-      "description": "Editable voice-orb source with the Glaze theme.",
+      "title": "Voice Orb",
+      "description": "The face of a voice assistant. It breathes while it waits, swells as you speak and swirls while it thinks.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [

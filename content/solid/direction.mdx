@@ -1,0 +1,58 @@
+---
+title: Direction
+description: Tells the components inside it that the page reads from right to left, as in Arabic, Hebrew or Urdu.
+---
+
+<ComponentPreview name="direction-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/direction.json
+```
+
+```bash
+npm install @base-ui/react
+```
+
+<ComponentSource name="direction" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { DirectionProvider } from "@/components/ui/direction"
+```
+
+```tsx
+<DirectionProvider direction="rtl">
+  <div dir="rtl">
+    <App />
+  </div>
+</DirectionProvider>
+```
+
+You need both. `dir` is what the browser reads to lay the page out. `DirectionProvider` tells the components, so that arrow keys and menus go the right way too.
+
+For a whole site, put `dir="rtl"` on `<html>` instead of on a `div`.
+
+## Reading it
+
+```tsx
+import { useDirection } from "@/components/ui/direction"
+
+const direction = useDirection()
+```
+
+## In your own components
+
+Use `ms-`, `me-`, `ps-`, `pe-`, `text-start` and `text-end` in place of left and right, and the layout turns around by itself.
+
+## API Reference
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `direction` | `"ltr" \| "rtl"` | `"ltr"` |

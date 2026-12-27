@@ -1,0 +1,56 @@
+---
+title: Prompt Suggestions
+description: Somewhere to start in an empty chat, as cards or as pills.
+group: agents
+---
+
+<ComponentPreview name="prompt-suggestions-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/prompt-suggestions.json
+```
+
+```bash
+npm install @hugeicons/react
+```
+
+<ComponentSource name="prompt-suggestions" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { PromptSuggestions } from "@/components/ui/prompt-suggestions"
+```
+
+```tsx
+<PromptSuggestions
+  onSelect={send}
+  suggestions={[
+    { title: "Draft an email", description: "Polite, short, specific" },
+    { title: "Plan my week", prompt: "Plan my week in three steps, nothing more." },
+  ]}
+/>
+```
+
+`onSelect` gets the `prompt` if there is one, and the `title` if not. That way the card can stay short while the model gets the full request.
+
+## Cards or pills
+
+- `cards`, the default, have room for a second line. Use them while the chat is empty.
+- `pills` fit in a row. Use them above the message box, or for what to ask next.
+
+## API Reference
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `suggestions` | `PromptSuggestion[]` | - |
+| `onSelect` | `(prompt: string) => void` | - |
+| `variant` | `"cards" \| "pills"` | `"cards"` |
+
+Each suggestion takes a `title`, and optionally a `description`, a `prompt` and an `icon` from Hugeicons. Titles are used as keys, so keep them different.

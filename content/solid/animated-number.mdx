@@ -1,0 +1,57 @@
+---
+title: Animated Number
+description: A number that rolls to its new value, one digit at a time.
+---
+
+<ComponentPreview name="animated-number-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/animated-number.json
+```
+
+<ComponentSource name="animated-number" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { AnimatedNumber } from "@/components/ui/animated-number"
+```
+
+```tsx
+<AnimatedNumber value={total} />
+```
+
+Change `value` and it rolls. Digits are matched from the right, so when 99 becomes 100 the ones stay the ones.
+
+## Money, percent and short numbers
+
+<ComponentPreview name="animated-number-format" />
+
+`format` takes the options of [Intl.NumberFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat). Signs, commas and the decimal point are placed for the `locale`.
+
+```tsx
+<AnimatedNumber value={1280.5} format={{ style: "currency", currency: "EUR" }} locale="de-DE" />
+```
+
+Use a locale that writes numbers with 0 to 9. Other digits are shown but do not roll.
+
+## Accessibility
+
+Screen readers get the finished number, not the moving digits. With reduced motion it changes at once.
+
+## API Reference
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `number` | - |
+| `format` | `Intl.NumberFormatOptions` | - |
+| `locale` | `string` | `"en-US"` |
+| `duration` | `number` | `600` |
+
+`duration` is in milliseconds.

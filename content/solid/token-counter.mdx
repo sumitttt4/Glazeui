@@ -1,0 +1,58 @@
+---
+title: Token Counter
+description: How full the context window is, as a small ring. Opened, what is filling it and what it costs.
+group: agents
+---
+
+<ComponentPreview name="token-counter-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/token-counter.json
+```
+
+<ComponentSource name="token-counter" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { TokenCounter } from "@/components/ui/token-counter"
+```
+
+```tsx
+<TokenCounter
+  used={84000}
+  limit={200000}
+  costPerMillion={3}
+  parts={[
+    { label: "Files", tokens: 60000 },
+    { label: "Conversation", tokens: 24000 },
+  ]}
+/>
+```
+
+It shows the numbers you give it and does not count tokens itself. Most model APIs return the count with each answer.
+
+## When it gets full
+
+<ComponentPreview name="token-counter-levels" />
+
+The ring turns amber at 70% and red at 90%. From 90%, opening it also says in words that the window is almost full, and past the limit it says by how much.
+
+It never rounds a nearly full window up to 100%, or a barely used one down to zero.
+
+## API Reference
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `used` | `number` | - |
+| `limit` | `number` | - |
+| `parts` | `{ label: string; tokens: number; color?: string }[]` | - |
+| `costPerMillion` | `number` | - |
+
+`costPerMillion` is the price in US dollars of a million input tokens. Leave it out and no cost is shown.

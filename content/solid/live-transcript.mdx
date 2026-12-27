@@ -1,0 +1,81 @@
+---
+title: Live Transcript
+description: Speech as text while it is being said, with times and speakers, and the newest line always in view.
+group: agents
+---
+
+<ComponentPreview name="live-transcript-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/live-transcript.json
+```
+
+<ComponentSource name="live-transcript" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { LiveTranscript, useSpeechRecognition } from "@/components/ui/live-transcript"
+```
+
+```tsx
+const speech = useSpeechRecognition({ speaker: "You" })
+
+<LiveTranscript segments={speech.segments} interim={speech.interim} listening={speech.listening} />
+<Button onClick={speech.listening ? speech.stop : speech.start}>
+  {speech.listening ? "Stop" : "Start"}
+</Button>
+```
+
+A phrase that is finished becomes a segment. Words still being heard are `interim`, shown fainter, because they can still change.
+
+## Your own service
+
+`LiveTranscript` only shows what it is given, so any speech service can feed it. Add a segment for each finished phrase.
+
+```tsx
+<LiveTranscript
+  segments={[
+    { id: "1", at: 1, speaker: "Sam", text: "Let's get started." },
+    { id: "2", at: 4, speaker: "Maya", text: "First, the new onboarding." },
+  ]}
+/>
+```
+
+`at` is in seconds from the start.
+
+## Browsers
+
+`useSpeechRecognition` uses the browser's own speech recognition. Chrome, Edge and Safari have it and Firefox does not. Check `supported` before you offer it.
+
+Some browsers, Chrome among them, send the sound to their maker's servers to turn it into text.
+
+## useSpeechRecognition
+
+Takes `lang` (`"en-US"` unless you say otherwise) and `speaker`, a name to put on each line. It gives back:
+
+| Value | Type | What it is |
+| --- | --- | --- |
+| `supported` | `boolean` | Whether this browser can do it. |
+| `listening` | `boolean` | Whether it is on. |
+| `segments` | `TranscriptSegment[]` | The finished phrases. |
+| `interim` | `string` | What is being heard now. |
+| `text` | `string` | All finished phrases as one text. |
+| `error` | `string \| null` | Why it stopped, such as `"not-allowed"`. |
+| `start`, `stop`, `reset` | functions | `reset` clears the text. |
+
+## API Reference
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `segments` | `TranscriptSegment[]` | - |
+| `interim` | `string` | - |
+| `listening` | `boolean` | `false` |
+| `placeholder` | `ReactNode` | `"Start speaking and your words appear here."` |
+| `showTimestamps` | `boolean` | `true` |

@@ -26,7 +26,7 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/alert-dialog.json
 - animated-icons: 65 animated icons for dashboards and everyday actions: hover to play, loop them, or switch two-state icons.
   npx shadcn@latest add https://glazeui.xyz/r/animated-icons.json
-- animated-number: A number that rolls digit by digit to its new value, for prices, totals and counters.
+- animated-number: A number that rolls to its new value, one digit at a time.
   npx shadcn@latest add https://glazeui.xyz/r/animated-number.json
 - ask-card: A decision the agent has put to the user, with its choices as buttons.
   npx shadcn@latest add https://glazeui.xyz/r/ask-card.json
@@ -36,7 +36,7 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/attachment.json
 - audio-player: Plays a recording and draws its shape from the sound. Drag along it to move through.
   npx shadcn@latest add https://glazeui.xyz/r/audio-player.json
-- audio-waveform: Bars or a line that move with a voice, fed live from the microphone or by simulated levels.
+- audio-waveform: Bars, or a line, that move with a voice.
   npx shadcn@latest add https://glazeui.xyz/r/audio-waveform.json
 - avatar: An image element with a fallback for representing the user.
   npx shadcn@latest add https://glazeui.xyz/r/avatar.json
@@ -58,7 +58,7 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/carousel.json
 - chart: Area, bar, line, pie and radar charts built on Recharts, styled to match the theme.
   npx shadcn@latest add https://glazeui.xyz/r/chart.json
-- chat-window: A complete chat: model picker, context meter, streaming answers with copy, retry and read-aloud, suggestions, files and voice input.
+- chat-window: A complete chat. You give it one function that answers, and it does the rest: streaming, stop, retry, suggestions, files and voice.
   npx shadcn@latest add https://glazeui.xyz/r/chat-window.json
 - checkbox: A control that allows the user to toggle between checked and not checked.
   npx shadcn@latest add https://glazeui.xyz/r/checkbox.json
@@ -114,13 +114,13 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/kbd.json
 - label: Renders an accessible label associated with controls.
   npx shadcn@latest add https://glazeui.xyz/r/label.json
-- live-transcript: Live speech-to-text in the browser, shown as a running transcript with timestamps and speakers.
+- live-transcript: Speech as text while it is being said, with times and speakers, and the newest line always in view.
   npx shadcn@latest add https://glazeui.xyz/r/live-transcript.json
 - markdown: Renders Markdown from a model or a user, with code blocks, tables and links styled to match.
   npx shadcn@latest add https://glazeui.xyz/r/markdown.json
 - marker: Displays an inline status, system note, bordered row, or labeled separator in a conversation.
   npx shadcn@latest add https://glazeui.xyz/r/marker.json
-- material-picker: Switch the whole library, or one part of a page, between Normal, Glass, Frost and Aurora.
+- material-picker: Switch a page, or one part of it, between the four finishes: Normal, Glass, Frost and Aurora.
   npx shadcn@latest add https://glazeui.xyz/r/material-picker.json
 - menubar: A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands.
   npx shadcn@latest add https://glazeui.xyz/r/menubar.json
@@ -128,7 +128,7 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/message.json
 - message-scroller: A chat scroll container that anchors turns, opens saved transcripts, follows streamed responses, loads history without jumping, and jumps to any message.
   npx shadcn@latest add https://glazeui.xyz/r/message-scroller.json
-- model-picker: A searchable model switcher grouped by provider, with capabilities and context size. Fully keyboard driven.
+- model-picker: Choose a model from a list you can search, grouped by provider, with what each one is good at.
   npx shadcn@latest add https://glazeui.xyz/r/model-picker.json
 - native-select: The browser's own select element, styled to match the theme.
   npx shadcn@latest add https://glazeui.xyz/r/native-select.json
@@ -150,7 +150,7 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/popover.json
 - progress: Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.
   npx shadcn@latest add https://glazeui.xyz/r/progress.json
-- prompt-suggestions: Starting points for an empty chat, as cards or pills, with icons and a gentle entrance.
+- prompt-suggestions: Somewhere to start in an empty chat, as cards or as pills.
   npx shadcn@latest add https://glazeui.xyz/r/prompt-suggestions.json
 - questionnaire: A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.
   npx shadcn@latest add https://glazeui.xyz/r/questionnaire.json
@@ -176,7 +176,7 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/slider.json
 - sonner: Toast notifications built on Sonner, styled to match the theme.
   npx shadcn@latest add https://glazeui.xyz/r/sonner.json
-- speak-button: Reads text aloud with the browser's voices; bars dance while it talks.
+- speak-button: Reads a text aloud, and stops when pressed again.
   npx shadcn@latest add https://glazeui.xyz/r/speak-button.json
 - spinner: An indicator that can be used to show a loading state.
   npx shadcn@latest add https://glazeui.xyz/r/spinner.json
@@ -210,7 +210,7 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/toggle.json
 - toggle-group: A set of two-state buttons that can be toggled on or off.
   npx shadcn@latest add https://glazeui.xyz/r/toggle-group.json
-- token-counter: Context window usage as a small ring that opens into a breakdown and estimated cost. Warns at 70% and 90%.
+- token-counter: How full the context window is, as a small ring. Opened, what is filling it and what it costs.
   npx shadcn@latest add https://glazeui.xyz/r/token-counter.json
 - tone-badge: Label a category with a named color role and a paired foreground.
   npx shadcn@latest add https://glazeui.xyz/r/tone-badge.json
@@ -224,9 +224,9 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/turn-status.json
 - undo-button: Acts at once, then gives a few seconds to take it back in the same place. No "Are you sure?".
   npx shadcn@latest add https://glazeui.xyz/r/undo-button.json
-- voice-input: Press to talk: a microphone button with a live waveform, timer and transcript that hands back text.
+- voice-input: Press to talk. Shows your voice as it hears it, the time, and the words so far, then hands you the text.
   npx shadcn@latest add https://glazeui.xyz/r/voice-input.json
-- voice-orb: A living orb for a voice assistant: it breathes when idle, swells with a voice and swirls while thinking.
+- voice-orb: The face of a voice assistant. It breathes while it waits, swells as you speak and swirls while it thinks.
   npx shadcn@latest add https://glazeui.xyz/r/voice-orb.json
 
 ## Blocks

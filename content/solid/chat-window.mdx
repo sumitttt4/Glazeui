@@ -1,0 +1,108 @@
+---
+title: Chat Window
+description: A complete chat. You give it one function that answers, and it does the rest: streaming, stop, retry, suggestions, files and voice.
+group: agents
+---
+
+<ComponentPreview name="chat-window-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/chat-window.json
+```
+
+```bash
+npm install @hugeicons/core-free-icons @hugeicons/react
+```
+
+<ComponentSource name="chat-window" />
+
+</CodeTabs>
+
+The command also adds the nine components it is made of, such as [Model Picker](/docs/components/model-picker) and [Voice Orb](/docs/components/voice-orb). Each one works by itself too.
+
+## Usage
+
+```tsx
+import { ChatWindow } from "@/components/ui/chat-window"
+```
+
+```tsx
+<ChatWindow respond={async (messages) => askYourModel(messages)} />
+```
+
+`respond` gets the whole conversation, newest message last. Return the answer as text and it is shown word by word.
+
+## Streaming
+
+To show the answer as your model writes it, make `respond` an async generator and yield each piece as it lands.
+
+```tsx
+import type { ChatMessage } from "@/components/ui/chat-window"
+
+async function* respond(messages: ChatMessage[]) {
+  const response = await fetch("/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ messages }),
+  })
+  if (!response.ok || !response.body) throw new Error("No answer")
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader()
+  while (true) {
+    const { value, done } = await reader.read()
+    if (done) return
+    yield value
+  }
+}
+```
+
+Call your model from your own server, as here. A key used in the browser can be read by anyone who opens the page.
+
+If `respond` throws, the chat says that something went wrong, and Regenerate asks again.
+
+## Starting from a conversation
+
+Pass `initialMessages` to open a chat that has already begun. Without `models`, the header shows `title`.
+
+<ComponentPreview name="chat-window-conversation" />
+
+## Good to know
+
+- **Files:** the chat passes on the names of attached files, in `message.files`. It does not read or upload them.
+- **Stop:** this ends what is shown. The request itself keeps running unless you cancel it.
+- **Formatting:** answers are shown as plain text. For headings, lists and code, use [Markdown](/docs/components/markdown) in the source.
+- **The meter:** tokens and cost are estimates, at about four characters to a token and $3 per million. Change both in the source to match your model.
+- **Voice:** see [Voice Input](/docs/components/voice-input) for which browsers can turn speech into text.
+
+## Keyboard
+
+- `Enter` sends.
+- `Shift` + `Enter` starts a new line.
+
+## API Reference
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `respond` | `(messages: ChatMessage[]) => Promise<string> \| AsyncIterable<string>` | - |
+| `models` | `ModelOption[]` | - |
+| `model` | `string` | - |
+| `onModelChange` | `(id: string) => void` | - |
+| `suggestions` | `PromptSuggestion[]` | - |
+| `title` | `string` | `"New chat"` |
+| `greeting` | `string` | `"How can I help today?"` |
+| `contextLimit` | `number` | `200000` |
+| `initialMessages` | `ChatMessage[]` | `[]` |
+
+The model picker appears when `models`, `model` and `onModelChange` are all given.
+
+```ts
+type ChatMessage = {
+  id: string
+  role: "user" | "assistant"
+  content: string
+  files?: string[]
+}
+```

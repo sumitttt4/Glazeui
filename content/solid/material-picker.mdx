@@ -1,0 +1,62 @@
+---
+title: Material Picker
+description: Switch a page, or one part of it, between the four finishes: Normal, Glass, Frost and Aurora.
+---
+
+<ComponentPreview name="material-picker-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/material-picker.json
+```
+
+<ComponentSource name="material-picker" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { MaterialPicker, applyMaterial, type Material } from "@/components/ui/material-picker"
+```
+
+```tsx
+const [material, setMaterial] = React.useState<Material>("solid")
+
+<MaterialPicker
+  value={material}
+  onValueChange={(next) => {
+    setMaterial(next)
+    applyMaterial(next)
+  }}
+/>
+```
+
+`applyMaterial` sets `data-material` on the whole page. It is not remembered between visits, so store the choice yourself if it should be.
+
+## One part of a page
+
+Put `data-material` on any element and only what is inside it changes, as in the example above.
+
+```tsx
+<section data-material={material} className="mat-stage">…</section>
+```
+
+Glass needs something behind it to look like glass. The `mat-stage` class gives a box a soft backdrop. More on this in [Material](/docs/material).
+
+## Keyboard
+
+It is one stop with `Tab`. The arrow keys move between the four and choose as they go.
+
+## API Reference
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `"solid" \| "glass" \| "frost" \| "aurora"` | - |
+| `onValueChange` | `(value: Material) => void` | - |
+| `compact` | `boolean` | `false` |
+
+`"solid"` is the one shown as Normal.

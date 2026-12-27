@@ -59,21 +59,22 @@
     "origin": "Glaze",
     "examples": [
       "animated-icons-demo",
-      "animated-icons-any",
-      "animated-icons-buttons"
+      "animated-icons-buttons",
+      "animated-icons-any"
     ],
-    "hasDocs": false,
+    "hasDocs": true,
     "category": "Icons"
   },
   {
     "slug": "animated-number",
     "title": "Animated Number",
-    "description": "A number that rolls digit by digit to its new value, for prices, totals and counters.",
+    "description": "A number that rolls to its new value, one digit at a time.",
     "origin": "Glaze",
     "examples": [
-      "animated-number-demo"
+      "animated-number-demo",
+      "animated-number-format"
     ],
-    "hasDocs": false,
+    "hasDocs": true,
     "category": "Components"
   },
   {
@@ -130,12 +131,12 @@
   {
     "slug": "audio-waveform",
     "title": "Audio Waveform",
-    "description": "Bars or a line that move with a voice, fed live from the microphone or by simulated levels.",
+    "description": "Bars, or a line, that move with a voice.",
     "origin": "Glaze",
     "examples": [
       "audio-waveform-demo"
     ],
-    "hasDocs": false,
+    "hasDocs": true,
     "category": "AI & Voice"
   },
   {
@@ -336,12 +337,13 @@
   {
     "slug": "chat-window",
     "title": "Chat Window",
-    "description": "A complete chat: model picker, context meter, streaming answers with copy, retry and read-aloud, suggestions, files and voice input.",
+    "description": "A complete chat. You give it one function that answers, and it does the rest: streaming, stop, retry, suggestions, files and voice.",
     "origin": "Glaze",
     "examples": [
-      "chat-window-demo"
+      "chat-window-demo",
+      "chat-window-conversation"
     ],
-    "hasDocs": false,
+    "hasDocs": true,
     "category": "AI & Voice"
   },
   {
@@ -524,7 +526,7 @@
     "examples": [
       "direction-demo"
     ],
-    "hasDocs": false,
+    "hasDocs": true,
     "category": "Components"
   },
   {
@@ -812,12 +814,12 @@
   {
     "slug": "live-transcript",
     "title": "Live Transcript",
-    "description": "Live speech-to-text in the browser, shown as a running transcript with timestamps and speakers.",
+    "description": "Speech as text while it is being said, with times and speakers, and the newest line always in view.",
     "origin": "Glaze",
     "examples": [
       "live-transcript-demo"
     ],
-    "hasDocs": false,
+    "hasDocs": true,
     "category": "AI & Voice"
   },
   {
@@ -826,9 +828,10 @@
     "description": "Renders Markdown from a model or a user, with code blocks, tables and links styled to match.",
     "origin": "shadcn/ui",
     "examples": [
-      "markdown-demo"
+      "markdown-demo",
+      "markdown-answer"
     ],
-    "hasDocs": false,
+    "hasDocs": true,
     "category": "AI & Voice"
   },
   {
@@ -852,12 +855,12 @@
   {
     "slug": "material-picker",
     "title": "Material Picker",
-    "description": "Switch the whole library, or one part of a page, between Normal, Glass, Frost and Aurora.",
+    "description": "Switch a page, or one part of it, between the four finishes: Normal, Glass, Frost and Aurora.",
     "origin": "Glaze",
     "examples": [
       "material-picker-demo"
     ],
-    "hasDocs": false,
+    "hasDocs": true,
     "category": "Materials"
   },
   {
@@ -910,12 +913,12 @@
   {
     "slug": "model-picker",
     "title": "Model Picker",
-    "description": "A searchable model switcher grouped by provider, with capabilities and context size. Fully keyboard driven.",
+    "description": "Choose a model from a list you can search, grouped by provider, with what each one is good at.",
     "origin": "Glaze",
     "examples": [
       "model-picker-demo"
     ],
-    "hasDocs": false,
+    "hasDocs": true,
     "category": "AI & Voice"
   },
   {
@@ -1043,12 +1046,12 @@
   {
     "slug": "prompt-suggestions",
     "title": "Prompt Suggestions",
-    "description": "Starting points for an empty chat, as cards or pills, with icons and a gentle entrance.",
+    "description": "Somewhere to start in an empty chat, as cards or as pills.",
     "origin": "Glaze",
     "examples": [
       "prompt-suggestions-demo"
     ],
-    "hasDocs": false,
+    "hasDocs": true,
     "category": "AI & Voice"
   },
   {
@@ -1234,18 +1237,18 @@
     "examples": [
       "sonner-demo"
     ],
-    "hasDocs": false,
+    "hasDocs": true,
     "category": "Components"
   },
   {
     "slug": "speak-button",
     "title": "Speak Button",
-    "description": "Reads text aloud with the browser's voices; bars dance while it talks.",
+    "description": "Reads a text aloud, and stops when pressed again.",
     "origin": "Glaze",
     "examples": [
       "speak-button-demo"
     ],
-    "hasDocs": false,
+    "hasDocs": true,
     "category": "AI & Voice"
   },
   {
@@ -1308,9 +1311,10 @@
     "description": "An AI answer that arrives word by word, plus shimmering text for while the model is working.",
     "origin": "Glaze",
     "examples": [
-      "streaming-text-demo"
+      "streaming-text-demo",
+      "streaming-text-stream"
     ],
-    "hasDocs": false,
+    "hasDocs": true,
     "category": "AI & Voice"
   },
   {
@@ -1475,12 +1479,13 @@
   {
     "slug": "token-counter",
     "title": "Token Counter",
-    "description": "Context window usage as a small ring that opens into a breakdown and estimated cost. Warns at 70% and 90%.",
+    "description": "How full the context window is, as a small ring. Opened, what is filling it and what it costs.",
     "origin": "Glaze",
     "examples": [
-      "token-counter-demo"
+      "token-counter-demo",
+      "token-counter-levels"
     ],
-    "hasDocs": false,
+    "hasDocs": true,
     "category": "AI & Voice"
   },
   {
@@ -1560,24 +1565,24 @@
   {
     "slug": "voice-input",
     "title": "Voice Input",
-    "description": "Press to talk: a microphone button with a live waveform, timer and transcript that hands back text.",
+    "description": "Press to talk. Shows your voice as it hears it, the time, and the words so far, then hands you the text.",
     "origin": "Glaze",
     "examples": [
       "voice-input-demo"
     ],
-    "hasDocs": false,
+    "hasDocs": true,
     "category": "AI & Voice"
   },
   {
     "slug": "voice-orb",
     "title": "Voice Orb",
-    "description": "A living orb for a voice assistant: it breathes when idle, swells with a voice and swirls while thinking.",
+    "description": "The face of a voice assistant. It breathes while it waits, swells as you speak and swirls while it thinks.",
     "origin": "Glaze",
     "examples": [
       "voice-orb-demo",
       "voice-orb-agent"
     ],
-    "hasDocs": false,
+    "hasDocs": true,
     "category": "AI & Voice"
   }
 ]

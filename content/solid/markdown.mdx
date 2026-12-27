@@ -1,0 +1,57 @@
+---
+title: Markdown
+description: Shows the Markdown a model or a person writes: headings, lists, tables, links and colored code.
+group: agents
+---
+
+<ComponentPreview name="markdown-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/markdown.json
+```
+
+```bash
+npm install react-markdown rehype-highlight remark-cjk-friendly remark-gfm
+```
+
+<ComponentSource name="markdown" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { MarkdownText } from "@/components/ui/markdown"
+```
+
+```tsx
+<MarkdownText>{answer}</MarkdownText>
+```
+
+HTML inside the text is not run, so an answer can't add anything to your page.
+
+## Code and tables
+
+<ComponentPreview name="markdown-answer" />
+
+Name the language after the three backticks and the code is colored. The colors come from the Glaze styles.
+
+## Links to files
+
+An agent often links to a file in the project. Pass `onOpenFile` and those links call it with the path. Links to the web still open in a new tab.
+
+```tsx
+<MarkdownText onOpenFile={(path) => openFile(path)}>{answer}</MarkdownText>
+```
+
+## API Reference
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `string` | - |
+| `onOpenFile` | `(path: string) => void` | - |
+| `className` | `string` | - |

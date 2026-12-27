@@ -1,0 +1,77 @@
+---
+title: Sonner
+description: Short messages in the corner, built on Sonner and styled to match.
+---
+
+<ComponentPreview name="sonner-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/sonner.json
+```
+
+```bash
+npm install sonner next-themes lucide-react
+```
+
+<ComponentSource name="sonner" />
+
+</CodeTabs>
+
+## Usage
+
+Put `Toaster` in your app once, near the top.
+
+```tsx
+import { Toaster } from "@/components/ui/sonner"
+
+export function App() {
+  return (
+    <>
+      <Routes />
+      <Toaster />
+    </>
+  )
+}
+```
+
+Then call `toast` from anywhere.
+
+```tsx
+import { toast } from "sonner"
+
+toast.success("Changes saved")
+```
+
+## Kinds
+
+`toast.success`, `toast.info`, `toast.warning` and `toast.error` each have an icon. `toast.promise` follows something that takes time and changes with it.
+
+```tsx
+toast.promise(save(), {
+  loading: "Saving…",
+  success: "Saved",
+  error: "Could not save. Try again.",
+})
+```
+
+A message can offer one thing to do:
+
+```tsx
+toast("Message archived", { action: { label: "Undo", onClick: restore } })
+```
+
+A toast goes away by itself, so don't put anything there that people must not miss.
+
+## Light and dark
+
+The theme comes from `next-themes`. If you don't use it, the toasts follow the device. Pass `theme="light"` or `theme="dark"` to decide yourself.
+
+## Sonner or Toast
+
+[Toast](/docs/components/toast) does the same job on Base UI, without Sonner. Use one of the two in an app, not both.
+
+`Toaster` takes everything [Sonner's own](https://sonner.emilkowal.ski/toaster) does.

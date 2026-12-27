@@ -1,0 +1,67 @@
+---
+title: Audio Waveform
+description: Bars, or a line, that move with a voice.
+group: agents
+---
+
+<ComponentPreview name="audio-waveform-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/audio-waveform.json
+```
+
+<ComponentSource name="audio-waveform" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { AudioWaveform, useMicrophoneLevels } from "@/components/ui/audio-waveform"
+```
+
+```tsx
+const mic = useMicrophoneLevels({ bands: 32 })
+
+<AudioWaveform levels={mic.levels} />
+<Button onClick={() => (mic.status === "live" ? mic.stop() : mic.start())}>Microphone</Button>
+```
+
+`levels` is a list of numbers from 0 to 1, one for each bar. They can come from anywhere: a microphone, a file that is playing, or a call.
+
+## The microphone
+
+`useMicrophoneLevels` measures loudness and nothing else. No sound is recorded or sent anywhere. Call `start` from a click, and the browser asks for permission.
+
+| Value | What it is |
+| --- | --- |
+| `status` | `"idle"`, `"requesting"`, `"live"`, `"denied"` or `"unsupported"`. |
+| `levels` | One value for each bar. |
+| `level` | The average of them, for a [Voice Orb](/docs/components/voice-orb). |
+| `start`, `stop` | `stop` lets go of the microphone. |
+
+It takes `bands`, the number of bars (24), and `smoothing` from 0 to 1 (0.75).
+
+## Without a microphone
+
+`useSimulatedLevels(active, bands)` moves like speech without any sound. Use it for a preview, and don't let it pass for a real recording.
+
+## Color
+
+It draws in the text color, so set it with a class such as `text-foreground`.
+
+## Accessibility
+
+The waveform is hidden from screen readers. Say in text whether you are recording.
+
+## API Reference
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `levels` | `number[]` | - |
+| `variant` | `"bars" \| "line"` | `"bars"` |
+| `height` | `number` | `40` |

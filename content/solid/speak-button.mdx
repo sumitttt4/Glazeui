@@ -1,0 +1,54 @@
+---
+title: Speak Button
+description: Reads a text aloud, and stops when pressed again.
+group: agents
+---
+
+<ComponentPreview name="speak-button-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/speak-button.json
+```
+
+<ComponentSource name="speak-button" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { SpeakButton } from "@/components/ui/speak-button"
+```
+
+```tsx
+<SpeakButton text={answer} />
+```
+
+It uses the voices already on the person's device, so there is nothing to pay for and nothing to set up. How good they sound depends on the device and the browser. Where there are none, the button is disabled.
+
+It takes everything [Button](/docs/components/button) does, such as `size` and `variant`.
+
+## Your own control
+
+`useSpeech` is what the button is built on.
+
+```tsx
+import { useSpeech } from "@/components/ui/speak-button"
+
+const { supported, speaking, voices, speak, stop } = useSpeech({ lang: "en-GB", rate: 1.1 })
+```
+
+`voices` is the list the browser offers. Pass one to `speak(text, voice)`, or to the button as `voice`. Only one text is read at a time: starting another stops the first.
+
+## API Reference
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `text` | `string` | - |
+| `voice` | `SpeechSynthesisVoice` | - |
+| `rate` | `number` | `1` |
+| `children` | `ReactNode` | `"Listen"`, or `"Stop"` while it reads |

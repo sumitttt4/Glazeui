@@ -1,0 +1,56 @@
+---
+title: Streaming Text
+description: An answer that arrives word by word, and a line that shimmers while you wait for it.
+group: agents
+---
+
+<ComponentPreview name="streaming-text-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/streaming-text.json
+```
+
+<ComponentSource name="streaming-text" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { ShimmerText, StreamingText } from "@/components/ui/streaming-text"
+```
+
+```tsx
+{waiting ? <ShimmerText>Thinking…</ShimmerText> : <StreamingText text={answer} />}
+```
+
+Give it a whole text and it plays it out at `speed` words a second.
+
+## From a real stream
+
+When the text itself grows, set `speed={0}`. Each new word shows as soon as it lands, with nothing held back.
+
+<ComponentPreview name="streaming-text-stream" />
+
+## Waiting
+
+`ShimmerText` is for the time before the first word. Say what is happening, such as "Searching the web…", not just that something is.
+
+## Accessibility
+
+New words are announced politely, without moving the focus. With reduced motion the words appear without fading and the shimmer keeps still.
+
+## API Reference
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `text` | `string` | - |
+| `speed` | `number` | `28` |
+| `caret` | `boolean` | `true` |
+| `onDone` | `() => void` | - |
+
+`onDone` is called when everything given so far is shown. With `speed={0}` that is after every piece, so use the end of your stream instead.

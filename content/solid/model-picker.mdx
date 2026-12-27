@@ -1,0 +1,70 @@
+---
+title: Model Picker
+description: Choose a model from a list you can search, grouped by provider, with what each one is good at.
+group: agents
+---
+
+<ComponentPreview name="model-picker-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/model-picker.json
+```
+
+```bash
+npm install @hugeicons/core-free-icons @hugeicons/react
+```
+
+<ComponentSource name="model-picker" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { ModelPicker, type ModelOption } from "@/components/ui/model-picker"
+```
+
+```tsx
+const models: ModelOption[] = [
+  { id: "fast", name: "Fast", provider: "Acme", tags: ["Quick replies"], context: 128000 },
+  { id: "deep", name: "Deep", provider: "Acme", description: "Takes its time.", context: 1000000 },
+]
+
+const [model, setModel] = React.useState("fast")
+
+<ModelPicker models={models} value={model} onValueChange={setModel} />
+```
+
+Models with the same `provider` are listed together, in the order you give them. Search looks at the name, the provider, the tags and the description.
+
+## A model
+
+| Field | Type | What it does |
+| --- | --- | --- |
+| `id` | `string` | What `onValueChange` hands back. |
+| `name` | `string` | Shown in the list and on the button. |
+| `provider` | `string` | Its group, and the letter on its mark. |
+| `description` | `string` | One or two lines under the name. |
+| `tags` | `string[]` | Three are shown. The rest are counted. |
+| `context` | `number` | Context window in tokens, shown as 128K or 1M. |
+| `color` | `string` | The color of its mark. |
+| `disabled` | `boolean` | Listed, but can't be picked. |
+
+## Keyboard
+
+- `↑` and `↓` move through the list.
+- `Enter` picks.
+- `Esc` closes the list and changes nothing.
+
+## API Reference
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `models` | `ModelOption[]` | - |
+| `value` | `string` | - |
+| `onValueChange` | `(id: string) => void` | - |
+| `placeholder` | `string` | `"Choose a model"` |

@@ -1,0 +1,78 @@
+---
+title: Voice Orb
+description: The face of a voice assistant. It breathes while it waits, swells as you speak and swirls while it thinks.
+group: agents
+---
+
+<ComponentPreview name="voice-orb-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/voice-orb.json
+```
+
+<ComponentSource name="voice-orb" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { VoiceOrb } from "@/components/ui/voice-orb"
+```
+
+```tsx
+<VoiceOrb state="listening" level={level} />
+```
+
+## States
+
+- `idle`: it breathes slowly.
+- `listening`: rings move outwards, and it swells with `level`.
+- `thinking`: the colors turn faster.
+- `speaking`: the glow is stronger, and it swells with `level`.
+
+## Following a voice
+
+`level` is loudness from 0 to 1. `useMicrophoneLevels` from [Audio Waveform](/docs/components/audio-waveform) gives you one from the microphone.
+
+```tsx
+const mic = useMicrophoneLevels()
+
+<VoiceOrb state={mic.status === "live" ? "listening" : "idle"} level={mic.level} />
+```
+
+Ordinary speech is quiet, so multiply the level by about 2 if the orb hardly moves.
+
+## A whole turn
+
+You speak, it listens, thinks and answers. This one is played from a script and does not use your microphone.
+
+<ComponentPreview name="voice-orb-agent" />
+
+## Color
+
+The orb takes your primary color and mixes two more from it. Set all three with `--orb-a`, `--orb-b` and `--orb-c`:
+
+```tsx
+const colors = { "--orb-a": "#0f766e", "--orb-b": "#5eead4", "--orb-c": "#fde68a" }
+
+<VoiceOrb style={colors as React.CSSProperties} />
+```
+
+## Accessibility
+
+The orb is an image with a label that names its state, such as "Voice assistant listening". A change of state is not read out, so say the important ones in text as well. With reduced motion it keeps still, and only its size follows `level`.
+
+## API Reference
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `state` | `"idle" \| "listening" \| "thinking" \| "speaking"` | `"idle"` |
+| `level` | `number` | `0` |
+| `size` | `number` | `120` |
+
+Under 40 pixels an idle orb does not move, so a long chat can have one beside every answer.

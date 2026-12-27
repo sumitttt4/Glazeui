@@ -19,7 +19,7 @@ import { STILLS } from "./gallery-stills"
 type Entry = (typeof catalog)[number]
 
 const GROUPS: { name: string; slugs: string }[] = [
-  { name: "AI and voice", slugs: "chat-window composer voice-orb live-transcript streaming-text tool-steps reasoning ask-card diff-view audio-player voice-input audio-waveform message message-scroller markdown questionnaire task-notice prompt-suggestions model-picker context-ring token-counter turn-status status-glyph dot-loader speak-button attachment bubble" },
+  { name: "AI and voice", slugs: "chat-window citations artifact-panel task-list composer voice-orb live-transcript streaming-text tool-steps reasoning ask-card diff-view audio-player voice-input audio-waveform message message-scroller markdown questionnaire task-notice prompt-suggestions model-picker context-ring token-counter turn-status status-glyph dot-loader speak-button attachment bubble" },
   { name: "Buttons and actions", slugs: "button button-group undo-button toggle toggle-group copy-snippet animated-icons dropdown-menu context-menu menubar command" },
   { name: "Forms", slugs: "input field input-group textarea password-field input-otp number-field tag-input select combobox native-select checkbox radio-group switch slider option-card file-upload inline-edit calendar date-range-picker palette-picker material-picker label" },
   { name: "Overlays", slugs: "dialog alert-dialog drawer sheet popover hover-card tooltip" },
@@ -40,7 +40,7 @@ const groups = GROUPS.map((group, i) => ({
 
 /** How a component is shown: the window's width, another example than the first, or from its top edge. */
 const SHOW: Record<string, { w?: number; example?: string; top?: boolean }> = {
-  "chat-window": { w: 560 }, "voice-orb": { w: 340 }, "live-transcript": { w: 440 }, "streaming-text": { w: 380 },
+  "chat-window": { w: 560 }, citations: { w: 480 }, "artifact-panel": { w: 500 }, "task-list": { w: 420, example: "task-list-states" }, "voice-orb": { w: 340 }, "live-transcript": { w: 440 }, "streaming-text": { w: 380 },
   "tool-steps": { w: 420, example: "tool-steps-list" }, questionnaire: { w: 560 }, message: { w: 500 }, "message-scroller": { w: 640, top: true },
   "prompt-suggestions": { w: 620 }, "model-picker": { w: 320 }, "context-ring": { w: 190 }, "token-counter": { w: 340 },
   "turn-status": { w: 340 }, "dot-loader": { w: 400 }, attachment: { w: 560 }, bubble: { w: 520 }, "speak-button": { w: 360 },

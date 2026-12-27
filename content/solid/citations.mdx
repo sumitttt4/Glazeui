@@ -1,0 +1,65 @@
+---
+title: Citations
+description: Numbered marks in an answer that open the source and the sentence it came from, with the list of sources under it.
+---
+
+<ComponentPreview name="citations-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/citations.json
+```
+
+<ComponentSource name="citations" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Citations, CitedText, SourceList } from "@/components/ui/citations"
+```
+
+```tsx
+<Citations sources={sources}>
+  <p><CitedText>{answer}</CitedText></p>
+  <SourceList />
+</Citations>
+```
+
+Ask the model to write `[1]` after a claim, or `[1, 3]` when it rests on two sources, and give it the numbered list of sources. `CitedText` puts a mark in place of each. A number that no source has is left as it was written.
+
+To place a mark yourself, use `<Cite of={1} />` or `<Cite of={[1, 3]} />`.
+
+## While it is written
+
+Pass `streaming`, and a mark that is only half there is held back instead of flashing by as `[1`.
+
+<ComponentPreview name="citations-stream" />
+
+## With Markdown
+
+`CitedText` takes plain text. In a Markdown answer, draw the paragraphs with your own renderer and use `CitedText` for the text inside them.
+
+## Props
+
+`Citations` takes `sources`, in the order they are numbered:
+
+| Field | Type | What it is |
+| --- | --- | --- |
+| `title` | `string` | The page or document |
+| `url` | `string` | Where it opens. Only `http` and `https` are linked, whatever the model wrote |
+| `quote` | `string` | The sentence the claim rests on |
+| `site` | `string` | Otherwise the address's own name |
+| `icon` | `ReactNode` | Otherwise the site's first letter |
+
+## What it can't do
+
+It shows what you pass it. It does not check that the source says what the answer claims, so keep `quote` word for word and people can check for themselves.
+
+## Accessibility
+
+Each mark is a button that says which source it stands for. It opens on hover, on a press and from the keyboard, and Escape closes it. Pointing at a source in the list, or reaching it with Tab, lights its marks in the text.

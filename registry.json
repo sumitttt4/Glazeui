@@ -124,6 +124,25 @@
       ]
     },
     {
+      "name": "artifact-panel",
+      "type": "registry:ui",
+      "title": "Artifact Panel",
+      "description": "The letter, page or file being made, beside the chat about it. Every version is kept, with what changed in each.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sumitttt4/glazeui/button#main",
+        "sumitttt4/glazeui/text-morph#main"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/artifact-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "ask-card",
       "type": "registry:ui",
       "title": "Ask Card",
@@ -425,6 +444,25 @@
       "files": [
         {
           "path": "src/components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "citations",
+      "type": "registry:ui",
+      "title": "Citations",
+      "description": "Numbered marks in an answer that open the source and the sentence it came from, with the list of sources under it.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sumitttt4/glazeui/button#main",
+        "sumitttt4/glazeui/popover#main"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/citations.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1619,6 +1657,24 @@
       "files": [
         {
           "path": "src/components/ui/tag-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "task-list",
+      "type": "registry:ui",
+      "title": "Task List",
+      "description": "What an agent means to do, ticked off as it goes. Closed, it is one line that says what it is on now.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sumitttt4/glazeui/text-morph#main"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/task-list.tsx",
           "type": "registry:ui"
         }
       ]

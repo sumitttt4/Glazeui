@@ -43,8 +43,8 @@ function patchStats(patch: string): { added: number; removed: number } {
 function DiffStats({ added, removed, className }: { added: number; removed: number; className?: string }) {
   return (
     <span data-slot="diff-stats" className={cn("shrink-0 text-[12px] tabular-nums", className)}>
-      <span className="text-emerald-600 dark:text-emerald-400">+{added}</span>{" "}
-      <span className="text-rose-600 dark:text-rose-400">−{removed}</span>
+      <span className="text-emerald-700 dark:text-emerald-400">+{added}</span>{" "}
+      <span className="text-rose-700 dark:text-rose-400">−{removed}</span>
     </span>
   )
 }
@@ -62,10 +62,10 @@ function DiffView({ patch, className }: { patch: string; className?: string }) {
           key={index}
           className={cn(
             "min-w-fit px-3 whitespace-pre",
-            line.startsWith("+") && "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+            line.startsWith("+") && "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300",
             line.startsWith("-") && "bg-rose-500/10 text-rose-700 dark:text-rose-300",
-            line.startsWith("@@") && "mt-1 text-muted-foreground/70 first:mt-0",
-            line.startsWith("...") && "text-muted-foreground/70 italic"
+            line.startsWith("@@") && "mt-1 text-muted-foreground first:mt-0",
+            line.startsWith("...") && "text-muted-foreground italic"
           )}
         >
           {line || " "}

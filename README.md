@@ -2,14 +2,14 @@
 
 **React components with a real finish.** · [glazeui.xyz](https://glazeui.xyz) · [Glaze Pro](https://glazeui.xyz/pro)
 
-Glaze UI is a free React component library: interface components, AI and voice components, and animated icons, designed together and each available in four finishes. Copy a component, install it with one command, or hand it to your coding agent over MCP. The core is free and Apache 2.0 licensed, forever; [Glaze Pro](https://glazeui.xyz/pro) adds production blocks and starter apps on top. **Alpha.**
+108 free React components for interfaces, AI chat and voice, for React 19, Tailwind CSS 4 and shadcn/ui. Copy one, install it with one command, or hand the whole library to your coding agent over MCP. The core is Apache 2.0 licensed and stays free; [Glaze Pro](https://glazeui.xyz/pro) adds finished screens on top. **Alpha.**
 
-![Glaze](docs/screenshots/glaze-home-v2.webp)
+![Glaze](docs/screenshots/glaze-home-v3.webp)
 
 ## What's inside
 
 - **UI components:** buttons, forms, overlays, menus, data and navigation, restyled with one color system and one typeface (Manrope), plus originals: Tone Badge, Color Surface, Palette Picker, Option Card, Status Callout and Copy Snippet.
-- **AI and voice:** Chat Window, Model Picker, Prompt Suggestions, Token Counter, Voice Orb, Live Transcript (in-browser speech to text), Voice Input, Audio Waveform, Streaming Text and Speak Button (text to speech), plus agent UI such as Composer, Reasoning and Tool Steps.
+- **AI and voice:** Chat Window, Model Picker, Prompt Suggestions, Token Counter, Voice Orb, Live Transcript (in-browser speech to text), Voice Input, Audio Waveform, Streaming Text and Speak Button (text to speech), plus agent UI: Composer, Reasoning, Tool Steps, [Citations](https://glazeui.xyz/docs/components/citations), [Artifact Panel](https://glazeui.xyz/docs/components/artifact-panel) and [Task List](https://glazeui.xyz/docs/components/task-list).
 - **Animated icons:** 65 icons built on [Hugeicons](https://github.com/hugeicons): a dashboard set of 26 (charts grow, filters slide, tiles pop in) and an everyday set of 39 (bells ring, bins open, two-state copy, menu, theme, mic and play). `AnimatedIcon` animates any Hugeicon with 18 presets.
 - **Blocks:** whole screens, such as dashboards, sign-in pages and an agent workspace.
 - **Rounded or square:** `data-corners="square"` on `<html>`, on a section, or on one button.

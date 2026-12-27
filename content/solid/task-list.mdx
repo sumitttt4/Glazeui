@@ -1,0 +1,73 @@
+---
+title: Task List
+description: What an agent means to do, ticked off as it goes. Closed, it is one line that says what it is on now.
+---
+
+<ComponentPreview name="task-list-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/task-list.json
+```
+
+<ComponentSource name="task-list" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { TaskList } from "@/components/ui/task-list"
+```
+
+```tsx
+<TaskList
+  title="Double bookings"
+  tasks={[
+    { id: "read", label: "Read last month’s bookings", status: "done", note: "214 read" },
+    { id: "find", label: "Find the ones booked twice", status: "working" },
+    { id: "write", label: "Write to the guests", status: "waiting" },
+  ]}
+/>
+```
+
+Agents change their minds. Add a task and it makes its own room, change a label or a note and it changes in place. Keep each task's `id` the same and the rest of the list stays still.
+
+## States
+
+<ComponentPreview name="task-list-states" />
+
+- `waiting`: its turn has not come.
+- `working`: being done now.
+- `done`: ticked and crossed out.
+- `failed`: it did not work. Say why in `note`.
+- `skipped`: it turned out not to be needed.
+
+`failed` and `skipped` count as over, so the number at the top reaches the end. If anything failed, the ring turns amber instead of green.
+
+## Closed
+
+<ComponentPreview name="task-list-closed" />
+
+Closed, it says what is being worked on. Use `defaultOpen={false}` above a composer, where room is short, or `open` and `onOpenChange` to decide yourself.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `tasks` | `{ id, label, status, note? }[]` | |
+| `title` | `string` | `"Plan"` |
+| `doneText` | `string` | `"All done"` |
+| `defaultOpen` | `boolean` | `true` |
+| `open`, `onOpenChange` | `boolean`, `(open) => void` | kept by itself |
+
+## What it can't do
+
+It is one level deep, and it is for reading: people can't tick or reorder tasks. For a plan that a person signs first, see [Approval plan](https://glazeui.xyz/blocks/approval-plan) in Glaze Pro.
+
+## Accessibility
+
+Each task says its state in words, and the one being worked on is the current step. When the work moves on, the new task and the count are read out. With reduced motion everything changes at once.

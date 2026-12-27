@@ -1,0 +1,81 @@
+---
+title: Artifact Panel
+description: The letter, page or file being made, beside the chat about it. Every version is kept, with what changed in each.
+---
+
+<ComponentPreview name="artifact-panel-demo" />
+
+## Installation
+
+<CodeTabs>
+
+```bash
+npx shadcn@latest add https://glazeui.xyz/r/artifact-panel.json
+```
+
+<ComponentSource name="artifact-panel" />
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { ArtifactPanel } from "@/components/ui/artifact-panel"
+```
+
+```tsx
+<ArtifactPanel
+  title="Email to Maya"
+  versions={versions}
+  onRestore={(old) => setVersions([...versions, { ...old, id: newId() }])}
+  onClose={() => setOpen(false)}
+  className="h-full"
+/>
+```
+
+`versions` go from oldest to newest. The panel shows the newest, and keeps to it when another arrives, until someone steps back. Press Changes to see what a version changed from the one before it.
+
+Restoring adds the old version at the end as a new one, so nothing is ever lost.
+
+## Code
+
+<ComponentPreview name="artifact-panel-code" />
+
+With `kind="code"`, changes are marked by line instead of by word.
+
+## While it is written
+
+<ComponentPreview name="artifact-panel-writing" />
+
+Pass `writing` while the newest version is arriving. The panel follows the text as it grows. Scroll up to read and it stops following; go back to the end and it follows again.
+
+## Markdown and previews
+
+Give `render` to draw the content yourself:
+
+```tsx
+<ArtifactPanel title="Report" versions={versions} render={(text) => <MarkdownText>{text}</MarkdownText>} />
+```
+
+If you draw HTML that a model wrote, put it in an `<iframe sandbox>`, never straight into the page.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `versions` | `{ id, content, note? }[]` | |
+| `version` | `string` | the newest |
+| `onVersionChange` | `(id: string \| null) => void` | |
+| `onRestore` | `(version) => void` | no Restore button |
+| `onClose` | `() => void` | no close button |
+| `kind` | `"text" \| "code"` | `"text"` |
+| `writing` | `boolean` | `false` |
+| `render` | `(content: string) => ReactNode` | plain text |
+
+## What it can't do
+
+It is for reading and comparing, not for editing. Two very long texts, over about two thousand lines each, are not compared: all of the old one is shown as removed and all of the new one as added.
+
+## Accessibility
+
+Added and removed text is marked up as such and said in words, not by colour alone. The content can be reached and scrolled with the keyboard, and the version number is read out when it changes.

@@ -28,6 +28,8 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/animated-icons.json
 - animated-number: A number that rolls to its new value, one digit at a time.
   npx shadcn@latest add https://glazeui.xyz/r/animated-number.json
+- artifact-panel: The letter, page or file being made, beside the chat about it. Every version is kept, with what changed in each.
+  npx shadcn@latest add https://glazeui.xyz/r/artifact-panel.json
 - ask-card: A decision the agent has put to the user, with its choices as buttons.
   npx shadcn@latest add https://glazeui.xyz/r/ask-card.json
 - aspect-ratio: Keeps content at a fixed width-to-height ratio.
@@ -62,6 +64,8 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/chat-window.json
 - checkbox: A control that allows the user to toggle between checked and not checked.
   npx shadcn@latest add https://glazeui.xyz/r/checkbox.json
+- citations: Numbered marks in an answer that open the source and the sentence it came from, with the list of sources under it.
+  npx shadcn@latest add https://glazeui.xyz/r/citations.json
 - collapsible: A panel that expands and collapses.
   npx shadcn@latest add https://glazeui.xyz/r/collapsible.json
 - color-surface: Group content on an opaque tinted surface with a paired foreground.
@@ -198,6 +202,8 @@ Docs: https://glazeui.xyz/docs · Live previews: https://glazeui.xyz/components
   npx shadcn@latest add https://glazeui.xyz/r/tag.json
 - tag-input: A field for several short values, such as labels or email addresses. Paste a list and it is split up.
   npx shadcn@latest add https://glazeui.xyz/r/tag-input.json
+- task-list: What an agent means to do, ticked off as it goes. Closed, it is one line that says what it is on now.
+  npx shadcn@latest add https://glazeui.xyz/r/task-list.json
 - task-notice: A notice that a background task has finished: a status dot and a line saying what it was.
   npx shadcn@latest add https://glazeui.xyz/r/task-notice.json
 - text-morph: Text that turns into the next text. The letters both share stay, and only the rest changes.

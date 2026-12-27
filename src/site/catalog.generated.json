@@ -78,6 +78,19 @@
     "category": "Components"
   },
   {
+    "slug": "artifact-panel",
+    "title": "Artifact Panel",
+    "description": "The letter, page or file being made, beside the chat about it. Every version is kept, with what changed in each.",
+    "origin": "shadcn/ui",
+    "examples": [
+      "artifact-panel-demo",
+      "artifact-panel-code",
+      "artifact-panel-writing"
+    ],
+    "hasDocs": true,
+    "category": "Components"
+  },
+  {
     "slug": "ask-card",
     "title": "Ask Card",
     "description": "A decision the agent has put to the user, with its choices as buttons.",
@@ -360,6 +373,18 @@
       "checkbox-disabled",
       "checkbox-group",
       "checkbox-table"
+    ],
+    "hasDocs": true,
+    "category": "Components"
+  },
+  {
+    "slug": "citations",
+    "title": "Citations",
+    "description": "Numbered marks in an answer that open the source and the sentence it came from, with the list of sources under it.",
+    "origin": "shadcn/ui",
+    "examples": [
+      "citations-demo",
+      "citations-stream"
     ],
     "hasDocs": true,
     "category": "Components"
@@ -1382,6 +1407,19 @@
     "examples": [
       "tag-input-demo",
       "tag-input-emails"
+    ],
+    "hasDocs": true,
+    "category": "Components"
+  },
+  {
+    "slug": "task-list",
+    "title": "Task List",
+    "description": "What an agent means to do, ticked off as it goes. Closed, it is one line that says what it is on now.",
+    "origin": "shadcn/ui",
+    "examples": [
+      "task-list-demo",
+      "task-list-states",
+      "task-list-closed"
     ],
     "hasDocs": true,
     "category": "Components"

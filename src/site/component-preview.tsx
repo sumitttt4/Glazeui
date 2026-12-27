@@ -4,6 +4,8 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { CodeBlock } from "@/site/code"
+import { useInBrowser } from "@/site/in-browser"
+import { later, Recover } from "@/site/later"
 
 // Every example, loaded when its preview is first shown, and its source as text.
 const modules = import.meta.glob<{ default?: React.ComponentType } & Record<string, unknown>>("/src/examples/*.tsx")
@@ -11,13 +13,14 @@ const sources = import.meta.glob<string>("/src/examples/*.tsx", { query: "?raw",
 const uiSources = import.meta.glob<string>("/src/components/ui/*.{tsx,ts}", { query: "?raw", import: "default" })
 
 const lazies = new Map<string, React.LazyExoticComponent<React.ComponentType>>()
-function exampleOf(name: string) {
+/** An example as a component, loaded when it is first drawn. */
+export function exampleOf(name: string) {
   const load = modules[`/src/examples/${name}.tsx`]
   if (!load) return null
   if (!lazies.has(name)) {
     lazies.set(
       name,
-      React.lazy(async () => {
+      later(async () => {
         const mod = await load()
         // An example is its default export, or else the one component the file exports.
         const found = mod.default ?? Object.values(mod).find((value) => typeof value === "function")
@@ -65,6 +68,7 @@ export function ComponentPreview({
   hideCode?: boolean
 }) {
   const Example = exampleOf(name)
+  const inBrowser = useInBrowser()
   const source = useSource(sources[`/src/examples/${name}.tsx`])
   const [open, setOpen] = React.useState(false)
   const code = source ? asInstalled(source) : ""
@@ -79,9 +83,9 @@ export function ComponentPreview({
             className
           )}
         >
-          <React.Suspense fallback={<Spinner className="text-muted-foreground" />}>
-            {Example ? <Example /> : <p className="text-sm text-muted-foreground">No example named {name}.</p>}
-          </React.Suspense>
+          <Recover><React.Suspense fallback={<Spinner className="text-muted-foreground" />}>
+            {!inBrowser ? <Spinner className="text-muted-foreground" /> : Example ? <Example /> : <p className="text-sm text-muted-foreground">No example named {name}.</p>}
+          </React.Suspense></Recover>
         </div>
       </div>
       {!hideCode && code && (

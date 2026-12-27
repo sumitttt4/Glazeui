@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { existsSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import test, { after, before } from "node:test"
 import { fileURLToPath } from "node:url"
@@ -143,5 +143,15 @@ test("light studies render all five motifs with scoped stage accents", async () 
     assert.match(html, /<svg/)
     const vars = stageAccent(study)
     assert.equal(vars["--primary"], study.accent)
+  }
+})
+
+test("the site leads to a block's page, never to the bare window its frame shows", () => {
+  // /view/<name> has no menu and no way back: it is for frames, and for the viewer's own "full screen" button.
+  for (const folder of ["src/pages", "src/site"]) {
+    for (const file of readdirSync(join(root, folder)).filter((f) => f.endsWith(".tsx") && !f.startsWith("dev-"))) {
+      const text = readFileSync(join(root, folder, file), "utf8")
+      assert.doesNotMatch(text, /(?:href|to)=(?:"|\{`)(?:\$\{base\})?\/view\//, `${folder}/${file} links to /view/: use /blocks/<name>`)
+    }
   }
 })

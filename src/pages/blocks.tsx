@@ -1,6 +1,6 @@
 import * as React from "react"
-import { CheckIcon, ExternalLinkIcon, MonitorIcon, RotateCwIcon, SmartphoneIcon, TabletIcon, TerminalIcon } from "lucide-react"
-import { Link, useParams } from "react-router-dom"
+import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, ExternalLinkIcon, MonitorIcon, RotateCwIcon, SmartphoneIcon, TabletIcon, TerminalIcon } from "lucide-react"
+import { Link, Navigate, useParams, useSearchParams } from "react-router-dom"
 
 import { cn } from "@/lib/utils"
 import { blocks, type Block } from "@/blocks"
@@ -8,9 +8,10 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { Toaster } from "@/components/ui/sonner"
 import { StatusGlyph } from "@/components/ui/status-glyph"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
+import { BlockTile } from "@/site/block-tile"
+import { BrowseBar } from "@/site/browse-bar"
 import { CodeBlock } from "@/site/code"
 import { addCommand, REPO } from "@/site/github"
-import { PageActions, PageHeader, PageHeaderDescription, PageHeaderHeading } from "@/site/page-header"
 import { useTheme } from "@/site/theme"
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "")
@@ -53,7 +54,7 @@ function BlockViewer({ block }: { block: Block }) {
   }, [view, file, block])
 
   return (
-    <section id={block.name} className="scroll-mt-24">
+    <section aria-label="The block">
       <div className="flex flex-wrap items-center gap-2 pb-3">
         <div className="glass-panel flex gap-0.5 rounded-lg p-0.5 text-sm">
           {(["preview", "code"] as const).map((name) => (
@@ -68,9 +69,8 @@ function BlockViewer({ block }: { block: Block }) {
             </button>
           ))}
         </div>
-        <span className="hidden h-4 w-px bg-border sm:block" />
         {block.pro && <span className="bg-foreground text-background rounded-md px-1.5 py-0.5 text-[11px] font-semibold">Pro</span>}
-        <p className="min-w-0 flex-1 truncate text-sm font-medium">{block.description}</p>
+        <span className="flex-1" />
         {block.states && block.states.length > 1 && (
           <div role="group" aria-label="State" className="glass-panel flex gap-0.5 rounded-lg p-0.5 text-xs">
             {block.states.map((name) => (
@@ -105,7 +105,7 @@ function BlockViewer({ block }: { block: Block }) {
               <entry.icon className="size-4" />
             </button>
           ))}
-          <a href={address} target="_blank" rel="noreferrer" title="Open in a new tab" className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:text-foreground">
+          <a href={address} target="_blank" rel="noreferrer" title="Full screen, in a new tab" aria-label="Open full screen, in a new tab" className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:text-foreground">
             <ExternalLinkIcon className="size-4" />
           </a>
           <button type="button" title="Load it again" onClick={() => setRound((value) => value + 1)} className="flex size-7 items-center justify-center rounded-md text-muted-foreground outline-none hover:text-foreground">
@@ -135,7 +135,6 @@ function BlockViewer({ block }: { block: Block }) {
             key={frame}
             src={address}
             aria-label={block.title}
-            loading="lazy"
             onLoad={() => window.setTimeout(() => setDrawn(frame), 120)}
             style={{ width }}
             className={cn("relative mx-auto block h-full max-w-full transition-[width,opacity] duration-200", drawn !== frame && "opacity-0")}
@@ -171,50 +170,116 @@ function BlockViewer({ block }: { block: Block }) {
   )
 }
 
-/** Blocks: whole screens made of the components, to look at, to read, and to install with one command. */
-const CATEGORIES = ["Featured", "Agents", "Dashboard", "Sidebar", "Login"] as const
+/** The groups in the order they are listed, under the names people look for. */
+const GROUPS: { category: Block["category"]; title: string }[] = [
+  { category: "Agents", title: "Agents" },
+  { category: "Dashboard", title: "Dashboards" },
+  { category: "Sidebar", title: "Sidebars" },
+  { category: "Login", title: "Logins" },
+]
+const inGroup = (category: string) => blocks.filter((b) => b.category === category)
+const TILES = "grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
 
+/** Every block, small and running. `/blocks?category=Login` opens on one group. */
 export function Blocks() {
-  // `/blocks?category=Login` opens on a category, so other pages can link straight to it.
-  const [category, setCategory] = React.useState<(typeof CATEGORIES)[number]>(() => {
-    const asked = new URLSearchParams(window.location.search).get("category")
-    return CATEGORIES.find((c) => c === asked) ?? "Featured"
-  })
-  const shown = blocks.filter((block) => (category === "Featured" ? block.featured : block.category === category))
+  const [params, setParams] = useSearchParams()
+  const search = params.get("q") ?? ""
+  const asked = params.get("category") ?? "All"
+  const chosen = GROUPS.some((g) => g.category === asked) ? asked : "All"
+  const set = (key: string, value: string | null) =>
+    setParams((now) => {
+      const next = new URLSearchParams(now)
+      if (value) next.set(key, value)
+      else next.delete(key)
+      return next
+    }, { replace: true, preventScrollReset: true })
+  const needle = search.trim().toLowerCase()
+  const fits = (b: Block) => (chosen === "All" || b.category === chosen) && `${b.title} ${b.description} ${b.name} ${b.category}`.toLowerCase().includes(needle)
+  const shown = GROUPS.map((g) => ({ ...g, all: inGroup(g.category).filter(fits) })).filter((g) => g.all.length)
+  const count = shown.reduce((sum, g) => sum + g.all.length, 0)
   return (
-    <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-4 sm:px-6 lg:px-8">
-      <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 pt-16 pb-10 sm:pt-20">
-        <div className="max-w-2xl">
-          <h1 className="font-display text-[2.25rem] leading-[1.08] sm:text-[3.25rem] sm:leading-[1.04]">Blocks</h1>
-          <p className="text-muted-foreground mt-4 text-base leading-[1.6] text-pretty sm:text-[17px]">
-            Whole screens built from the components, with made-up data: dashboards, sign-in pages, sidebars and an agent workspace. Open one, read the code, copy it in.
-          </p>
-        </div>
-        <Link to="/components" data-slot="button" data-variant="outline" className={cn(buttonVariants({ variant: "outline" }), "h-9 rounded-[10px] px-3.5")}>
-          All components
-        </Link>
+    <div className="mx-auto w-full max-w-[1400px] flex-1 px-4 pt-12 pb-24 sm:px-6 sm:pt-16 lg:px-8">
+      <header className="text-center">
+        <h1 className="font-display text-[2.25rem] leading-[1.06] sm:text-[3.25rem] sm:tracking-[-0.045em]">Blocks</h1>
+        <p className="text-muted-foreground mx-auto mt-4 mb-7 max-w-lg text-base leading-[1.6] text-balance sm:mb-10 sm:text-[17px]">
+          Whole screens built from the components. Pick one to use it, resize it and get its code.
+        </p>
       </header>
-      <div id="blocks" className="flex scroll-mt-20 flex-col gap-14 pb-24">
-        <div role="group" aria-label="Category" className="bg-muted inline-flex w-fit max-w-full gap-0.5 overflow-x-auto rounded-full p-1">
-          {CATEGORIES.map((name) => (
-            <button
-              key={name}
-              type="button"
-              aria-pressed={category === name}
-              onClick={() => setCategory(name)}
-              className={cn(
-                "h-8 shrink-0 cursor-pointer rounded-full px-3.5 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
-                category === name && "bg-card text-foreground shadow-[0_1px_2px_#0000001f,0_0_0_1px_var(--border)]"
-              )}
-            >
-              {name}
-            </button>
-          ))}
+      <BrowseBar
+        search={search} onSearch={(q) => set("q", q || null)} placeholder="Search blocks" label="Search blocks"
+        options={[
+          { value: "All", label: "All" },
+          ...GROUPS.map((g) => ({ value: g.category, label: g.title })),
+        ]}
+        value={chosen} onPick={(name) => set("category", name === "All" ? null : name)}
+      />
+      <p role="status" className="sr-only">{chosen === "All" && !needle ? "" : `${count} ${count === 1 ? "block" : "blocks"}`}</p>
+      {shown.map((g) => (
+        <section key={g.category} aria-label={g.title} className="mt-8 first-of-type:mt-5 sm:mt-14 sm:first-of-type:mt-6">
+          <h2 className="mb-4 text-[15px] font-semibold tracking-[-0.01em]">{g.title}</h2>
+          <ul className={TILES}>{g.all.map((b) => <BlockTile key={b.name} block={b} />)}</ul>
+        </section>
+      ))}
+      {!count && (
+        <div className="mt-20 text-center">
+          <p className="text-sm font-medium">{search ? `Nothing here is called “${search}”.` : "Nothing here yet."}</p>
+          <button type="button" onClick={() => setParams({}, { replace: true })} className="text-muted-foreground hover:text-foreground mt-2 cursor-pointer text-sm underline underline-offset-4">Show all {blocks.length}</button>
         </div>
-        {shown.map((block) => (
-          <BlockViewer key={block.name} block={block} />
-        ))}
-      </div>
+      )}
+    </div>
+  )
+}
+
+const ORDER = GROUPS.flatMap((g) => inGroup(g.category))
+
+/** One block: what it is, the thing itself, and the ones beside it. */
+export function BlockPage() {
+  const { name } = useParams()
+  const at = ORDER.findIndex((b) => b.name === name)
+  const block = ORDER[at]
+  React.useEffect(() => {
+    if (!block) return
+    const before = document.title
+    document.title = `${block.title}: Glaze blocks`
+    return () => { document.title = before }
+  }, [block])
+  if (!block) return <Navigate to="/blocks" replace />
+  const group = GROUPS.find((g) => g.category === block.category)!
+  const near = inGroup(block.category)
+  const i = near.indexOf(block)
+  // The next few in the group, going round.
+  const more = Array.from({ length: Math.min(3, near.length - 1) }, (_, k) => near[(i + 1 + k) % near.length])
+  const step = "text-muted-foreground hover:text-foreground hover:bg-accent focus-visible:ring-ring inline-flex h-8 min-w-0 items-center gap-1.5 rounded-lg px-2 text-[13px] font-medium outline-none transition-colors focus-visible:ring-2"
+  return (
+    <div className="mx-auto w-full max-w-[1400px] flex-1 px-4 pt-5 pb-24 sm:px-6 lg:px-8">
+      <nav aria-label="Blocks" className="-mx-2 flex items-center justify-between gap-3">
+        <span className="flex min-w-0 items-center">
+          <Link to="/blocks" className={step}><ArrowLeftIcon className="size-3.5 shrink-0" /> Blocks</Link>
+          <span aria-hidden className="text-muted-foreground/50 text-[13px]">/</span>
+          <Link to={`/blocks?category=${block.category}`} className={step}><span className="truncate">{group.title}</span></Link>
+        </span>
+        <span className="flex min-w-0 items-center">
+          {[{ b: ORDER[at - 1], word: "Previous" }, { b: ORDER[at + 1], word: "Next" }].map(({ b, word }) => b && (
+            <Link key={word} to={`/blocks/${b.name}`} aria-label={`${word}: ${b.title}`} className={step}>
+              {word === "Previous" && <ArrowLeftIcon className="size-3.5 shrink-0" />}
+              <span className="max-w-40 truncate max-md:hidden">{b.title}</span>
+              {word === "Next" && <ArrowRightIcon className="size-3.5 shrink-0" />}
+            </Link>
+          ))}
+        </span>
+      </nav>
+      <h1 className="font-display mt-7 text-[1.875rem] leading-[1.12] sm:mt-9 sm:text-[2.5rem] sm:leading-[1.1]">{block.title}</h1>
+      <p className="text-muted-foreground mt-3 mb-7 max-w-2xl text-base leading-[1.6] text-pretty sm:text-[17px]">{block.description}.</p>
+      <BlockViewer key={block.name} block={block} />
+      {more.length > 0 && (
+        <section aria-labelledby="more" className="mt-16">
+          <div className="mb-4 flex items-baseline justify-between gap-4">
+            <h2 id="more" className="text-[15px] font-semibold tracking-[-0.01em]">More in {group.title.toLowerCase()}</h2>
+            <Link to={`/blocks?category=${block.category}`} className="text-muted-foreground hover:text-foreground rounded text-[13px] font-medium">See all {near.length}</Link>
+          </div>
+          <ul className={TILES}>{more.map((b) => <BlockTile key={b.name} block={b} />)}</ul>
+        </section>
+      )}
     </div>
   )
 }

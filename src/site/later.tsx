@@ -1,0 +1,73 @@
+import * as React from "react"
+
+import { Button } from "@/components/ui/button"
+
+const RELOADED = "glaze-reloaded"
+const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
+
+/** True once a minute at most, so a file that is really gone can't reload the page for ever. */
+function mayReload() {
+  try {
+    if (Date.now() - Number(sessionStorage.getItem(RELOADED)) < 60_000) return false
+    sessionStorage.setItem(RELOADED, String(Date.now()))
+    return navigator.onLine
+  } catch {
+    return false
+  }
+}
+
+/**
+ * A file of the site, for when it does not arrive. A dropped connection gets two more tries. A page
+ * opened before the last release asks for files that are no longer there: it is loaded again.
+ */
+export async function arrive<T>(load: () => Promise<T>): Promise<T> {
+  for (const pause of [400, 1500]) {
+    try {
+      return await load()
+    } catch (error) {
+      if (typeof window === "undefined") throw error
+      await wait(pause)
+    }
+  }
+  try {
+    return await load()
+  } catch (error) {
+    if (!mayReload()) throw error
+    // During a release the file may be moments away, and the browser may have kept a wrong answer
+    // for it: ask afresh until it is there, or until it clearly isn't coming.
+    const file = /https?:\/\/\S+/.exec(String(error))?.[0]
+    for (const pause of file ? [0, 1500, 3000, 6000] : []) {
+      await wait(pause)
+      const answer = await fetch(file!, { cache: "reload" }).catch(() => null)
+      if (answer?.ok && !answer.headers.get("content-type")?.startsWith("text/html")) break
+    }
+    window.location.reload()
+    return new Promise<never>(() => {})
+  }
+}
+
+/** React.lazy for a part of the site, which waits for its file as `arrive` does. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const later = <T extends React.ComponentType<any>>(load: () => Promise<{ default: T }>) => React.lazy(() => arrive(load))
+
+/** Says so where a part could not be shown, in place of an empty page. A new address (`at`) is a
+ * fresh start; `quiet` leaves a small part out without a word. */
+export class Recover extends React.Component<{ children: React.ReactNode; at?: string; quiet?: boolean }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  componentDidUpdate(before: { at?: string }) {
+    if (this.state.failed && before.at !== this.props.at) this.setState({ failed: false })
+  }
+  render() {
+    if (!this.state.failed) return this.props.children
+    if (this.props.quiet) return null
+    return (
+      <div role="alert" className="flex min-h-80 flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
+        <p className="text-muted-foreground max-w-sm text-sm text-pretty">This part of the page did not load. Check your connection, then try again.</p>
+        <Button variant="outline" onClick={() => window.location.reload()}>Try again</Button>
+      </div>
+    )
+  }
+}

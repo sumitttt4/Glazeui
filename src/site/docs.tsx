@@ -7,11 +7,20 @@ import remarkGfm from "remark-gfm"
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 import { CodeBlock, CopyButton, highlight } from "@/site/code"
+import { arrive, later } from "@/site/later"
 import { ComponentPreview, ComponentSource } from "@/site/component-preview"
-import generated from "@/docs/generated.json"
-import { agents, components, docs, ordered, resolveHref, urlOf, type Block, type Page, type PageMeta } from "@/site/pages"
+import { agents, components, docs, ordered, resolveHref, urlOf, type Block, type Page } from "@/site/pages"
 
-const fullPages = generated as Page[]
+/** Each page's text is a file of its own, fetched when the page is opened, and kept. */
+const files = import.meta.glob<Page>("/src/docs/pages/*.json", { import: "default" })
+const read = new Map<string, Promise<Page>>()
+function pageOf(section: "docs" | "components", slug: string) {
+  const name = `/src/docs/pages/${section}.${slug}.json`
+  const load = files[name]
+  if (!load) return null
+  if (!read.has(name)) read.set(name, arrive(load))
+  return read.get(name)!
+}
 import { addCommand, REPO } from "@/site/github"
 import { WIDGETS } from "@/site/widgets"
 
@@ -44,12 +53,22 @@ function SidebarLink({ to, end, children }: { to: string; end?: boolean; childre
 }
 
 export function DocsLayout() {
+  const { pathname } = useLocation()
+  const column = React.useRef<HTMLDivElement>(null)
+  // Among the components, all of them are listed, and the one you are on is in sight.
+  const among = pathname.startsWith("/docs/components")
+  React.useEffect(() => {
+    const box = column.current
+    const on = box?.querySelector<HTMLElement>('[aria-current="page"]')
+    if (!box || !on) return
+    const a = on.getBoundingClientRect(), b = box.getBoundingClientRect()
+    if (a.top < b.top + 40 || a.bottom > b.bottom - 60) box.scrollTop += a.top - b.top - box.clientHeight / 2
+  }, [pathname])
   return (
     <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-4 sm:px-6 lg:px-8">
       <div className="min-h-min flex-1 items-start px-0 [--sidebar-width:calc(var(--spacing)*52)] [--top-spacing:0] lg:grid lg:grid-cols-[var(--sidebar-width)_minmax(0,1fr)] lg:[--top-spacing:calc(var(--spacing)*4)]">
         <aside className="sticky top-[calc(var(--header-height)+0.6rem)] z-30 hidden h-[calc(100svh-10rem)] overscroll-none lg:flex">
-          <div className="no-scrollbar w-(--sidebar-width) overflow-y-auto pt-(--top-spacing) pr-6 pb-12">
-            {/* The guide only: every component already has its own page and list at /components. */}
+          <div ref={column} className="no-scrollbar w-(--sidebar-width) overscroll-contain overflow-y-auto pt-(--top-spacing) pr-6 pb-12">
             <SidebarGroup label="Guide">
               {docs.map((page) => (
                 <SidebarLink key={page.slug} to={urlOf(page)} end>
@@ -65,6 +84,11 @@ export function DocsLayout() {
                 Blocks
               </SidebarLink>
             </SidebarGroup>
+            {among && [{ label: "Components", list: components }, { label: "For agents", list: agents }].map((group) => (
+              <SidebarGroup key={group.label} label={group.label}>
+                {group.list.map((page) => <SidebarLink key={page.slug} to={urlOf(page)} end>{page.title}</SidebarLink>)}
+              </SidebarGroup>
+            ))}
           </div>
         </aside>
         <div className="h-full w-full">
@@ -131,7 +155,7 @@ const ManagerContext = React.createContext<[Manager, (next: Manager) => void]>([
 /** One command, said for whichever package manager the reader uses; the choice is kept across the site. */
 function CommandBlock({ command }: { command: string }) {
   const [manager, setManager] = React.useContext(ManagerContext)
-  const text = MANAGERS[manager](command.replace(/^npx shadcn@latest add (?:sumitttt4\/glazeui\/)?([a-z0-9-]+)(?:#[\w.-]+)?$/, (_, name: string) => addCommand(name)).replace("{origin}", window.location.origin + import.meta.env.BASE_URL.replace(/\/$/, "")))
+  const text = MANAGERS[manager](command.replace(/^npx shadcn@latest add (?:sumitttt4\/glazeui\/)?([a-z0-9-]+)(?:#[\w.-]+)?$/, (_, name: string) => addCommand(name)).replace("{origin}", (typeof window === "undefined" ? "https://glazeui.xyz" : window.location.origin) + import.meta.env.BASE_URL.replace(/\/$/, "")))
   return (
     <div className="relative my-6 overflow-hidden rounded-xl bg-code">
       <div className="flex items-center gap-2 border-b border-border/50 px-3 py-1">
@@ -351,7 +375,8 @@ function DocShell({ title, description, url, toc, children }: { title: string; d
 export function DocPage({ section }: { section: "docs" | "components" }) {
   const { slug = "introduction" } = useParams()
   const { hash, key } = useLocation()
-  const page = fullPages.find((entry) => entry.slug === slug && (section === "docs" ? entry.section === "docs" : entry.section !== "docs"))
+  const loading = pageOf(section, slug)
+  const page = loading && React.use(loading)
   const manager = React.useState<Manager>("pnpm")
 
   // A link to a heading lands on it once the page is there.
@@ -377,34 +402,12 @@ export function DocPage({ section }: { section: "docs" | "components" }) {
   )
 }
 
-function ComponentGrid({ list }: { list: PageMeta[] }) {
-  return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-x-8 lg:gap-x-16 lg:gap-y-6 xl:gap-x-20">
-      {list.map((page) => (
-        <Link key={page.slug} to={urlOf(page)} className="inline-flex items-center gap-2 text-lg font-medium underline-offset-4 hover:underline md:text-base">
-          {page.title}
-        </Link>
-      ))}
-    </div>
-  )
-}
+const DocsGallery = later(() => import("@/pages/gallery").then((m) => ({ default: m.DocsGallery })))
 
 export function ComponentsIndex() {
   return (
-    <DocShell
-      title="Components"
-      description="Every component in the library, in the Glaze theme."
-      url="/docs/components"
-    >
-      <h2 id="all-components" className="mt-10 mb-6 scroll-m-28 text-xl font-medium tracking-tight first:mt-0">
-        All Components
-      </h2>
-      <ComponentGrid list={components} />
-      <h2 id="agents" className="mt-12 mb-2 scroll-m-28 text-xl font-medium tracking-tight">
-        Agents
-      </h2>
-      <p className="mb-6 text-muted-foreground">A few more, for interfaces where an agent works while someone watches.</p>
-      <ComponentGrid list={agents} />
+    <DocShell title="Components" description="Each one running. Pick one for its docs; the rest of the library is under Components." url="/docs/components">
+      <React.Suspense fallback={<div className="min-h-svh" />}><DocsGallery /></React.Suspense>
     </DocShell>
   )
 }

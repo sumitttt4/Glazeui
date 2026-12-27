@@ -1,5 +1,7 @@
 import * as React from "react";
 
+import { later } from "@/site/later";
+
 /**
  * The blocks: whole screens made of the components. A block is shown on the Blocks page in a frame
  * of its own (`/view/<name>`), so it gets a real window to lay itself out in.
@@ -94,7 +96,7 @@ const block = (entry: Omit<Block, "files" | "component">): Block => {
     ...entry,
     note: entry.overview ? FILLED : undefined,
     files,
-    component: React.lazy(
+    component: later(
       pages[
         entry.pro
           ? `/src/blocks/pro/${entry.name}.tsx`
@@ -138,7 +140,7 @@ export const blocks: Block[] = [
   }),
   block({
     name: "sidebar-07",
-    title: "Sidebar",
+    title: "Sidebar 07",
     description: "A sidebar that collapses to icons",
     category: "Sidebar",
     featured: true,
@@ -146,66 +148,66 @@ export const blocks: Block[] = [
   }),
   block({
     name: "sidebar-03",
-    title: "Sidebar",
+    title: "Sidebar 03",
     description: "A sidebar with submenus",
     category: "Sidebar",
     overview: true,
   }),
   block({
     name: "sidebar-08",
-    title: "Sidebar",
+    title: "Sidebar 08",
     description: "An inset sidebar with secondary navigation",
     category: "Sidebar",
     overview: true,
   }),
   block({
     name: "sidebar-15",
-    title: "Sidebar",
+    title: "Sidebar 15",
     description: "A left and right sidebar",
     category: "Sidebar",
     overview: true,
   }),
   block({
     name: "sidebar-16",
-    title: "Sidebar",
+    title: "Sidebar 16",
     description: "A sidebar with a sticky site header",
     category: "Sidebar",
     overview: true,
   }),
   block({
     name: "login-04",
-    title: "Login",
+    title: "Login 04",
     description: "A login page with form and image",
     category: "Login",
     featured: true,
   }),
   block({
     name: "login-03",
-    title: "Login",
+    title: "Login 03",
     description: "A login page with a muted background color",
     category: "Login",
   }),
   block({
     name: "login-02",
-    title: "Login",
+    title: "Login 02",
     description: "A two column login page with a cover image",
     category: "Login",
   }),
   block({
     name: "login-05",
-    title: "Login",
+    title: "Login 05",
     description: "A simple email-only login page",
     category: "Login",
   }),
   block({
     name: "signup-03",
-    title: "Signup",
+    title: "Sign up 03",
     description: "A signup page with a muted background color",
     category: "Login",
   }),
   block({
     name: "signup-04",
-    title: "Signup",
+    title: "Sign up 04",
     description: "A signup page with form and image",
     category: "Login",
   }),

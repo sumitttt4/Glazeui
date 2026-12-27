@@ -1,7 +1,7 @@
 import * as React from "react"
 import { Link, useSearchParams } from "react-router-dom"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Cancel01Icon, Search01Icon } from "@hugeicons/core-free-icons"
+import { ArrowLeft02Icon, Cancel01Icon, Search01Icon } from "@hugeicons/core-free-icons"
 
 import { CopyIcon } from "@/components/ui/animated-icons"
 import { GithubIcon } from "@/components/ui/animated-icons"
@@ -13,20 +13,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch"
 import { ComponentPreview, ComponentSource } from "@/site/component-preview"
 import catalog from "@/site/catalog.generated.json"
+import { matchesSearch } from "@/site/component-search"
 import { useMaterial } from "@/site/material"
 import { ShaderStage } from "@/site/shader-stage"
+import { Gallery } from "./gallery"
 import "./collection.css"
 
-const SEARCH_ALIASES: Record<string, string[]> = {
-  dialog: ["modal", "popup", "window"], switch: ["toggle"], select: ["dropdown", "picker"], "palette-picker": ["color", "theme", "swatch"],
-  "option-card": ["radio", "choice", "tile"], "copy-snippet": ["code", "clipboard"], "status-callout": ["alert", "banner", "notice"],
-  "animated-icons": ["icon", "animation", "lottie", "motion", "hugeicons"], "voice-orb": ["ai", "assistant", "voice", "siri", "agent"],
-  "live-transcript": ["transcription", "speech", "captions", "stt", "whisper"], "voice-input": ["microphone", "record", "dictation"],
-  "audio-waveform": ["audio", "visualizer", "equalizer"], "streaming-text": ["typewriter", "llm", "shimmer", "thinking"],
-  "speak-button": ["tts", "text to speech", "read aloud"], "material-picker": ["glass", "frost", "aurora", "glassmorphism"],
-  "chat-window": ["chat", "chatbot", "assistant", "gpt", "conversation"], "model-picker": ["llm", "model", "provider"],
-  "prompt-suggestions": ["prompts", "starter", "examples"], "token-counter": ["tokens", "context", "usage", "cost"],
-}
 const FILTERS = ["All", "AI & Voice", "Icons", "Components", "Originals"] as const
 const FILTER_LABEL: Record<(typeof FILTERS)[number], string> = { All: "All", "AI & Voice": "AI", Icons: "Icons", Components: "UI", Originals: "New" }
 type Entry = (typeof catalog)[number]
@@ -54,7 +46,13 @@ class PreviewBoundary extends React.Component<{ children: React.ReactNode }, { e
   }
 }
 
+/** All of them, or the one the address names. */
 export default function Collection() {
+  const [params] = useSearchParams()
+  return params.get("component") ? <Detail /> : <Gallery />
+}
+
+function Detail() {
   const [params, setParams] = useSearchParams()
   const selected = catalog.find((e) => e.slug === params.get("component")) ?? catalog.find((e) => e.slug === "chat-window")!
   const [search, setSearch] = React.useState("")
@@ -66,13 +64,7 @@ export default function Collection() {
   const [compare, setCompare] = React.useState(false)
   const list = React.useRef<HTMLElement>(null)
 
-  const q = search.trim().toLowerCase()
-  const entries = catalog.filter((e) => {
-    if (!matches(e, filter)) return false
-    if (!q) return true
-    if (`${e.title} ${e.description} ${e.slug}`.toLowerCase().includes(q)) return true
-    return (SEARCH_ALIASES[e.slug] ?? []).some((a) => a.includes(q) || q.includes(a))
-  })
+  const entries = catalog.filter((e) => matches(e, filter) && matchesSearch(e, search))
   const example = selected.examples.includes(params.get("example") ?? "") ? params.get("example")! : selected.examples[0]
   const glassSide: Material = stage === "solid" ? "glass" : stage
 
@@ -104,6 +96,9 @@ export default function Collection() {
   return (
     <div className="collection mx-auto grid w-full max-w-[1400px] grid-cols-[minmax(0,1fr)] lg:grid-cols-[260px_minmax(0,1fr)]">
       <aside className="collection-aside min-w-0" aria-label="Components">
+        <Link to="/components" className="text-muted-foreground hover:text-foreground mb-3 inline-flex items-center gap-1.5 self-start rounded-md text-[13px] font-medium transition-colors">
+          <HugeiconsIcon icon={ArrowLeft02Icon} size={15} /> All components
+        </Link>
         <label className="border-input bg-card focus-within:border-ring focus-within:ring-ring/20 flex h-9 items-center gap-2 rounded-lg border px-2.5 shadow-xs focus-within:ring-3">
           <HugeiconsIcon icon={Search01Icon} size={16} className="text-muted-foreground" />
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search components…" aria-label="Search components" className="placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent text-sm outline-none" />

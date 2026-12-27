@@ -25,7 +25,7 @@ export function SiteFooter() {
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-12 gap-y-2 sm:grid-cols-3">
           <Link className={link} to="/components">Components</Link>
-          <Link className={link} to="/components?filter=AI+%26+Voice&component=chat-window">AI and voice</Link>
+          <Link className={link} to="/components?group=AI+and+voice">AI and voice</Link>
           <Link className={link} to="/components?filter=Icons&component=animated-icons">Animated icons</Link>
           <Link className={link} to="/blocks">Blocks</Link>
           <Link className={link} to="/pro">Glaze Pro</Link>

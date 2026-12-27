@@ -39,7 +39,7 @@ import catalog from "@/site/catalog.generated.json"
 
 const NAV = [
   { href: "/components", label: "Components" },
-  { href: "/components?filter=AI+%26+Voice&component=chat-window", label: "AI" },
+  { href: "/components?group=AI+and+voice", label: "AI" },
   { href: "/components?filter=Icons&component=animated-icons", label: "Icons" },
   { href: "/blocks", label: "Blocks" },
   { href: "/docs", label: "Docs" },
@@ -52,8 +52,9 @@ const NAV = [
  */
 function tabOf(pathname: string, search: string) {
   if (pathname === "/components") {
-    const filter = new URLSearchParams(search).get("filter")
-    return filter === "AI & Voice" ? NAV[1].href : filter === "Icons" ? NAV[2].href : NAV[0].href
+    const params = new URLSearchParams(search)
+    const filter = params.get("filter")
+    return filter === "AI & Voice" || params.get("group") === "AI and voice" ? NAV[1].href : filter === "Icons" ? NAV[2].href : NAV[0].href
   }
   return NAV.filter((item) => pathname === item.href || pathname.startsWith(`${item.href}/`)).sort((a, b) => b.href.length - a.href.length)[0]?.href
 }
@@ -147,6 +148,11 @@ function CommandMenu() {
     return () => window.clearTimeout(timer)
   }, [linked])
   const navigate = useNavigate()
+  // The blocks' names are fetched the first time search opens, not with every page.
+  const [blocks, setBlocks] = React.useState<{ name: string; title: string; category: string }[]>([])
+  React.useEffect(() => {
+    if (open && !blocks.length) void import("@/docs/blocks.generated.json").then((m) => setBlocks(m.default)).catch(() => {})
+  }, [open, blocks.length])
 
   React.useEffect(() => {
     const down = (event: KeyboardEvent) => {
@@ -187,9 +193,9 @@ function CommandMenu() {
           setOpen(next)
           if (!next) setQuery("")
         }}
-        title="Search" description="Find a component or a docs page.">
+        title="Search" description="Find a component, a block or a docs page.">
         <Command>
-          <CommandInput placeholder="Search components and docs…" value={query} onValueChange={setQuery} />
+          <CommandInput placeholder="Search components, blocks and docs…" value={query} onValueChange={setQuery} />
           <CommandList>
             <CommandEmpty>No results found.</CommandEmpty>
             <CommandGroup heading="Sections">
@@ -208,6 +214,17 @@ function CommandMenu() {
                   </span>
                   <Matched text={entry.title} query={query} />
                   <span className="ml-auto text-xs text-muted-foreground">{entry.category}</span>
+                </CommandItem>
+              ))}
+            </CommandGroup>
+            <CommandGroup heading="Blocks">
+              {blocks.map((b) => (
+                <CommandItem key={b.name} value={`block ${b.title} ${b.category} ${b.name}`} onSelect={() => go(`/blocks/${b.name}`)}>
+                  <span className="flex size-4 items-center justify-center">
+                    <span className="size-2 rounded-[2px] border border-current" />
+                  </span>
+                  <Matched text={b.title} query={query} />
+                  <span className="ml-auto text-xs text-muted-foreground">{b.category}</span>
                 </CommandItem>
               ))}
             </CommandGroup>

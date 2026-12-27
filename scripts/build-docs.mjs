@@ -9,7 +9,7 @@
  * <CodeTabs> block that says how to install, <Callout>, <Step>, and <Widget name="…" /> for the
  * live figures in documentation pages. Anything else that is JSX is left out.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { basename, dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { blockMetadata } from "./block-metadata.mjs"
@@ -191,9 +191,26 @@ for (const [folder, section] of [
   pages.push(...found)
 }
 
-const blockCount = blockMetadata(readFileSync(join(root, "src/blocks/index.ts"), "utf8")).size
+const blocksSource = readFileSync(join(root, "src/blocks/index.ts"), "utf8")
+const blockCount = blockMetadata(blocksSource).size
 const nav = pages.map(({ slug: s, section, group, title, description }) => ({ slug: s, section, group, title, description }))
 mkdirSync(join(root, "src/docs"), { recursive: true })
+// Every block by name, for its page's title and for search. Apart from the nav, which every page loads.
+const metadata = blockMetadata(blocksSource)
+const blockList = blocksSource.split(/\n\s*block\(\{/).slice(1).map((entry) => {
+  const name = entry.match(/\bname:\s*"([^"]+)"/)?.[1]
+  const category = entry.match(/\bcategory:\s*"([^"]+)"/)?.[1]
+  if (!metadata.has(name) || !category) throw new Error(`Block ${name} has no name or category that can be read`)
+  return { name, ...metadata.get(name), category }
+})
+if (blockList.length !== blockCount) throw new Error("src/blocks/index.ts has blocks this script could not read")
+writeFileSync(join(root, "src/docs/blocks.generated.json"), JSON.stringify(blockList))
 writeFileSync(join(root, "src/docs/generated.json"), JSON.stringify(pages))
+// Each page by itself as well: a reader of one is not sent all of them.
+const each = join(root, "src/docs/pages")
+mkdirSync(each, { recursive: true })
+const names = new Set(pages.map((page) => `${page.section === "docs" ? "docs" : "components"}.${page.slug}.json`))
+for (const file of readdirSync(each)) if (!names.has(file)) rmSync(join(each, file))
+for (const page of pages) writeFileSync(join(each, `${page.section === "docs" ? "docs" : "components"}.${page.slug}.json`), JSON.stringify(page))
 writeFileSync(join(root, "src/docs/nav.generated.json"), JSON.stringify({ pages: nav, blockCount }))
 console.log(`docs: ${pages.length} pages -> src/docs/generated.json, src/docs/nav.generated.json`)

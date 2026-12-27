@@ -5,6 +5,8 @@ dist
 public/r
 src/docs/generated.json
 src/docs/nav.generated.json
+src/docs/blocks.generated.json
+src/docs/pages/
 
 # rendered video and audio
 video/*.mp4

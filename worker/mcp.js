@@ -18,14 +18,18 @@ Needs React 19, Tailwind CSS 4 and a components.json (run \`npx shadcn@latest in
 
 1. Theme and the four finishes:
    npx shadcn@latest add ${origin}/r/glaze.json
-2. Fonts:
-   npm i @fontsource-variable/manrope @fontsource-variable/geist-mono
-3. In the main stylesheet, after Tailwind:
+   It installs its two fonts (Manrope, Geist Mono) as well.
+2. The main stylesheet starts with these lines (in src/app/globals.css, Next.js, the last two start with ../):
+   @import "tailwindcss";
+   @import "tw-animate-css";
+   @import "shadcn/tailwind.css";
    @import "@fontsource-variable/manrope";
    @import "@fontsource-variable/geist-mono";
    @import "./glaze.css";
    @import "./materials.css";
-4. Pick a finish with one attribute, on <html> or on any element:
+   Then take out the @theme, :root and .dark blocks that shadcn wrote below them: they come later, so they win over
+   Glaze's colours and font. Leave them in only to keep the project's own colours and font.
+3. Pick a finish with one attribute, on <html> or on any element:
    data-material="solid"   Normal: opaque, colour-led
    data-material="glass"   Glass: thick, smoky glass
    data-material="frost"   Frost: clear glass over vivid light

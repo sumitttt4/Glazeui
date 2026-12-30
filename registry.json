@@ -8,6 +8,10 @@
       "type": "registry:file",
       "title": "Glaze",
       "description": "The Glaze theme: porcelain and pure-black surfaces, a cobalt accent, five tones, Manrope type and four finishes (Normal, Glass, Frost, Aurora).",
+      "dependencies": [
+        "@fontsource-variable/geist-mono",
+        "@fontsource-variable/manrope"
+      ],
       "files": [
         {
           "path": "src/glaze.css",

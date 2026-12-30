@@ -15,18 +15,23 @@ Glaze needs React 19, Tailwind CSS 4 and a `components.json` (from `npx shadcn@l
 
 ```bash
 npx shadcn@latest add https://glazeui.xyz/r/glaze.json
-npm i @fontsource-variable/manrope
 ```
 
-Then add these lines to the main stylesheet (usually `src/index.css`), after the Tailwind imports. Skip any that are already there:
+It installs its two fonts as well. Then make these lines the top of the main stylesheet (`src/index.css`; in Next.js `src/app/globals.css`, where the last two start with `../`). Keep any that are already there:
 
 ```css
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 @import "@fontsource-variable/manrope";
+@import "@fontsource-variable/geist-mono";
 @import "./glaze.css";
 @import "./materials.css";
 ```
 
-Without this step components install but look unstyled.
+`shadcn init` writes `@theme`, `:root` and `.dark` blocks below its imports. They come later, so they win over Glaze's colours and font. In a new project, take them out. In a project with its own brand, leave them in and say so: the components follow them.
+
+Without this step components install, but with the wrong font, corners and colours.
 
 ## 3. Add components by name
 

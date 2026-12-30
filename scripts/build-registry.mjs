@@ -97,6 +97,7 @@ const registry = {
       type: "registry:file",
       title: "Glaze",
       description: "The Glaze theme: porcelain and pure-black surfaces, a cobalt accent, five tones, Manrope type and four finishes (Normal, Glass, Frost, Aurora).",
+      dependencies: ["@fontsource-variable/geist-mono", "@fontsource-variable/manrope"],
       files: [
         { path: "src/glaze.css", type: "registry:file", target: "src/glaze.css" },
         { path: "src/materials.css", type: "registry:file", target: "src/materials.css" },
@@ -152,10 +153,9 @@ const llms = `# Glaze
 ## Set up (once)
 
 1. A React 19 + Tailwind CSS 4 project initialised with \`npx shadcn@latest init\`.
-2. Install the theme: \`${add("glaze")}\`
-3. Install the font: \`npm i @fontsource-variable/manrope\`
-4. In the main stylesheet, after Tailwind: \`@import "@fontsource-variable/manrope"; @import "./glaze.css"; @import "./materials.css";\`
-5. Optional finish: \`<html data-material="glass">\` (or "solid", "frost", "aurora"), on <html> or any element.
+2. Install the theme and its two fonts: \`${add("glaze")}\`
+3. In the main stylesheet, keep only: \`@import "tailwindcss"; @import "tw-animate-css"; @import "shadcn/tailwind.css"; @import "@fontsource-variable/manrope"; @import "@fontsource-variable/geist-mono"; @import "./glaze.css"; @import "./materials.css";\` In src/app/globals.css (Next.js) the last two start with \`../\`. Take out the \`@theme\`, \`:root\` and \`.dark\` blocks that shadcn wrote below them, or they win over Glaze's colours and font. Leave them in to keep the project's own.
+4. Optional finish: \`<html data-material="glass">\` (or "solid", "frost", "aurora"), on <html> or any element.
 
 MCP server (search, source and install commands as tools): \`claude mcp add --transport http glaze ${origin}/api/mcp\`
 

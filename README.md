@@ -24,16 +24,21 @@ npx shadcn@latest add https://glazeui.xyz/r/glaze.json         # the theme and f
 npx shadcn@latest add https://glazeui.xyz/r/chat-window.json   # then any component, by name
 ```
 
-Import the theme after Tailwind:
+At the top of your main stylesheet:
 
 ```css
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/manrope";
+@import "@fontsource-variable/geist-mono";
 @import "./glaze.css";
 @import "./materials.css";
 ```
+
+In Next.js the stylesheet is `src/app/globals.css`, so the last two are `../glaze.css` and `../materials.css`.
+
+**Then take out what shadcn wrote below them:** the `@theme`, `:root` and `.dark` blocks. They come later in the file, so they win, and you would see their grey buttons and their font instead of Glaze's. To keep your project's own colours and font, leave them in: every component follows them.
 
 Every component page on [glazeui.xyz/components](https://glazeui.xyz/components) has its install command and full source to copy.
 

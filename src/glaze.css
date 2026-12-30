@@ -207,12 +207,12 @@
 [data-tone="clay"]  { --tone-solid: #e11d48; --tone-soft: #fff1f2; --tone-ink: #be123c; --tone-edge: #fda4af; --tone-on: #fff; }
 [data-tone="sun"]   { --tone-solid: #b45309; --tone-soft: #fffbeb; --tone-ink: #92400e; --tone-edge: #fcd34d; --tone-on: #fff; }
 [data-tone="ocean"] { --tone-solid: #0369a1; --tone-soft: #f0f9ff; --tone-ink: #075985; --tone-edge: #7dd3fc; --tone-on: #fff; }
-.dark { --tone-solid: #4865f7; --tone-soft: #4865f724; --tone-ink: #c3ccff; --tone-edge: #4865f759; --tone-on: #fff; }
-.dark [data-tone="iris"]  { --tone-solid: #a78bfa; --tone-soft: #a78bfa24; --tone-ink: #ddd6fe; --tone-edge: #a78bfa59; --tone-on: #2e1065; }
-.dark [data-tone="fern"]  { --tone-solid: #34d399; --tone-soft: #34d39921; --tone-ink: #a7f3d0; --tone-edge: #34d39952; --tone-on: #022c22; }
-.dark [data-tone="clay"]  { --tone-solid: #fb7185; --tone-soft: #fb718521; --tone-ink: #fecdd3; --tone-edge: #fb718552; --tone-on: #4c0519; }
-.dark [data-tone="sun"]   { --tone-solid: #fbbf24; --tone-soft: #fbbf241f; --tone-ink: #fde68a; --tone-edge: #fbbf244d; --tone-on: #451a03; }
-.dark [data-tone="ocean"] { --tone-solid: #38bdf8; --tone-soft: #38bdf821; --tone-ink: #bae6fd; --tone-edge: #38bdf852; --tone-on: #082f49; }
+.dark { --tone-solid: #4865f7; --tone-soft: #1e2342; --tone-ink: #c3ccff; --tone-edge: #263166; --tone-on: #fff; }
+.dark [data-tone="iris"]  { --tone-solid: #a78bfa; --tone-soft: #312b43; --tone-ink: #ddd6fe; --tone-edge: #483e67; --tone-on: #2e1065; }
+.dark [data-tone="fern"]  { --tone-solid: #34d399; --tone-soft: #1a392f; --tone-ink: #a7f3d0; --tone-edge: #1f5845; --tone-on: #022c22; }
+.dark [data-tone="clay"]  { --tone-solid: #fb7185; --tone-soft: #41262b; --tone-ink: #fecdd3; --tone-edge: #67353d; --tone-on: #4c0519; }
+.dark [data-tone="sun"]   { --tone-solid: #fbbf24; --tone-soft: #413518; --tone-ink: #fde68a; --tone-edge: #67511a; --tone-on: #451a03; }
+.dark [data-tone="ocean"] { --tone-solid: #38bdf8; --tone-soft: #1a3542; --tone-ink: #bae6fd; --tone-edge: #205067; --tone-on: #082f49; }
 [data-tone] { --primary: var(--tone-solid); --primary-foreground: var(--tone-on); --ring: var(--tone-solid); }
 .cw-tone-soft { background: var(--tone-soft); color: var(--tone-ink); border-color: var(--tone-edge); }
 [data-slot="tone-badge"] { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--tone-edge); border-radius: 999px; background: color-mix(in oklab,var(--tone-soft) var(--surface-solid,100%),transparent); color: var(--tone-ink); padding: 3px 10px; font-size: 12px; font-weight: 500; line-height: 1.4; }
@@ -352,9 +352,9 @@ html[data-accent] [data-tone]:not([data-semantic]) {
 }
 html[data-accent] { --tone-solid: var(--accent-solid); --tone-on: var(--accent-on); --tone-soft: color-mix(in srgb, var(--accent-solid) 9%, white); --tone-ink: color-mix(in srgb, var(--accent-solid) 70%, black); --tone-edge: color-mix(in srgb, var(--accent-solid) 45%, white); }
 html.dark[data-accent], html.dark[data-accent] [data-tone]:not([data-semantic]) {
-  --tone-soft: color-mix(in srgb, var(--accent-solid) 16%, transparent);
+  --tone-soft: color-mix(in srgb, var(--accent-solid) 20%, #131315);
   --tone-ink: color-mix(in srgb, var(--accent-solid) 35%, white);
-  --tone-edge: color-mix(in srgb, var(--accent-solid) 40%, transparent);
+  --tone-edge: color-mix(in srgb, var(--accent-solid) 36%, #131315);
 }
 
 /* Type: Manrope throughout. Regular for reading, medium and semibold for controls and titles;

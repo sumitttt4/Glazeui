@@ -45,7 +45,7 @@ export function BrowseBar({ search, onSearch, placeholder, label, options, value
         </label>
         <div ref={row} role="group" aria-label="Show" className="relative -mx-4 flex min-w-0 flex-1 gap-1 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:px-1">
           {options.map((o) => (
-            <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => { toStart(); onPick(o.value) }} className={cn("focus-visible:ring-ring flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors outline-none focus-visible:ring-2", value === o.value ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground hover:bg-accent")}>
+            <button key={o.value} data-press type="button" aria-pressed={value === o.value} onClick={() => { toStart(); onPick(o.value) }} className={cn("focus-visible:ring-ring flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors outline-none focus-visible:ring-2", value === o.value ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground hover:bg-accent")}>
               {o.label}
             </button>
           ))}

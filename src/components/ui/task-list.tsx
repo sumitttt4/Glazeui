@@ -133,7 +133,7 @@ function TaskList({
         >
           <svg viewBox="0 0 16 16" fill="none" strokeWidth="2.4" aria-hidden data-tone={failed ? "sun" : "fern"} className="size-4 shrink-0 -rotate-90">
             <circle cx="8" cy="8" r="6.2" className="stroke-border" />
-            <circle cx="8" cy="8" r="6.2" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - (tasks.length ? over / tasks.length : 0)} opacity={over ? 1 : 0} className="stroke-(--tone-solid) transition-[stroke-dashoffset,opacity] duration-500 ease-out motion-reduce:transition-none" />
+            <circle cx="8" cy="8" r="6.2" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - (tasks.length ? over / tasks.length : 0)} opacity={over ? 1 : 0} className="stroke-(--tone-solid) transition-[stroke-dashoffset,opacity] duration-300 ease-out motion-reduce:transition-none" />
           </svg>
           <span id={`${id}t`} className={cn("min-w-0 truncate font-medium", !open && "sr-only")}>{title}</span>
           {!open && <span className="min-w-0 flex-1 truncate font-medium duration-200 animate-in fade-in-0"><TextMorph>{line}</TextMorph></span>}

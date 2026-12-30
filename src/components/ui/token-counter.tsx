@@ -52,7 +52,7 @@ export function TokenCounter({
       >
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden className="-rotate-90">
           <circle cx="9" cy="9" r={r} fill="none" stroke="currentColor" strokeOpacity={0.18} strokeWidth="2.25" />
-          <circle cx="9" cy="9" r={r} fill="none" stroke={color} strokeWidth="2.25" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - ratio)} className="transition-[stroke-dashoffset] duration-500" />
+          <circle cx="9" cy="9" r={r} fill="none" stroke={color} strokeWidth="2.25" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - ratio)} className="transition-[stroke-dashoffset] duration-300 ease-out" />
         </svg>
         {label}
       </PopoverTrigger>
@@ -65,7 +65,7 @@ export function TokenCounter({
         </div>
         <div className="bg-muted flex h-2 overflow-hidden rounded-full" role="img" aria-label="Token breakdown">
           {(parts ?? [{ label: "Used", tokens: used, color }]).map((part, i) => (
-            <span key={part.label} className="h-full transition-[width] duration-500 first:rounded-l-full" style={{ width: `${hasLimit ? Math.min(100, (part.tokens / limit) * 100) : 0}%`, background: part.color ?? DEFAULT_COLORS[i % 5] }} />
+            <span key={part.label} className="h-full transition-[width] duration-300 ease-out first:rounded-l-full" style={{ width: `${hasLimit ? Math.min(100, (part.tokens / limit) * 100) : 0}%`, background: part.color ?? DEFAULT_COLORS[i % 5] }} />
           ))}
         </div>
         {parts && (

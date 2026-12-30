@@ -188,7 +188,7 @@ function AudioPlayer({
             // Between here and there: what a click would skip.
             const between = aim !== undefined && i >= Math.min(at, aim) * shape.length - 1 && i < Math.max(at, aim) * shape.length
             return (
-              <span key={i} aria-hidden className={cn("relative min-w-0 flex-1 overflow-hidden rounded-full bg-foreground/20 transition-[height] duration-500 ease-out", between && "bg-foreground/45")} style={{ height: `${Math.max(8, v * 100)}%` }}>
+              <span key={i} aria-hidden className={cn("relative min-w-0 flex-1 overflow-hidden rounded-full bg-foreground/20 transition-[height] duration-300 ease-out", between && "bg-foreground/45")} style={{ height: `${Math.max(8, v * 100)}%` }}>
                 <span className="absolute inset-0 origin-left bg-primary" style={{ transform: `scaleX(${done})` }} />
               </span>
             )

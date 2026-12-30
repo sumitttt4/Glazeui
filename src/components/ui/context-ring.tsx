@@ -70,7 +70,7 @@ function ContextRing({
             strokeWidth="2"
             strokeLinecap="round"
             strokeDasharray={`${around * fraction} ${around}`}
-            className="transition-[stroke-dasharray] duration-500"
+            className="transition-[stroke-dasharray] duration-300 ease-out"
           />
         </svg>
       </PopoverTrigger>
@@ -99,12 +99,12 @@ function ContextRing({
             parts.map((part) => (
               <div
                 key={part.key}
-                className={cn("h-full transition-[width] duration-500", part.tint)}
+                className={cn("h-full transition-[width] duration-300 ease-out", part.tint)}
                 style={{ width: `${window > 0 ? (part.tokens / window) * 100 : 0}%` }}
               />
             ))
           ) : (
-            <div className={cn("h-full bg-current transition-[width] duration-500", tone)} style={{ width: `${fraction * 100}%` }} />
+            <div className={cn("h-full bg-current transition-[width] duration-300 ease-out", tone)} style={{ width: `${fraction * 100}%` }} />
           )}
         </div>
 

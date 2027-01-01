@@ -394,7 +394,8 @@ html.dark[data-accent], html.dark[data-accent] [data-tone]:not([data-semantic]) 
 /* The name sits inside the card, not across its edge. */
 :root [data-slot="palette-picker"] legend { float: left; width: 100%; margin: 0 0 10px; padding: 0; }
 :root [data-slot="palette-picker"] .palette-picker-intro { clear: both; display: flex; justify-content: space-between; align-items: start; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; font-size: 12px; }
-:root [data-slot="palette-picker"] output { display: inline; margin: 0; font-size: 11px; color: var(--muted-foreground); text-transform: capitalize; }
+:root [data-slot="palette-picker"] output { display: inline-block; margin: 0; font-size: 11px; color: var(--muted-foreground); }
+:root [data-slot="palette-picker"] output::first-letter { text-transform: uppercase; }
 :root [data-slot="palette-picker"] .palette-scroll { display: block; overflow: auto; max-height: 407px; overscroll-behavior: contain; padding: 4px; border: 1px solid var(--border); border-radius: 7px; }
 .palette-family,.palette-shade-labels { display: grid; grid-template-columns: 65px repeat(11,minmax(24px,1fr)); gap: 4px; align-items: center; min-width: 370px; }
 .palette-shade-labels { position: sticky; top: -4px; z-index: 1; background: var(--card); padding: 4px 0 8px; font-size: 9px; color: var(--muted-foreground); text-align: center; }

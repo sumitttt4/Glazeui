@@ -13,7 +13,8 @@ import { ShimmerText } from "@/components/ui/streaming-text"
 import { TokenCounter } from "@/components/ui/token-counter"
 import { VoiceOrb } from "@/components/ui/voice-orb"
 
-export type ChatMessage = { id: string; role: "user" | "assistant"; content: string; files?: string[] }
+/** `extra` is shown under the words of an answer: pictures, a form, whatever it is about. */
+export type ChatMessage = { id: string; role: "user" | "assistant"; content: string; files?: string[]; extra?: React.ReactNode }
 
 /** Return the whole answer, or stream it chunk by chunk. */
 export type ChatResponder = (messages: ChatMessage[]) => Promise<string> | AsyncIterable<string>
@@ -357,6 +358,7 @@ function AssistantMessage({ message, streaming, onRetry }: { message: ChatMessag
           {message.content}
           {streaming && <span aria-hidden className="bg-primary ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[3px] animate-[cw-caret_1s_steps(1)_infinite]" />}
         </p>
+        {!streaming && message.extra}
         {!streaming && (
           <div className="mt-2 -ml-1.5 flex gap-0.5 opacity-100 transition-opacity sm:opacity-0 sm:group-focus-within:opacity-100 sm:group-hover:opacity-100">
             <IconButton

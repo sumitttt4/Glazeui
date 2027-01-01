@@ -15,11 +15,8 @@ function Slider({
   "aria-label": label,
   ...props
 }: SliderPrimitive.Root.Props & { showValue?: boolean }) {
-  const _values = Array.isArray(value)
-    ? value
-    : Array.isArray(defaultValue)
-      ? defaultValue
-      : [min, max]
+  const given = value ?? defaultValue
+  const _values = Array.isArray(given) ? given : typeof given === "number" ? [given] : [min, max]
 
   return (
     <SliderPrimitive.Root

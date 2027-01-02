@@ -1,10 +1,8 @@
 import * as React from "react"
-import { CalendarIcon, CheckIcon, ChevronDownIcon, CircleCheckIcon, CopyIcon, PencilIcon, SearchIcon, ShareIcon, Trash2Icon } from "lucide-react"
+import { CalendarIcon, CheckIcon, ChevronDownIcon, CopyIcon, PencilIcon, SearchIcon, ShareIcon, Trash2Icon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { animatedIcons, type AnimatedIconProps } from "@/components/ui/animated-icons"
 import { AudioWaveform, useSimulatedLevels } from "@/components/ui/audio-waveform"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { ChatWindow, type ChatMessage } from "@/components/ui/chat-window"
@@ -14,6 +12,8 @@ import { LiveTranscript } from "@/components/ui/live-transcript"
 import { StreamingText } from "@/components/ui/streaming-text"
 import { VoiceOrb } from "@/components/ui/voice-orb"
 import { DEMO_MODELS, demoRespond } from "@/lib/demo-ai"
+import { Postcards } from "@/site/day"
+import { SCENES } from "./gallery-scenes"
 
 /*
  * What opens over the page can't open inside a tile, and would be a lone button there. These are drawn
@@ -97,18 +97,6 @@ function PopoverStill() {
   )
 }
 
-function HoverCardStill() {
-  return (
-    <div className="flex flex-col items-center gap-2">
-      <span className="text-primary text-sm underline underline-offset-4">Ada Moreau</span>
-      <div data-slot="hover-card-content" className={cn(over, "flex w-60 gap-3 rounded-lg p-3 shadow-md")}>
-        <Avatar><AvatarFallback>AM</AvatarFallback></Avatar>
-        <div><p className="font-medium">Ada Moreau</p><p className="text-muted-foreground mt-0.5 text-xs">Makes tables and chairs. Works in Lisbon, mornings only.</p></div>
-      </div>
-    </div>
-  )
-}
-
 function TooltipStill() {
   return (
     <div className="flex flex-col items-center gap-2">
@@ -182,27 +170,6 @@ function ModelsStill() {
   )
 }
 
-function ToastStill() {
-  return (
-    <Behind className="items-end justify-center bg-transparent dark:bg-transparent">
-      <div className={cn(over, "relative flex w-full items-center gap-3 rounded-2xl p-4 shadow-lg")}>
-        <span className="bg-popover ring-foreground/10 absolute inset-x-3 -top-2 -z-10 h-8 rounded-2xl ring-1" />
-        <div className="flex-1"><p className="font-medium">Dinner moved to Saturday</p><p className="text-muted-foreground">Six people have been told.</p></div>
-        <Button variant="outline" size="sm">Undo</Button>
-      </div>
-    </Behind>
-  )
-}
-function SonnerStill() {
-  return (
-    <Behind className="flex-col items-center justify-end gap-2.5 bg-transparent dark:bg-transparent">
-      {["Photo saved", "Link copied"].map((line) => (
-        <div key={line} className={cn(over, "flex w-full items-center gap-2.5 rounded-xl px-4 py-3 shadow-lg")}><CircleCheckIcon className="size-4 text-emerald-600 dark:text-emerald-400" /><span className="font-medium">{line}</span></div>
-      ))}
-    </Behind>
-  )
-}
-
 function RangeStill() {
   // A month that does not move, so the tile looks the same every day.
   const month = new Date(2026, 2, 1)
@@ -215,8 +182,8 @@ function RangeStill() {
 }
 
 const TALK: ChatMessage[] = [
-  { id: "1", role: "user", content: "One slow day in Lisbon. Where should we go?" },
-  { id: "2", role: "assistant", content: "Walk around Alfama: coffee at the Graça viewpoint, then the tile museum. Take the ferry over for dinner." },
+  { id: "1", role: "user", content: "One slow day in Lisbon?" },
+  { id: "2", role: "assistant", content: "Tram 28 for coffee, the tile museum, then the ferry to dinner.", extra: <Postcards /> },
 ]
 function ChatStill() {
   return <ChatWindow respond={demoRespond} initialMessages={TALK} title="A day in Lisbon" className="h-full max-w-none" />
@@ -255,28 +222,10 @@ function TranscriptStill() {
   )
 }
 
-const ICONS = Object.entries(animatedIcons).slice(0, 15)
-function IconsStill() {
-  return <div className="grid w-full grid-cols-5 place-items-center gap-y-8">{ICONS.map(([name, Glyph]) => { const Icon = Glyph as React.ComponentType<AnimatedIconProps>; return <Icon key={name} size={24} /> })}</div>
-}
-
-function RatioStill() {
-  return (
-    <div className="flex w-full items-end gap-3 text-xs text-muted-foreground">
-      {([["16 / 9", 16 / 9, "#7c8cff"], ["1 / 1", 1, "#f0a6c8"], ["3 / 4", 3 / 4, "#2fb37b"]] as const).map(([name, ratio, color]) => (
-        <div key={name} className="text-center" style={{ flex: ratio }}>
-          <div className="rounded-lg" style={{ aspectRatio: ratio, background: `color-mix(in oklab, ${color} 30%, var(--card))` }} />
-          <span className="mt-2 block tabular-nums">{name}</span>
-        </div>
-      ))}
-    </div>
-  )
-}
-
 export const STILLS: Record<string, React.ComponentType> = {
   dialog: DialogStill, "alert-dialog": AlertDialogStill, drawer: DrawerStill, sheet: SheetStill, popover: PopoverStill,
-  "hover-card": HoverCardStill, tooltip: TooltipStill, "dropdown-menu": DropdownStill, "context-menu": ContextStill,
-  select: SelectStill, combobox: ComboboxStill, "model-picker": ModelsStill, toast: ToastStill, sonner: SonnerStill,
+  tooltip: TooltipStill, "dropdown-menu": DropdownStill, "context-menu": ContextStill,
+  select: SelectStill, combobox: ComboboxStill, "model-picker": ModelsStill,
   "date-range-picker": RangeStill, "chat-window": ChatStill, "voice-orb": OrbStill, "streaming-text": StreamStill,
-  "live-transcript": TranscriptStill, "animated-icons": IconsStill, "aspect-ratio": RatioStill,
+  "live-transcript": TranscriptStill, ...SCENES,
 }

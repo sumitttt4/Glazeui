@@ -8,29 +8,22 @@ import {
   animatedIcons,
   dashboardIcons,
   type AnimatedIconProps,
-  ArrowRightIcon,
 } from "@/components/ui/animated-icons"
-import { AudioWaveform, useSimulatedLevels } from "@/components/ui/audio-waveform"
 import { Button } from "@/components/ui/button"
-import { ChatWindow } from "@/components/ui/chat-window"
 import { CopySnippet } from "@/components/ui/copy-snippet"
 import { Input } from "@/components/ui/input"
-import { MaterialPicker, MATERIALS, type Material } from "@/components/ui/material-picker"
-import { ModelPicker } from "@/components/ui/model-picker"
+import { MATERIALS } from "@/components/ui/material-picker"
 import { PalettePicker } from "@/components/ui/palette-picker"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Switch } from "@/components/ui/switch"
-import { TokenCounter } from "@/components/ui/token-counter"
-import { VoiceOrb } from "@/components/ui/voice-orb"
-import { DEMO_MODELS, demoRespond } from "@/lib/demo-ai"
 import { ACCENT_KEY, applyAccent } from "@/site/accent"
 import catalog from "@/site/catalog.generated.json"
 import { blockCount } from "@/site/pages"
 import { useMaterial } from "@/site/material"
 import { ShaderStage } from "@/site/shader-stage"
 import { addCommand, GitHubButton, mcpCommand, REPO_URL } from "@/site/github"
-import { LIGHT_STAGES, stageAccent, type LightStage } from "@/studies/light/stages"
 import { StudyTile } from "@/site/preview-tile"
+import { Showcase } from "./home-showcase"
 import "./home.css"
 
 const count = (category: string) => catalog.filter((e) => e.category === category).length
@@ -46,170 +39,6 @@ function SectionHead({ title, body, aside }: { title: React.ReactNode; body?: st
         </h2>
       </div>
       {aside}
-    </div>
-  )
-}
-
-/* ---- Hero showcase: real components on a glass stage ---------------------------------- */
-
-function VoiceCard() {
-  const levels = useSimulatedLevels(true, 28)
-  const level = levels.reduce((a, b) => a + b, 0) / levels.length
-  return (
-    <div className="bg-card flex flex-1 flex-col items-center justify-center gap-5 rounded-2xl p-6">
-      <VoiceOrb state="listening" level={level * 1.6} size={72} />
-      <AudioWaveform levels={levels} height={28} className="w-full" />
-      <p className="text-muted-foreground text-center text-xs leading-relaxed">
-        “Book a table for two<span className="text-foreground"> at eight tonight…</span>”
-      </p>
-    </div>
-  )
-}
-
-function UsageCard() {
-  const [model, setModel] = React.useState("aurora-pro")
-  const bars = [38, 52, 44, 68, 57, 80, 72, 90, 64, 76, 85, 70]
-  return (
-    <div className="bg-card flex flex-1 flex-col justify-between gap-4 rounded-2xl p-4">
-      <div className="flex items-center justify-between gap-2">
-        <ModelPicker models={DEMO_MODELS} value={model} onValueChange={setModel} className="-ml-1" />
-        <TokenCounter used={142_000} limit={200_000} costPerMillion={3} parts={[{ label: "Files", tokens: 60_000 }, { label: "Conversation", tokens: 82_000 }]} />
-      </div>
-      <div className="mt-auto">
-        <p className="font-display text-4xl tracking-[-0.03em] tabular-nums">12,480</p>
-        <p className="text-muted-foreground mt-1 text-xs">requests this week</p>
-      </div>
-      <div className="flex h-28 items-end gap-1.5">
-        {bars.map((h, i) => (
-          <span key={i} className="hero-bar bg-primary dark:bg-[var(--celadon)] flex-1 rounded-t-[4px]" style={{ height: `${h}%`, animationDelay: `${i * 40}ms`, opacity: 0.35 + (h / 100) * 0.65 }} />
-        ))}
-      </div>
-      <div className="text-muted-foreground flex justify-between text-[11px]">
-        <span>Mon to Sun</span>
-        <span className="text-foreground font-medium">+18.2%</span>
-      </div>
-    </div>
-  )
-}
-
-type Stage = Material | LightStage["slug"]
-
-/**
- * The four finishes, then the five light studies, in one row of tabs. A study puts its own light
- * behind the components (Glass finish, accent tinted to match) instead of the shader backdrop.
- */
-function StagePicker({ value, onValueChange }: { value: Stage; onValueChange: (value: Stage) => void }) {
-  const all: { value: Stage; label: string; note: string; swatch: React.ReactNode }[] = [
-    ...MATERIALS.map((m) => ({ value: m.value as Stage, label: m.label, note: m.note, swatch: <MaterialSwatch material={m.value} /> })),
-    ...LIGHT_STAGES.map((s) => ({
-      value: s.slug as Stage,
-      label: s.name,
-      note: `Light study: ${s.note}`,
-      swatch: <span aria-hidden className="size-2.5 shrink-0 rounded-full ring-1 ring-black/10" style={{ background: s.swatch }} />,
-    })),
-  ]
-  const tab = (item: (typeof all)[number], compact = false) => {
-    const checked = item.value === value
-    const dotOnly = compact && !checked
-    return (
-      <button
-        key={item.value}
-        type="button"
-        role="radio"
-        aria-checked={checked}
-        data-value={item.value}
-        tabIndex={checked ? 0 : -1}
-        title={item.note}
-        aria-label={item.label}
-        onClick={() => onValueChange(item.value)}
-        className={cn(
-          "text-muted-foreground hover:text-foreground flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full text-xs transition-[background-color,color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]",
-          dotOnly ? "w-7 justify-center" : "px-3",
-          checked && "bg-card text-foreground shadow-[0_1px_2px_oklch(0_0_0/12%),0_0_0_1px_var(--border)]"
-        )}
-      >
-        {item.swatch}
-        {!dotOnly && <span aria-hidden>{item.label}</span>}
-      </button>
-    )
-  }
-  return (
-    <div
-      role="radiogroup"
-      aria-label="Finish or light study"
-      className="no-scrollbar bg-muted inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full p-1"
-      onKeyDown={(event) => {
-        const index = all.findIndex((item) => item.value === value)
-        const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0
-        if (!step) return
-        event.preventDefault()
-        const next = all[(index + step + all.length) % all.length]
-        onValueChange(next.value)
-        event.currentTarget.querySelector<HTMLElement>(`[data-value="${next.value}"]`)?.focus()
-      }}
-    >
-      {all.slice(0, MATERIALS.length).map((item) => tab(item))}
-      <span aria-hidden className="bg-border mx-1 h-4 w-px shrink-0" />
-      {all.slice(MATERIALS.length).map((item) => tab(item, true))}
-    </div>
-  )
-}
-
-/** The material's own swatch, as the picker in the header draws it. */
-function MaterialSwatch({ material }: { material: Material }) {
-  const swatch: Record<Material, string> = {
-    solid: "bg-[var(--primary)]",
-    glass: "bg-[linear-gradient(135deg,oklch(1_0_0/70%),oklch(0.6_0.02_265/40%))]",
-    frost: "bg-[linear-gradient(135deg,oklch(0.8_0.15_200/80%),oklch(0.75_0.17_330/70%))]",
-    aurora: "bg-[conic-gradient(from_0deg,oklch(0.72_0.17_265),oklch(0.8_0.14_200),oklch(0.78_0.15_340),oklch(0.72_0.17_265))] animate-[spin_6s_linear_infinite]",
-  }
-  return <span aria-hidden className={cn("size-2.5 shrink-0 rounded-full ring-1 ring-black/10", swatch[material])} />
-}
-
-function HeroShowcase() {
-  const { material } = useMaterial()
-  // Glass leads: smoky and quiet, so the components carry the colour. The studies are a tap away.
-  const [stage, setStage] = React.useState<Stage>(material === "solid" ? "glass" : material)
-  const study = LIGHT_STAGES.find((s) => s.slug === stage)
-  const content = (
-    <div className="grid gap-4 sm:gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
-      <ChatWindow
-        respond={demoRespond}
-        className="h-[460px] max-w-none"
-        greeting="What are we building?"
-        suggestions={[
-          { title: "Explain glass materials", icon: MagicWand01Icon },
-          { title: "Write a follow-up email", icon: AiChat02Icon },
-        ]}
-      />
-      <div className="flex flex-col max-md:hidden">
-        <VoiceCard />
-      </div>
-      <div className="flex flex-col max-lg:hidden">
-        <UsageCard />
-      </div>
-    </div>
-  )
-  return (
-    <div className="relative">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-muted-foreground text-sm">Live components. Pick a finish or a light.</p>
-        <StagePicker value={stage} onValueChange={setStage} />
-      </div>
-      {study ? (
-        <div className={cn("hero-stage relative isolate overflow-hidden rounded-[28px]", study.dark && "dark")}>
-          <div aria-hidden className="absolute inset-0 -z-10">
-            <study.Art still className="size-full" />
-          </div>
-          <div data-material="glass" style={stageAccent(study)} className="p-4 text-foreground sm:p-8 lg:p-10">
-            {content}
-          </div>
-        </div>
-      ) : (
-        <ShaderStage material={stage as Material} palette="hero" animate className="hero-stage rounded-[28px] p-4 sm:p-8 lg:p-10">
-          {content}
-        </ShaderStage>
-      )}
     </div>
   )
 }
@@ -422,7 +251,7 @@ export default function Library() {
           </div>
         </div>
         <div className="mt-16 sm:mt-20">
-          <HeroShowcase />
+          <Showcase />
         </div>
       </section>
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">

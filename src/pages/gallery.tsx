@@ -40,20 +40,21 @@ const groups = GROUPS.map((group, i) => ({
 
 /** How a component is shown: the window's width, another example than the first, or from its top edge. */
 const SHOW: Record<string, { w?: number; example?: string; top?: boolean }> = {
-  "chat-window": { w: 560 }, citations: { w: 480 }, "artifact-panel": { w: 500 }, "task-list": { w: 420, example: "task-list-states" }, "voice-orb": { w: 340 }, "live-transcript": { w: 440 }, "streaming-text": { w: 380 },
-  "tool-steps": { w: 420, example: "tool-steps-list" }, questionnaire: { w: 560 }, message: { w: 500 }, "message-scroller": { w: 640, top: true },
+  "chat-window": { w: 640 }, citations: { w: 480 }, "artifact-panel": { w: 520 }, "task-list": { w: 420, example: "task-list-states" }, "voice-orb": { w: 340 }, "live-transcript": { w: 440 }, "streaming-text": { w: 380 },
+  "tool-steps": { w: 420, example: "tool-steps-list" }, questionnaire: { w: 560 }, message: { w: 480 }, "message-scroller": { w: 560 },
   "prompt-suggestions": { w: 620 }, "model-picker": { w: 320 }, "context-ring": { w: 190 }, "token-counter": { w: 340 },
-  "turn-status": { w: 340 }, "dot-loader": { w: 400 }, attachment: { w: 560 }, bubble: { w: 520 }, "speak-button": { w: 360 },
-  button: { w: 560 }, "button-group": { w: 340 }, "undo-button": { w: 370 }, toggle: { w: 270 }, "toggle-group": { w: 260 },
-  "dropdown-menu": { w: 330 }, "context-menu": { w: 360 }, menubar: { w: 360 }, command: { w: 460 }, "animated-icons": { w: 380 },
+  "turn-status": { w: 340 }, "dot-loader": { w: 400 }, attachment: { w: 460 }, bubble: { w: 460 }, "speak-button": { w: 360 },
+  button: { w: 560 }, "button-group": { w: 340 }, "undo-button": { w: 380 }, toggle: { w: 270 }, "toggle-group": { w: 540 },
+  "dropdown-menu": { w: 330 }, "context-menu": { w: 360 }, menubar: { w: 360 }, command: { w: 460 }, "animated-icons": { w: 540 },
   input: { w: 340 }, field: { w: 360, example: "field-input" }, "input-group": { w: 350 }, textarea: { w: 340 }, "password-field": { w: 350 },
-  "input-otp": { w: 270 }, select: { w: 330 }, combobox: { w: 330 }, "native-select": { w: 290 }, checkbox: { w: 440 },
-  "radio-group": { w: 290 }, switch: { w: 280 }, slider: { w: 300 }, "inline-edit": { w: 320 }, "date-range-picker": { w: 460 },
-  calendar: { w: 440 }, "palette-picker": { w: 760, top: true }, "material-picker": { w: 540 }, label: { w: 310 },
-  popover: { w: 330 }, "hover-card": { w: 330 }, tooltip: { w: 250 }, progress: { w: 280 }, spinner: { w: 360 }, skeleton: { w: 340 },
-  chart: { w: 480, example: "chart-example-legend" }, table: { w: 560 }, "animated-number": { w: 330 }, "text-morph": { w: 230 }, "status-pill": { w: 420, example: "status-pill-run" }, "tree-view": { w: 520 }, card: { w: 640 },
-  avatar: { w: 350 }, badge: { w: 370 }, "tone-badge": { w: 350 }, kbd: { w: 240 }, sidebar: { w: 760, top: true }, "navigation-menu": { w: 500 },
-  breadcrumb: { w: 400 }, pagination: { w: 350 }, carousel: { w: 560 }, panel: { w: 330 }, "scroll-area": { w: 440 }, "color-surface": { w: 380 },
+  "input-otp": { w: 270 }, select: { w: 330 }, combobox: { w: 330 }, "native-select": { w: 290 }, checkbox: { w: 380 },
+  "radio-group": { w: 300 }, switch: { w: 560 }, slider: { w: 470 }, "inline-edit": { w: 320 }, "date-range-picker": { w: 460 },
+  calendar: { w: 660 }, "palette-picker": { w: 660 }, "material-picker": { w: 540 }, label: { w: 310 },
+  popover: { w: 330 }, "hover-card": { w: 400 }, tooltip: { w: 250 }, progress: { w: 420 }, spinner: { w: 360 }, skeleton: { w: 340 },
+  chart: { w: 460 }, table: { w: 560 }, "animated-number": { w: 430 }, "text-morph": { w: 230 }, "status-pill": { w: 430 }, "tree-view": { w: 520 }, card: { w: 500 },
+  "audio-player": { w: 500 }, "ask-card": { w: 430 }, "number-field": { w: 480 }, "aspect-ratio": { w: 420 }, item: { w: 440 }, tabs: { w: 440 }, resizable: { w: 430 }, toast: { w: 420 }, sonner: { w: 380 }, empty: { w: 400 },
+  avatar: { w: 360 }, badge: { w: 370 }, "tone-badge": { w: 350 }, kbd: { w: 240 }, sidebar: { w: 480 }, "navigation-menu": { w: 500 },
+  breadcrumb: { w: 360 }, pagination: { w: 350 }, carousel: { w: 620 }, panel: { w: 330 }, "scroll-area": { w: 440 }, "color-surface": { w: 380 },
 }
 
 function Tile({ entry, docs }: { entry: Entry; docs?: boolean }) {
